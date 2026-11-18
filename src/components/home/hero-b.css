@@ -564,3 +564,59 @@ html.js .hb-figure-wrap:not([data-go]) :is(.hb-splash, .hb-splash *, .hb-fly, .h
 }
 .hb-splash-line { animation-delay: 1500ms !important; }
 @media (prefers-reduced-motion: reduce) { .hb-splash .hb-splash-mark img { animation: none; opacity: 1; } }
+
+/* Audit D6: the illustrated phone screens' small text was 8-11px on a phone. Every label keeps its em size where that
+   is already 12px or more, and is lifted to 12px otherwise (the tab bar, pills and nested captions included). The
+   illustration stays aria-hidden and captioned as an illustration. */
+.hb-label, .hb-meta, .hb-note, .hb-quick span, .hb-rows div, .hb-duo span, .hb-event-text, .hb-check-row, .hb-menu span,
+.hb-legend-phone, .hb-holding-head, .hb-done span:last-child { font-size: max(12px, var(--hb-fs, 0.8125em)); }
+.hb-label, .hb-meta, .hb-note, .hb-quick span, .hb-ring-mid span { --hb-fs: 0.75em; }
+.hb-ring-mid span, .hb-holding-head span { font-size: max(12px, 0.75em); }
+.hb-pill { font-size: max(12px, 0.6875em); }
+.hb-tabs span { font-size: max(12px, 0.625em); }
+.hb-tabs svg { width: 1.7em; height: 1.7em; }
+.hb-legend-phone { font-size: max(12px, 0.8125em); }
+
+/* Responsive to height (owner, 18 Nov 2026: the phone ran off the bottom of short laptop screens). From 600px up, one
+   variable, --hb-em, is the phone's whole scale (the phone, its splash logo and, through them, every em inside). It is
+   the viewport height left under the header, less the caption and some air, divided by the phone's 40.5em height, and
+   clamped: never above 16px on tall screens, never below 11px (the screen labels keep a 12px floor, so the phone gives
+   up size before legibility). Below 620px of height the phone may slightly exceed the screen. The hero is centred in
+   the first screen. Under 600px nothing changes. */
+@media (width >= 37.5rem) {
+  .hb-split {
+    --hb-em: clamp(11px, calc((100svh - var(--header-h) - 150px) / 40.5), 15px);
+  }
+  .hb-phone, .hb-fly { font-size: var(--hb-em); }
+  .hb-stage { min-height: 0; padding-block: clamp(4px, 1.5svh, 16px); }
+  .hb-caption { margin-top: 0; }
+}
+@media (width >= 64rem) {
+  .hb-split { --hb-em: clamp(11px, calc((100svh - var(--header-h) - 150px) / 40.5), 16.5px); box-sizing: border-box; min-height: calc(100svh - var(--header-h)); align-content: center; padding-block: clamp(8px, 2svh, 24px); }
+}
+@media (width >= 64rem) and (width < 80rem) { .hb-display { font-size: clamp(36px, 7.4svh, 52px); line-height: 1.08; } }
+@media (width >= 80rem) { .hb-display { font-size: clamp(38px, 8svh, 64px); line-height: 1.07; } }
+@media (width >= 64rem) {
+  .hb-lede { margin-top: clamp(14px, 2.6svh, 28px); }
+  .hb-actions { margin-top: clamp(18px, 3.6svh, 40px); }
+}
+
+/* Short screens (the phone is drawn at 11 to 13px): the small labels keep a floor of 11px instead of 12px and the
+   spacing inside the screens tightens, so the screens still hold their content at the smaller scale. */
+@media (width >= 37.5rem) and (height < 760px) {
+  .hb-label, .hb-meta, .hb-note, .hb-quick span, .hb-rows div, .hb-duo span, .hb-event-text, .hb-check-row, .hb-menu span,
+  .hb-legend-phone, .hb-holding-head, .hb-done span:last-child { font-size: max(11px, var(--hb-fs, 0.8125em)); }
+  .hb-ring-mid span, .hb-holding-head span { font-size: max(11px, 0.75em); }
+  .hb-pill { font-size: max(11px, 0.6875em); }
+  .hb-tabs span { font-size: max(11px, 0.625em); }
+  .hb-legend-phone { font-size: max(11px, 0.8125em); }
+  .hb-tabs { padding-block: 0.4em 1.2em; }
+  .hb-card { margin-top: 0.6em; padding: 0.7em; }
+  .hb-section { margin-top: 1em; }
+  .hb-check-row, .hb-menu span { padding-block: 0.55em; }
+}
+@media (width >= 37.5rem) and (height < 760px) {
+  .hb-ask { margin-top: 0.6em; padding: 0.65em; }
+  .hb-ask .hb-event-text > span { display: none; }
+  .hb-holding-head span, .hb-meta { white-space: nowrap; }
+}

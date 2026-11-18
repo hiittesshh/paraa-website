@@ -1,104 +1,268 @@
-/* What you're buying: the scrolling markets (c3's pinned chapters, rebuilt) and the liquid statement. Prefixed mk-;
-   colours come from the section's .theme-ink roles and the brand primitives (--p-*). */
+/* What you're buying: the basket switch (bk-), the two scroll stories (c3's pinned chapters, rebuilt; mk-, the same stage
+   for both baskets), the facts strip and the liquid statement. Owner, 18 Nov 2026: the section is on the page's light
+   surface (white, between the beige hero and the light-grey How it works), with ink text; the story's picture card stays
+   dark ink (like the hero's phone) so the scenes keep working; the statement after it sits on an ink band. Colours are the
+   light roles and the brand primitives (--p-*): ink, white and gold only, the same for both baskets (neither is dressed as
+   the calm one or the risky one). Gold is never text on white (1.7:1); it marks shapes, with ink beside it. */
 
-.mk { position: relative; }
+.bk { position: relative; padding-top: var(--section-y); background: var(--background); color: var(--foreground); }
+
+/* ── The switch: two equal tab cards (stacked full width on a phone, side by side from 768). Each tab is one button: the
+   card (the illustration on a warm panel, the name, one "Follows" line), then the risk line directly under it. From 768 the
+   parts line up across the two cards (nested subgrid), so the names, "Follows" lines and risk lines start at the same
+   height on both. The selected card: a thick gold outline, a check badge (the other card shows an empty ring) and a notch
+   pointing down at the story; never colour alone. ── */
+.bk-tabs { display: grid; gap: 32px; margin-top: 48px; }
+.bk-tab {
+  position: relative; display: grid; align-content: start; width: 100%; min-width: 0; margin: 0; padding: 0;
+  border: 0; border-radius: 28px; background: none; color: var(--foreground); font: inherit; text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.bk-card {
+  position: relative; display: grid; align-content: start; padding: 10px; border-radius: 24px; background: var(--card);
+  box-shadow: 0 0 0 1px var(--border-strong), 0 1px 2px rgb(39 42 51 / .05), 0 18px 40px -28px rgb(39 42 51 / .3);
+  transition: box-shadow 220ms ease, transform 220ms ease;
+}
+@media (width >= 48rem) {
+  .bk-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); column-gap: 24px; row-gap: 0; }
+  .bk-tab { grid-row: span 4; grid-template-rows: subgrid; }
+  .bk-card { grid-row: span 3; grid-template-rows: subgrid; }
+}
+@media (hover: hover) {
+  .bk-tab:hover .bk-card { box-shadow: 0 0 0 1px var(--p-grey-400), 0 1px 2px rgb(39 42 51 / .05), 0 26px 48px -26px rgb(39 42 51 / .36); transform: translateY(-2px); }
+}
+.bk-tab[aria-selected="true"] .bk-card { box-shadow: 0 0 0 4px var(--p-gold), 0 26px 48px -26px rgb(39 42 51 / .36); transform: none; }
+.bk-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 8px; }
+/* The notch under the selected card, pointing at the story below (side by side only). */
+@media (width >= 48rem) {
+  .bk-tab[aria-selected="true"] .bk-card::after {
+    content: ""; position: absolute; left: 50%; bottom: -14px; width: 20px; height: 20px; background: var(--card);
+    border-right: 4px solid var(--p-gold); border-bottom: 4px solid var(--p-gold); border-bottom-right-radius: 5px;
+    transform: translateX(-50%) rotate(45deg);
+  }
+}
+
+/* The illustration: a warm light panel (the same for both cards), the drawing large in it, the badge at its top right. */
+.bk-pic {
+  position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 2 / 1; border-radius: 16px;
+  background:
+    radial-gradient(60% 80% at 50% 105%, rgb(253 192 55 / .26), transparent 70%),
+    color-mix(in srgb, var(--p-gold) 9%, var(--p-light-6));
+}
+.bk-ill { display: block; width: 92%; height: 92%; overflow: visible; }
+.bk-check {
+  position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px;
+  color: var(--p-ink); background: var(--p-white); box-shadow: inset 0 0 0 2px var(--p-grey-500);
+}
+.bk-check svg { opacity: 0; }
+.bk-tab[aria-selected="true"] .bk-check { background: var(--p-gold); box-shadow: 0 0 0 3px var(--p-white); }
+.bk-tab[aria-selected="true"] .bk-check svg { opacity: 1; }
+
+.bk-tab-name {
+  display: block; padding: 20px 14px 0; color: var(--foreground); font-size: 1.75rem; line-height: 2.125rem; font-weight: 700;
+  letter-spacing: -0.03em; text-wrap: balance;
+}
+@media (width >= 64rem) { .bk-tab-name { padding: 24px 18px 0; font-size: 2rem; line-height: 2.375rem; } }
+.bk-follows { display: block; padding: 8px 14px 14px; color: var(--copy); font-size: 1.125rem; line-height: 1.75rem; }
+@media (width >= 64rem) { .bk-follows { padding: 10px 18px 18px; } }
+.bk-k { color: var(--foreground); font-weight: 700; }
+/* Both risk lines: directly under their card, the same size, weight, colour and position whichever card is selected. */
+.bk-risk-line { display: block; margin-top: 20px; padding-inline: 4px; color: var(--copy); font-size: 1.0625rem; line-height: 1.625rem; font-weight: 400; }
+@media (width >= 48rem) { .bk-risk-line { margin-top: 24px; padding-inline: 8px; } }
+
+.bk-panel:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+/* Without JS only (basket.tsx's <noscript> shows it): the basket's heading, "Follows" and risk lines above its story. */
+.bk-nojs { display: none; padding-top: 48px; }
+.bk-nojs .bk-tab-name, .bk-nojs .bk-follows, .bk-nojs .bk-risk-line { padding-inline: 0; }
+
+/* The illustrations' parts. Ink, white and gold; each moving part goes both ways (alternate), on its own clock. */
+.bk-ill-shadow { fill: rgb(39 42 51 / .1); }
+.bk-ill-ink, .bk-ill-col { fill: var(--p-ink); }
+.bk-ill-col-gold, .bk-ill-gold { fill: var(--p-gold); stroke: var(--p-gold-700); stroke-width: 2; }
+.bk-ill-ink-top { fill: var(--p-ink-2); }
+.bk-ill-band { fill: var(--p-gold); }
+.bk-ill-gold-top { fill: var(--p-gold-4); stroke: var(--p-gold-700); stroke-width: 2; stroke-linejoin: round; }
+.bk-ill-gold-mark { fill: var(--p-gold-600); }
+.bk-ill-drop { fill: var(--p-ink); stroke: var(--p-gold); stroke-width: 3; }
+.bk-ill-shine { fill: none; stroke: var(--p-white); stroke-opacity: .7; stroke-width: 3; stroke-linecap: round; }
+.bk-ill-plank, .bk-ill-board, .bk-ill-block { fill: var(--p-white); stroke: var(--p-ink); stroke-width: 3; }
+.bk-ill-board-head { fill: var(--p-grey-300); }
+.bk-ill-ghost { fill: none; stroke: var(--p-ink-5); stroke-width: 2; stroke-dasharray: 6 6; }
+.bk-ill-gap { fill: var(--p-gold); stroke: var(--p-gold-700); stroke-width: 2; }
+.bk-ill-col { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--rest)); }
+.bk-ill-float, .bk-ill-bob { transform-box: fill-box; transform-origin: 50% 50%; }
+.bk-ill-sway { transform-box: view-box; transform-origin: 132px 146px; transform: rotate(-6deg); }
+.bk-ill-grow { transform-box: view-box; transform-origin: 0 206px; transform: scaleY(.84); }
+.bk-ill-gap { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(.55); }
+@media (prefers-reduced-motion: no-preference) {
+  .bk-ill-col { animation: bk-col var(--d) ease-in-out var(--w) infinite alternate; }
+  .bk-ill-float { animation: bk-float 3.6s ease-in-out infinite alternate; }
+  .bk-ill-bob { animation: bk-bob 2.8s ease-in-out -1.2s infinite alternate; }
+  .bk-ill-sway { animation: bk-sway 5.5s ease-in-out infinite alternate; }
+  .bk-ill-grow { animation: bk-grow 4.6s ease-in-out infinite alternate; }
+  .bk-ill-gap { animation: bk-gap 4.6s ease-in-out infinite alternate; }
+}
+@keyframes bk-col { from { transform: scaleY(var(--lo)); } to { transform: scaleY(var(--hi)); } }
+@keyframes bk-float { from { transform: translateY(6px); } to { transform: translateY(-8px); } }
+@keyframes bk-bob { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
+@keyframes bk-sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes bk-grow { from { transform: scaleY(.72); } to { transform: scaleY(1); } }
+@keyframes bk-gap { from { transform: scaleY(1); } to { transform: scaleY(.1); } }
+
+/* ── The story (PinnedScroll), the same stage for both baskets ── */
+.mk { position: relative; padding-block: 48px; }
+@media (width >= 48rem) { .mk { padding-block: 64px; } }
+.bk .mk { padding-bottom: 0; }
 .mk-stage { display: grid; gap: 40px; }
+/* The stage's own heading, small: the tab above already names the basket in large type. */
+.mk-inside-title { display: flex; align-items: center; gap: 12px; color: var(--foreground); font-size: 1.125rem; line-height: 1.625rem; font-weight: 600; letter-spacing: -0.005em; }
+.mk-inside-title::before { content: ""; flex: none; width: 24px; height: 2px; background: var(--p-gold); }
 .mk-example { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
 .mk-steps { display: grid; margin-top: 32px; }
 .mk-step { --l: 1; position: relative; display: grid; row-gap: 12px; padding-block: 28px; border-top: 1px solid var(--border); }
 .mk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.mk-name { font-size: 1.75rem; line-height: 2.125rem; font-weight: 700; letter-spacing: -0.025em; }
-.mk-pct { font-size: 2.5rem; line-height: 1; font-weight: 700; letter-spacing: -0.045em; font-variant-numeric: tabular-nums lining-nums; }
-.mk-what { max-width: 44ch; font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; color: var(--foreground); }
-.mk-why { max-width: 44ch; margin-top: 4px; font-size: 1.0625rem; line-height: 1.625rem; color: var(--copy); }
+.mk-name { font-size: 2rem; line-height: 2.375rem; font-weight: 700; letter-spacing: -0.025em; }
+.mk-pct { font-size: 3rem; line-height: 1; font-weight: 700; letter-spacing: -0.045em; font-variant-numeric: tabular-nums lining-nums; }
+/* The debt and arbitrage rows' decorative glyph, in the place of the example weight. */
+.mk-glyph { display: grid; place-items: center; flex: none; align-self: center; width: 48px; height: 48px; color: var(--foreground); }
+.mk-what { max-width: 38ch; font-size: 1.375rem; line-height: 2rem; font-weight: 600; color: var(--foreground); }
 .mk-inline { margin: 8px 0 0; overflow: hidden; border-radius: 16px; background: #1F2027; }
 .mk-inline .m3, .mk-shot .m3 { display: block; width: 100%; height: 100%; }
-.mk-inline .m3 { aspect-ratio: 16 / 9; height: auto; }
+.mk-inline :is(.m3, .ms, .bk-art) { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; }
+.mk-inline .bk-art { display: grid; }
 
-/* Static rows from 640px: text left, photograph right. */
+/* Static rows from 640px: text left, picture right. */
 @media (width >= 40rem) {
   .mk:not([data-live]) .mk-step { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 48px; align-items: center; }
   .mk:not([data-live]) .mk-step > :not(.mk-inline) { grid-column: 1; }
   .mk:not([data-live]) .mk-inline { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
-  .mk:not([data-live]) .mk-inline .m3 { aspect-ratio: 3 / 2; }
+  .mk:not([data-live]) .mk-inline :is(.m3, .ms, .bk-art) { aspect-ratio: 3 / 2; }
 }
 
-/* Live (set by PinnedScroll from 1024 × 640, motion welcome). --mk-p is the hold's progress, 0 to 1; each chapter's
-   own progress --l runs 0 → 1 across its share of the hold. Only opacity, colour and transform change: the list
-   never moves, the market in hand's lines crossfade in one fixed place, the photograph crossfades and zooms out
-   slowly with the scroll, and the frame's bar lights that market's share. */
+/* Live (set by PinnedScroll from 1024 × 640, motion welcome). PinnedScroll writes only data-step (the displayed scene);
+   scrolling itself restyles nothing. A step change starts CSS transitions on opacity, colour and transform only: the list
+   never moves, the scene in hand's line crossfades in one fixed place, the picture crossfades and eases its zoom out, and
+   the frame's bar fills that scene's share. Before the first step is written (a story just shown by its tab), the first
+   scene shows. */
 .mk-detail { display: none; }
-.mk[data-live] { --ease: cubic-bezier(.22, .61, .36, 1); }
-.mk[data-live] .mk-track { height: calc(100svh - var(--header-h) + var(--mk-n) * var(--mk-hold) * 100svh); }
+.mk[data-live] { --ease: cubic-bezier(.22, .61, .36, 1); padding-block: 0; --stage-h: calc(100svh - var(--header-h)); --pad: calc((var(--stage-h) - min(var(--stage-h) - 120px, 700px)) / 2); }
+/* No dead space: the stage box is a screen tall and its frame sits in the middle, so the empty band above and below the frame
+   (--pad) is pulled back into the neighbours, leaving a fixed gap above the frame and below it. */
+.mk[data-live] .mk-track { margin-top: calc(40px - var(--pad)); }
+.mk[data-live] .mk-track { height: calc(100svh - var(--header-h) + var(--mk-run) * 1px); }
 .mk[data-live] .mk-stage {
   position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h));
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 80px; align-items: center;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; align-items: center;
 }
 .mk[data-live] .mk-example { margin-top: 16px; }
-.mk[data-live] .mk-steps { margin-top: 40px; }
+.mk[data-live] .mk-steps { margin-top: 28px; }
 .mk[data-live] .mk-inline { display: none; }
-.mk[data-live] .mk-step {
-  --l: clamp(0, calc(var(--mk-p, 0) * var(--mk-n) - var(--i)), 1);
-  border-top: 0; padding: 14px 0 14px 28px; row-gap: 0;
-}
-.mk[data-live] .mk-step::before, .mk[data-live] .mk-step::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; }
-.mk[data-live] .mk-step::before { background: var(--border); }
-.mk[data-live] .mk-step::after { background: var(--p-gold); transform: scaleY(var(--l)); transform-origin: top; }
-.mk[data-live] :is(.mk-name, .mk-pct) { color: var(--p-ink-5); transition: color 450ms var(--ease); }
-/* The step's own lines stay for screen readers only; the visible copy is in .mk-detail. */
+.mk[data-live] .mk-step { border-top: 0; padding: 14px 0 14px 20px; row-gap: 0; border-radius: 14px; transition: background-color 350ms ease; }
+.mk[data-live] :is(.mk-name, .mk-pct, .mk-glyph) { color: var(--p-ink-4); transition: color 450ms var(--ease); }
+/* The step's own line stays for screen readers only; the visible copy is in .mk-detail. */
 .mk[data-live] .mk-body { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.mk[data-live] .mk-detail { position: relative; display: grid; min-height: 9.5rem; margin-top: 32px; padding-left: 28px; }
+.mk[data-live] .mk-detail { position: relative; display: grid; min-height: 4.5rem; margin-top: 24px; padding-left: 20px; }
 .mk[data-live] .mk-detail-item { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); transition: opacity 450ms var(--ease), transform 600ms var(--ease); }
 
 .mk[data-live] .mk-frame {
   position: relative; height: min(calc(100svh - var(--header-h) - 120px), 700px); overflow: hidden;
-  border-radius: 20px; background: #1F2027; box-shadow: 0 50px 100px -40px rgb(0 0 0 / .7), 0 0 0 1px rgb(255 255 255 / .06);
+  border-radius: 20px; background: #1F2027; box-shadow: 0 40px 80px -40px rgb(39 42 51 / .5), 0 0 0 1px rgb(39 42 51 / .08);
 }
 .mk[data-live] .mk-frame::after {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(180deg, rgb(21 21 23 / .45), transparent 22%, transparent 70%, rgb(21 21 23 / .7));
 }
-.mk[data-live] .mk-shot { --l: clamp(0, calc(var(--mk-p, 0) * var(--mk-n) - var(--i)), 1); position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 800ms var(--ease); }
-.mk[data-live] .mk-shot .m3 { transform: scale(calc(1.1 - 0.1 * var(--l))); will-change: transform; }
+.mk[data-live] .mk-shot { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 500ms var(--ease); }
+.mk[data-live] .mk-shot :is(.m3, .bk-art) { transform: scale(1.08); transition: transform 1400ms var(--ease); will-change: transform; }
 
-/* The counter, top left: "01 / 03". */
-.mk-count { position: absolute; z-index: 3; top: 24px; left: 28px; display: flex; align-items: baseline; gap: 8px; color: var(--p-white); font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.04em; }
-.mk-count span[data-i] { position: absolute; left: 0; opacity: 0; transform: translateY(6px); transition: opacity 400ms var(--ease), transform 500ms var(--ease); }
-.mk-count-of { margin-left: 2.6ch; color: rgb(255 255 255 / .6); }
+/* The counter, top left: "Scene 1 of 3". The numbers stack in one cell and crossfade. */
+.mk-count { position: absolute; z-index: 3; top: 24px; left: 28px; display: flex; align-items: baseline; gap: 0.4em; color: var(--p-white); font-size: 1.125rem; font-weight: 700; letter-spacing: 0.02em; }
+.mk-count-label { color: rgb(255 255 255 / .75); font-weight: 600; }
+.mk-count-n { display: grid; font-size: 1.5rem; line-height: 1; }
+.mk-count-n span { grid-area: 1 / 1; opacity: 0; transform: translateY(6px); transition: opacity 400ms var(--ease), transform 500ms var(--ease); }
+.mk-count-of { color: rgb(255 255 255 / .75); font-weight: 600; }
 
-/* The example mix along the foot of the frame, the market in hand lit. */
-.mk-bar { position: absolute; z-index: 3; left: 28px; right: 28px; bottom: 28px; display: flex; gap: 4px; height: 6px; }
-.mk-bar span { border-radius: 3px; opacity: .28; transition: opacity 500ms var(--ease), transform 500ms var(--ease); transform-origin: bottom; }
-.mk-bar [data-sleeve="us"] { background: var(--p-white); }
-.mk-bar [data-sleeve="gold"] { background: var(--p-gold); }
-.mk-bar [data-sleeve="oil"] { background: var(--p-ink-5); }
+/* Progress along the foot of the frame, one segment per scene, all the same size and one opaque base colour (so no picture
+   behind tints one segment differently). A segment fills gold, left to right, when its scene is reached and stays filled
+   (it follows the DISPLAYED scene, data-step), so on the last scene all of them are gold. Upcoming segments stay neutral. */
+.mk-bar { position: absolute; z-index: 3; left: 28px; right: 28px; bottom: 28px; display: flex; gap: 8px; height: 10px; }
+.mk-bar span { position: relative; flex: 1 1 0; border-radius: 5px; }
+.mk-bar span::before, .mk-bar span::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.mk-bar span::before { background: var(--p-ink-600); }
+.mk-bar span::after { background: var(--p-gold); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease); }
 
-.mk[data-live][data-step="0"] .mk-step[data-i="0"] :is(.mk-name, .mk-pct) { color: var(--foreground); }
-.mk[data-live][data-step="0"] .mk-detail-item[data-i="0"], .mk[data-live][data-step="0"] .mk-count span[data-i="0"] { opacity: 1; transform: none; }
-.mk[data-live][data-step="0"] .mk-shot[data-i="0"] { opacity: 1; }
-.mk[data-live][data-step="0"] .mk-bar span[data-i="0"] { opacity: 1; transform: scaleY(1.5); }
-.mk[data-live][data-step="1"] .mk-step[data-i="1"] :is(.mk-name, .mk-pct) { color: var(--foreground); }
-.mk[data-live][data-step="1"] .mk-detail-item[data-i="1"], .mk[data-live][data-step="1"] .mk-count span[data-i="1"] { opacity: 1; transform: none; }
-.mk[data-live][data-step="1"] .mk-shot[data-i="1"] { opacity: 1; }
-.mk[data-live][data-step="1"] .mk-bar span[data-i="1"] { opacity: 1; transform: scaleY(1.5); }
-.mk[data-live][data-step="2"] .mk-step[data-i="2"] :is(.mk-name, .mk-pct) { color: var(--foreground); }
-.mk[data-live][data-step="2"] .mk-detail-item[data-i="2"], .mk[data-live][data-step="2"] .mk-count span[data-i="2"] { opacity: 1; transform: none; }
+/* The scene on show. Step 0 also covers "no step written yet". */
+.mk[data-live]:is([data-step="0"], :not([data-step])) .mk-step[data-i="0"],
+.mk[data-live][data-step="1"] .mk-step[data-i="1"],
+.mk[data-live][data-step="2"] .mk-step[data-i="2"] { background: linear-gradient(90deg, rgb(253 192 55 / .26), rgb(253 192 55 / 0) 85%); }
+.mk[data-live]:is([data-step="0"], :not([data-step])) .mk-step[data-i="0"] .mk-name,
+.mk[data-live][data-step="1"] .mk-step[data-i="1"] .mk-name,
+.mk[data-live][data-step="2"] .mk-step[data-i="2"] .mk-name { color: var(--foreground); }
+.mk[data-live]:is([data-step="0"], :not([data-step])) .mk-step[data-i="0"] :is(.mk-pct, .mk-glyph),
+.mk[data-live][data-step="1"] .mk-step[data-i="1"] :is(.mk-pct, .mk-glyph),
+.mk[data-live][data-step="2"] .mk-step[data-i="2"] :is(.mk-pct, .mk-glyph) { color: var(--foreground); }
+.mk[data-live]:is([data-step="0"], :not([data-step])) :is(.mk-detail-item, .mk-count-n span)[data-i="0"],
+.mk[data-live][data-step="1"] :is(.mk-detail-item, .mk-count-n span)[data-i="1"],
+.mk[data-live][data-step="2"] :is(.mk-detail-item, .mk-count-n span)[data-i="2"] { opacity: 1; transform: none; }
+.mk[data-live]:is([data-step="0"], :not([data-step])) .mk-shot[data-i="0"],
+.mk[data-live][data-step="1"] .mk-shot[data-i="1"],
 .mk[data-live][data-step="2"] .mk-shot[data-i="2"] { opacity: 1; }
-.mk[data-live][data-step="2"] .mk-bar span[data-i="2"] { opacity: 1; transform: scaleY(1.5); }
+.mk[data-live]:is([data-step="0"], :not([data-step])) .mk-shot[data-i="0"] :is(.m3, .bk-art),
+.mk[data-live][data-step="1"] .mk-shot[data-i="1"] :is(.m3, .bk-art),
+.mk[data-live][data-step="2"] .mk-shot[data-i="2"] :is(.m3, .bk-art) { transform: none; }
+.mk[data-live]:is([data-step="0"], :not([data-step])) .mk-bar span[data-i="0"]::after,
+.mk[data-live][data-step="1"] .mk-bar span:is([data-i="0"], [data-i="1"])::after,
+.mk[data-live][data-step="2"] .mk-bar span:is([data-i="0"], [data-i="1"], [data-i="2"])::after { transform: scaleX(1); }
 
-/* What you own (owner, 13 Nov 2026: refined). The statement, its second half softer, then the chain from what you
-   own to what you don't: your units (solid, gold edge) → derivative contracts → the shares, gold and oil (dashed,
-   "you don't own"). A gold glow sits under the statement. */
-.mk-units { position: relative; isolation: isolate; margin-top: 72px; }
-@media (width >= 64rem) { .mk-units { margin-top: 24px; } }
-/* Live, the stage's lower edge already leaves room under the frame: pull the statement up to it. */
-.mk[data-live] .mk-units { margin-top: -24px; }
+/* Scroll affordances (owner, 18 Nov 2026), live only. Each row has a button over it that scrolls to that scene. */
+.mk-jump, .mk-cue { display: none; }
+.mk[data-live] .mk-jump {
+  position: absolute; inset: 0; z-index: 1; display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 14px;
+  background: transparent; cursor: pointer;
+}
+.mk[data-live] .mk-jump:hover { background: rgb(39 42 51 / .04); }
+.mk[data-live] .mk-jump:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* The cue, under the scene's line: it names what comes next and shows a bobbing chevron. Not on the last scene. */
+.mk[data-live] .mk-cue { position: relative; display: grid; margin-top: 20px; padding-left: 20px; min-height: 1.75rem; }
+.mk-cue-item {
+  grid-area: 1 / 1; display: flex; align-items: center; gap: 10px; color: var(--foreground); font-size: 1.0625rem; line-height: 1.5rem; font-weight: 600;
+  opacity: 0; transition: opacity 450ms var(--ease);
+}
+.mk[data-live]:is([data-step="0"], :not([data-step])) .mk-cue-item[data-i="0"], .mk[data-live][data-step="1"] .mk-cue-item[data-i="1"] { opacity: 1; }
+.mk-chev { flex: none; color: var(--p-gold-700); animation: mk-bob 1.6s ease-in-out infinite; }
+@keyframes mk-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .mk-chev { animation: none; } }
+
+/* ── The facts under a story: three rows in one compact box (a column on a phone) ── */
+.bk-facts { margin-top: 32px; }
+/* Live, the stage's lower edge already leaves room under the frame: pull the facts up to it. */
+.mk[data-live] .bk-facts { margin-top: calc(40px - var(--pad)); }
+.bk-facts-title { color: var(--foreground); font-size: 1.25rem; line-height: 1.75rem; font-weight: 700; letter-spacing: -0.01em; }
+/* A quiet light-grey box on the white section; grey-300 dividers (grey-200 would vanish on it). */
+.bk-facts-list { display: grid; margin: 12px 0 0; border-radius: 20px; background: var(--background-alt); }
+.bk-fact { min-width: 0; padding: 20px 24px 22px; }
+.bk-fact + .bk-fact { border-top: 1px solid var(--p-grey-300); }
+.bk-fact dt { color: var(--muted-foreground); font-size: 0.9375rem; line-height: 1.375rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.bk-fact dd { margin: 6px 0 0; color: var(--foreground); font-size: 1.0625rem; line-height: 1.625rem; }
+@media (width >= 48rem) {
+  .bk-facts-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.9fr); }
+  .bk-fact + .bk-fact { border-top: 0; border-left: 1px solid var(--p-grey-300); }
+}
+.bk-note { max-width: 60ch; margin-top: 16px; color: var(--muted-foreground); font-size: 1.0625rem; line-height: 1.625rem; }
+
+/* ── What you own (owner, 13 Nov 2026: refined), on an ink band that closes the section. The statement, its second half
+   softer, then the selected basket's chain from what you own to what you don't: your units (solid, gold edge) → what they
+   follow → what you don't own (dashed). A gold glow sits under the statement. ── */
+.bk-units { margin-top: 64px; padding-block: 88px var(--section-y); }
+@media (width >= 64rem) { .bk-units { margin-top: 80px; padding-top: 96px; } }
+.mk-units { position: relative; isolation: isolate; }
 .mk-units::before {
   content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: min(900px, 90%); height: 480px; pointer-events: none;
   background: radial-gradient(50% 50% at 30% 50%, rgb(253 192 55 / .09), transparent 70%);
 }
-.mk-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--p-grey-300); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.mk-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--p-grey-300); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .mk-eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--p-gold); }
 .mk-units-title {
   max-width: 12ch; margin-top: 24px; color: var(--foreground); font-weight: 700; letter-spacing: -0.05em; line-height: 0.96;
@@ -106,8 +270,8 @@
 }
 .mk-units-soft { color: var(--p-ink-5); }
 
-.mk-chain { display: grid; gap: 12px; margin-top: 72px; }
-@media (width >= 64rem) { .mk-chain { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 96px; } }
+.mk-chain { display: grid; gap: 12px; margin-top: 48px; }
+@media (width >= 64rem) { .mk-chain { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 64px; } }
 .mk-link {
   position: relative; display: grid; align-content: start; gap: 10px; padding: 28px;
   border-radius: 16px; background: linear-gradient(180deg, rgb(255 255 255 / .05), rgb(255 255 255 / .015));
@@ -115,7 +279,7 @@
 }
 .mk-link-own { box-shadow: inset 0 0 0 1px rgb(253 192 55 / .55), 0 0 60px -20px rgb(253 192 55 / .35); }
 .mk-link-not { background: transparent; box-shadow: none; outline: 1px dashed rgb(255 255 255 / .28); outline-offset: -1px; }
-.mk-link-tag { color: var(--p-grey-300); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.mk-link-tag { color: var(--p-grey-300); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .mk-link-own .mk-link-tag { color: var(--p-gold); }
 .mk-link-name { color: var(--foreground); font-size: 1.5rem; line-height: 1.875rem; font-weight: 700; letter-spacing: -0.02em; }
 .mk-link-body { max-width: 30ch; color: var(--copy); font-size: 1.0625rem; line-height: 1.625rem; }
@@ -134,25 +298,57 @@
   }
 }
 
-/* The slides' auto-play chip (pinned-scroll.tsx): says the site is advancing, with a pause. */
-.mk-auto { position: absolute; right: 28px; bottom: 76px; z-index: 5; display: inline-flex; align-items: center; gap: 10px;
-  min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer;
-  background: rgb(21 21 23 / .85); color: #F2F2F2; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); font-size: 13px; font-weight: 600; }
-.mk-auto:hover { box-shadow: inset 0 0 0 1px rgb(253 192 55 / .6); }
-.mk-auto:focus-visible { outline: 2px solid #FDC037; outline-offset: 2px; }
-.mk-auto-bar { position: relative; width: 56px; height: 3px; border-radius: 3px; overflow: hidden; background: rgb(255 255 255 / .18); }
-.mk-auto-bar i { position: absolute; inset: 0; background: #FDC037; transform-origin: left; animation: mk-auto 1.5s linear forwards; }
-.mk-auto-icon { font-size: 10px; letter-spacing: -1px; color: #FDC037; }
-@keyframes mk-auto { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* ── The debt and arbitrage pictures: the same dark card as the market scenes (a soft gold glow, a faint floor grid), the
+   graphic large in the middle. Both move both ways; still under reduced motion, where a dashed outline shows the other end. ── */
+.bk-art { position: relative; display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; background: #1F2027; isolation: isolate; }
+.bk-art-glow {
+  position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(45% 42% at 50% 56%, rgb(253 192 55 / .16), transparent 70%), radial-gradient(90% 70% at 50% 110%, rgb(0 0 0 / .5), transparent 70%);
+}
+.bk-art-glow::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgb(255 255 255 / .05) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgb(255 255 255 / .05) 0 1px, transparent 1px 48px);
+  -webkit-mask: radial-gradient(closest-side, #000 35%, transparent); mask: radial-gradient(closest-side, #000 35%, transparent);
+}
+.bk-art .mk2-art { width: min(96%, 760px); height: auto; }
+.mk2-line { fill: none; stroke: var(--p-grey-300); stroke-width: 1.4; }
+.mk2-solid { fill: rgb(255 255 255 / .06); stroke: var(--p-white); }
+.mk2-ghost { stroke-dasharray: 4 4; stroke: var(--p-ink-5); fill: none; }
+.mk2-gold { fill: var(--p-gold); }
+.mk2-gap { fill: var(--p-gold); opacity: .85; transform-origin: 0 40px; }
+.mk2-label { fill: var(--p-grey-300); font-size: 12px; font-weight: 600; }
+.mk2-sway { transform-origin: 160px 108px; transform: rotate(-7deg); animation: mk2-sway 6s ease-in-out infinite alternate; }
+.mk2-board { transform-origin: 0 150px; transform: scaleY(.8); animation: mk2-board 5s ease-in-out infinite alternate; }
+.mk2-gap { transform: scaleY(.7); animation: mk2-gap 5s ease-in-out infinite alternate; }
+@keyframes mk2-sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes mk2-board { from { transform: scaleY(.72); } to { transform: scaleY(1); } }
+@keyframes mk2-gap { from { transform: scaleY(1); } to { transform: scaleY(.1); } }
+/* Only the picture on show moves. */
+.mk[data-live]:not([data-step="0"]) .mk-shot[data-i="0"] .bk-art *,
+.mk[data-live]:not([data-step="1"]) .mk-shot[data-i="1"] .bk-art * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .mk2-sway, .mk2-board, .mk2-gap { animation: none; } }
 
-/* Owner, 14 Nov 2026: no side rail beside the list; the market in view is highlighted instead (white name, gold
-   share, a soft gold wash behind its row), in step with the picture on the right. */
-.mk[data-live] .mk-step::before, .mk[data-live] .mk-step::after { display: none; }
-.mk[data-live] .mk-step { padding-left: 20px; border-radius: 14px; transition: background-color 350ms ease; }
-.mk[data-live][data-step="0"] .mk-step[data-i="0"],
-.mk[data-live][data-step="1"] .mk-step[data-i="1"],
-.mk[data-live][data-step="2"] .mk-step[data-i="2"] { background: linear-gradient(90deg, rgb(253 192 55 / .14), rgb(253 192 55 / 0) 85%); }
-.mk[data-live][data-step="0"] .mk-step[data-i="0"] .mk-pct,
-.mk[data-live][data-step="1"] .mk-step[data-i="1"] .mk-pct,
-.mk[data-live][data-step="2"] .mk-step[data-i="2"] .mk-pct { color: var(--p-gold); }
-.mk[data-live] .mk-detail { padding-left: 20px; }
+@media (forced-colors: active) {
+  .bk-card { border: 1px solid CanvasText; }
+  .bk-tab[aria-selected="true"] .bk-card { border: 5px solid Highlight; }
+  .bk-tab[aria-selected="true"] .bk-card::after { display: none; }
+  .bk-check { border: 2px solid CanvasText; }
+  .bk-check svg { forced-color-adjust: none; color: CanvasText; }
+  .bk-pic { border: 1px solid CanvasText; }
+  .bk-ill :is(.bk-ill-ink, .bk-ill-col, .bk-ill-ink-top, .bk-ill-drop) { fill: CanvasText; }
+  .bk-ill :is(.bk-ill-gold, .bk-ill-col-gold, .bk-ill-gold-top, .bk-ill-band, .bk-ill-gap, .bk-ill-gold-mark) { fill: Highlight; stroke: CanvasText; }
+  .bk-ill :is(.bk-ill-plank, .bk-ill-board, .bk-ill-block) { fill: Canvas; stroke: CanvasText; }
+  .bk-ill :is(.bk-ill-ghost, .bk-ill-board-head) { stroke: GrayText; fill: none; }
+  .bk-facts-list { border: 1px solid CanvasText; }
+  /* The scene on show is marked by an outline, not by colour. */
+  .mk[data-live]:is([data-step="0"], :not([data-step])) .mk-step[data-i="0"],
+  .mk[data-live][data-step="1"] .mk-step[data-i="1"],
+  .mk[data-live][data-step="2"] .mk-step[data-i="2"] { outline: 2px solid Highlight; }
+  .mk-bar { forced-color-adjust: none; }
+  .mk-bar span::before { background: GrayText; }
+  .mk-bar span::after { background: Highlight; }
+  .mk2-line, .mk2-solid { stroke: CanvasText; }
+  .mk2-ghost { stroke: GrayText; }
+  .mk2-gold, .mk2-gap { fill: Highlight; }
+  .mk2-label { fill: CanvasText; }
+}

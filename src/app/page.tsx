@@ -4,7 +4,11 @@
 // and HashHandler render nothing and mount once, after </main>.
 import type { Metadata } from "next";
 import { Ask } from "@/components/home/ask";
-import { Basket } from "@/components/home/basket";
+// The ORIGINAL "What you're buying" (one basket, pinned scroll), restored on the owner's request. The two-basket
+// version (tabs + scroll story: basket.tsx, basket-switch.tsx, basket.css) is kept in the tree but switched off:
+// to bring it back, swap which of the two imports below is active (both export `Basket`).
+import { Basket } from "@/components/home/basket-original";
+// two-basket: import { Basket } from "@/components/home/basket";
 import { Faq } from "@/components/home/faq";
 import { HashHandler } from "@/components/home/hash-handler";
 import { HeroB } from "@/components/home/hero-b";
@@ -15,15 +19,16 @@ import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader, SkipLink, TopSentinel } from "@/components/site/header";
 import { ScrollState } from "@/components/site/scroll-state";
 import { SectionEntrance } from "@/components/motion/section-entrance";
+import { OffscreenPause } from "@/components/motion/offscreen-pause";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 
 // Spec §6.0. No risk sentence here: owner decision 1 covers the hero cell only. openGraph (title,
 // description, site name) comes from the root layout, which holds the same §6.0 values; a page-level
 // openGraph would replace the layout's object rather than merge with it.
 export const metadata: Metadata = {
-  title: { absolute: "Paraa Capital: a basket that follows US stocks, gold and crude oil, for residents of India" },
+  title: { absolute: "Paraa Capital: two baskets for residents of India" },
   description:
-    "One basket that follows US stocks, gold and crude oil, for residents of India. You add money and withdraw in rupees.",
+    "Two baskets for residents of India: one follows US stocks, gold and crude oil, the other holds debt and arbitrage funds. You add money and withdraw in rupees.",
 };
 
 export default function Home() {
@@ -44,6 +49,7 @@ export default function Home() {
       <ScrollState />
       <SmoothScroll />
       <SectionEntrance />
+      <OffscreenPause />
       <HashHandler />
       <SiteFooter />
     </>

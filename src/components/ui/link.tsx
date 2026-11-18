@@ -79,8 +79,9 @@ export function TextLink({
 }
 
 /**
- * A header nav link. The current section (set by ScrollState through aria-current="location") shows
- * ink text and a 2px ink bar 6px below the text. `navId` is the section id the scrollspy matches.
+ * A header nav link on the glass bar. Medium-weight ink text; the current section (set by ScrollState through
+ * aria-current="location") turns it fully ink and draws a 2px gold underline that grows from the centre, and hover
+ * previews that underline (rules: .nav-link in globals.css). `navId` is the section id the scrollspy matches.
  */
 export function NavLink({
   navId,
@@ -95,14 +96,11 @@ export function NavLink({
       {...(external ? NEW_TAB : {})}
       data-nav-id={navId}
       className={cn(
-        "group inline-flex min-h-11 items-center gap-1 px-3 text-body-md font-semibold text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground aria-[current=location]:text-foreground",
+        "nav-link relative inline-flex min-h-11 items-center gap-1 rounded-full px-3.5 text-body-md whitespace-nowrap",
         className,
       )}
     >
-      <span className="relative">
-        {children}
-        <span aria-hidden className="absolute inset-x-0 -bottom-2 hidden h-0.5 bg-foreground group-aria-[current=location]:block" />
-      </span>
+      {children}
       {external && (
         <>
           <ArrowUpRight aria-hidden className="size-3.5" />

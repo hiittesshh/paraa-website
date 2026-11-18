@@ -10,7 +10,6 @@
 // result doesn't update; the section's <noscript> line says so.
 import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { ButtonLink } from "@/components/ui/button";
 import { ChoiceChips } from "@/components/ui/choice-chips";
 import { Disclosure } from "@/components/ui/disclosure";
 import { Panel } from "@/components/ui/panel";
@@ -21,7 +20,6 @@ import {
   isBadYearPrototype,
   type BadYearPrototype,
 } from "@/lib/bad-year-prototypes";
-import { CTA } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import { AMOUNTS, useBadYear } from "./bad-year/model";
 import { Basket3DPrototype } from "./bad-year/basket3d";
@@ -141,11 +139,6 @@ export function WhatIf() {
 
       <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <Disclosure id="whatif-foot-v1" as="p" className="text-body-md text-muted-foreground" />
-        {/* The label may wrap: at 320 it's wider than the screen on one line. */}
-        <ButtonLink variant="secondary" size="md" href={CTA.href} className="self-start py-2 text-left whitespace-normal sm:self-auto">
-
-          Ask a CA what a bad year could mean for you
-        </ButtonLink>
       </div>
 
       {m.live.region}

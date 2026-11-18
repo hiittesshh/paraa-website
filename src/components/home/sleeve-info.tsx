@@ -11,7 +11,7 @@ export interface SleeveInfo {
 
 export const SLEEVE_INFO: Record<SleeveId, SleeveInfo> = {
   us: {
-    what: "Tokens (digital units) that track shares of large US companies.",
+    what: "Tracks the share prices of large US companies.",
     why: "Moves with the share prices of those companies.",
   },
   gold: {

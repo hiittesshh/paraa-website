@@ -33,6 +33,7 @@ export function HeroPhoneFigure({
   const [paused, setPaused] = useState(false);
   const [away, setAway] = useState(false);
   const [ready, setReady] = useState(!splash);
+  const [started, setStarted] = useState(false);
   const n = screens.length;
 
   useEffect(() => {
@@ -49,28 +50,46 @@ export function HeroPhoneFigure({
     };
   }, []);
 
-  // Start the splash once the page has hydrated and painted, so it doesn't run while the browser is busiest (owner:
-  // "the animation feels choppy"). Before this, html.js holds its CSS animations paused (hero-b.css).
+  // Start the splash once the page has loaded and the browser is idle (audit D2: TBT), so it doesn't run while the main
+  // thread is busiest. Before this, html.js holds its CSS animations paused (hero-b.css); layout.tsx has a safety net.
   const figure = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = figure.current;
-    if (!el || el.hasAttribute("data-go")) return;
-    let r2 = 0;
-    const r1 = requestAnimationFrame(() => {
-      r2 = requestAnimationFrame(() => el.setAttribute("data-go", ""));
-    });
+    if (!el) return;
+    if (el.hasAttribute("data-go")) {
+      setStarted(true);
+      return;
+    }
+    let id = 0;
+    let r1 = 0;
+    const go = () => {
+      el.setAttribute("data-go", "");
+      setStarted(true);
+    };
+    const idle = () => {
+      id = typeof requestIdleCallback === "function" ? requestIdleCallback(go, { timeout: 1500 }) : window.setTimeout(go, 200);
+    };
+    const kick = () => {
+      r1 = requestAnimationFrame(idle);
+    };
+    const net = window.setTimeout(go, 4100); // layout.tsx's safety net marks the figure at 4 s; follow it
+    if (document.readyState === "complete") kick();
+    else addEventListener("load", kick, { once: true });
     return () => {
+      removeEventListener("load", kick);
       cancelAnimationFrame(r1);
-      cancelAnimationFrame(r2);
+      if (typeof cancelIdleCallback === "function") cancelIdleCallback(id);
+      clearTimeout(id);
+      clearTimeout(net);
     };
   }, []);
 
   // The screens wait for the splash to finish (it only plays when motion is welcome).
   useEffect(() => {
-    if (!moving || ready) return;
+    if (!moving || ready || !started) return;
     const t = setTimeout(() => setReady(true), SPLASH_MS);
     return () => clearTimeout(t);
-  }, [moving, ready]);
+  }, [moving, ready, started]);
 
   useEffect(() => {
     if (!moving || !ready || paused || away) return;

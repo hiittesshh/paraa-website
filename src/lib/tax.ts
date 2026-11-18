@@ -1,7 +1,7 @@
-// Tax estimate for the basket's income, as Paraa states its position (round 3): nothing is taxed
-// when you invest; profit is business income from derivatives, taxed at the investor's own slab
-// rate plus 4% health and education cess. Deliberately simple: no surcharge, rebate or regime
-// maths. The page says so and sends the real answer to the investor's CA.
+// Illustrative tax arithmetic only. It is not on the page (the estimator was removed, 14 Nov 2026). It uses
+// the investor's own slab rate plus 4% cess as an EXAMPLE and does not model tax deducted at source (TDS),
+// surcharge, rebates or any flat rate for virtual digital assets. Which rules apply is for a CA or lawyer to
+// confirm; if an estimator comes back, its wording must not present this as the rule for every user.
 
 export const CESS = 0.04;
 export const SLAB_RATES = [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3] as const;

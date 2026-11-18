@@ -3,7 +3,7 @@
 // per action across the page ("Ask a CA").
 //
 // primary: one action per screen (hero "Ask a CA", form submit). secondary: outline (header "Ask a CA",
-// "Ask another question", "Try again", "Copy my question"). quiet: no border (reset, prompts, Copy).
+// "Ask another question", "Try again", "Copy my question"). quiet: no border (reset, prompts, Copy). gold: the header CTA.
 //
 // No client directive here on purpose, so server components can import ButtonLink. <Button> attaches event
 // handlers and a measuring ref, so render it from a client component (every Button on the page lives in
@@ -22,6 +22,8 @@ const buttonVariants = cva(
           "border-primary bg-primary text-primary-foreground hover:border-primary-hover hover:bg-primary-hover active:bg-primary-active",
         secondary: "border-input bg-transparent text-foreground hover:border-foreground hover:bg-accent",
         quiet: "border-transparent bg-transparent text-foreground hover:bg-accent",
+        // gold: the header's "Ask a CA" (ink on gold 8.72). Its lift and hover live in .nav-cta (globals.css).
+        gold: "border-transparent bg-brand text-brand-foreground",
       },
       // min-h, not h: a quiet prompt button wraps to two lines at 320 (spec §8, 1.4.12). A one-line
       // button still renders exactly 44 / 48px tall.
@@ -38,7 +40,7 @@ const buttonVariants = cva(
   },
 );
 
-type Variant = "primary" | "secondary" | "quiet";
+type Variant = "primary" | "secondary" | "quiet" | "gold";
 type Size = "md" | "lg" | "icon";
 
 type ButtonProps = Omit<ComponentProps<"button">, "className" | "ref"> & {
@@ -72,11 +74,25 @@ function Button({
   // stays readable. A click on it, or an Enter that would submit the form through it, does nothing.
   const unavailable = loading || ariaDisabled === true || ariaDisabled === "true";
 
-  // Width lock (spec §4.3): measure the idle width as --w; while loading, min-width holds it.
+  // Width lock (spec §4.3): keep the idle width as --w; while loading, min-width holds it. A ResizeObserver reports
+  // the width after layout, and not while loading. (Measuring with getBoundingClientRect in the ref, as before, forced
+  // a style and layout pass for every button at hydration and again on every re-render.) No hooks, so server
+  // components can still import this file.
   const measure = (el: HTMLButtonElement | null) => {
-    if (el && !loading) el.style.setProperty("--w", `${el.getBoundingClientRect().width}px`);
-    if (typeof ref === "function") return ref(el);
-    if (ref) ref.current = el;
+    let ro: ResizeObserver | undefined;
+    if (el && !loading) {
+      ro = new ResizeObserver(([entry]) => {
+        el.style.setProperty("--w", `${entry.borderBoxSize?.[0]?.inlineSize ?? el.getBoundingClientRect().width}px`);
+      });
+      ro.observe(el, { box: "border-box" });
+    }
+    const user = typeof ref === "function" ? ref(el) : void (ref && (ref.current = el));
+    return () => {
+      ro?.disconnect();
+      if (typeof user === "function") user();
+      else if (ref && typeof ref !== "function") ref.current = null;
+      else if (typeof ref === "function") ref(null);
+    };
   };
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {

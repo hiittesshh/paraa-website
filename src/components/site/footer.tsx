@@ -3,7 +3,6 @@
 // (R14). Registrations, company details, grievance officer and legal page links come back only when every
 // field is real (content-rules.md §0.2); they aren't built as empty slots.
 import { cacheLife } from "next/cache";
-import { ButtonLink } from "@/components/ui/button";
 import { Disclosure } from "@/components/ui/disclosure";
 import { FooterLink } from "@/components/ui/link";
 import { APP_LINK, BLOG_LINK, CTA, NAV } from "@/lib/nav";
@@ -11,9 +10,17 @@ import { Brand } from "./brand";
 
 const LINKS: readonly { href: string; label: string; external?: boolean }[] = [
   ...NAV,
-  CTA,
   ...(APP_LINK ? [APP_LINK] : []),
   ...(BLOG_LINK ? [BLOG_LINK] : []),
+  // Plain text link to the form: "Ask a CA" as a button lives only in the header and the form section.
+  { href: CTA.href, label: "Send us a question" },
+];
+
+// Draft pages, noindex until a lawyer has reviewed them.
+const LEGAL_LINKS: readonly { href: string; label: string }[] = [
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/risk-disclosure", label: "Risk disclosure" },
 ];
 
 /** The copyright year, cached for a day (Cache Components forbids a bare new Date() in a prerender). */
@@ -34,25 +41,33 @@ export function SiteFooter() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-md">
             <Brand loading="lazy" />
-            <p className="mt-5 type-heading">One basket that follows US stocks, gold and crude oil, for residents of India.</p>
+            <p className="mt-5 type-heading">Two baskets for residents of India.</p>
           </div>
-          <ButtonLink variant="primary" size="lg" href={CTA.href} className="self-start lg:self-auto">
-            {CTA.label}
-          </ButtonLink>
         </div>
 
         <div className="mt-12 flex flex-col gap-6 border-t pt-8 lg:flex-row lg:items-center lg:justify-between">
-          <nav aria-label="Site">
-            <ul className="flex flex-wrap gap-x-8 gap-y-0">
-              {LINKS.filter((link) => link.href !== CTA.href).map((link) => (
-                <li key={link.href}>
-                  <FooterLink href={link.href} external={link.external}>
-                    {link.label}
-                  </FooterLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="flex flex-col gap-2">
+            <nav aria-label="Site">
+              <ul className="flex flex-wrap gap-x-8 gap-y-0">
+                {LINKS.map((link) => (
+                  <li key={link.href}>
+                    <FooterLink href={link.href} external={link.external}>
+                      {link.label}
+                    </FooterLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Legal">
+              <ul className="flex flex-wrap gap-x-8 gap-y-0">
+                {LEGAL_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <FooterLink href={link.href}>{link.label}</FooterLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
           <Disclosure id="otp-v1" as="p" className="max-w-md text-body-md font-semibold text-foreground" />
         </div>
 

@@ -25,7 +25,7 @@ export function Brand({ loading = "eager", className }: { loading?: "eager" | "l
     <a
       href="/#top"
       aria-label="Paraa Capital, home"
-      className={cn("inline-flex min-h-11 shrink-0 items-center rounded-sm", className)}
+      className={cn("inline-flex min-h-11 shrink-0 items-center rounded-full", className)}
     >
       {/* The link carries the name; the image is decorative inside it (alt=""). */}
       {/* eslint-disable-next-line @next/next/no-img-element -- getImageProps() output: optimised, no client JS */}

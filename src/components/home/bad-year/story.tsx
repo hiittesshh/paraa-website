@@ -58,9 +58,14 @@ export function StoryPrototype({ m }: { m: BadYear }) {
     const el = track.current;
     if (!el) return;
     let raf = 0;
+    // The header height is read once (and on resize), not in every scroll frame.
+    let header = 64;
+    const readHeader = () => {
+      header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) * 16 || 64;
+    };
+    readHeader();
     const frame = () => {
       raf = 0;
-      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) * 16 || 64;
       const r = el.getBoundingClientRect();
       const run = r.height - (innerHeight - header);
       const p = run > 0 ? Math.min(1, Math.max(0, (header - r.top) / run)) : 0;
@@ -72,10 +77,14 @@ export function StoryPrototype({ m }: { m: BadYear }) {
     };
     frame();
     addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
+    const onResize = () => {
+      readHeader();
+      onScroll();
+    };
+    addEventListener("resize", onResize);
     return () => {
       removeEventListener("scroll", onScroll);
-      removeEventListener("resize", onScroll);
+      removeEventListener("resize", onResize);
       if (raf) cancelAnimationFrame(raf);
     };
   }, [last]);

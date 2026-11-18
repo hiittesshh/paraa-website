@@ -32,8 +32,9 @@ function candidates(): HTMLElement[] {
     basketTail.querySelectorAll<HTMLElement>(SELECTOR).forEach((el) => all.add(el));
   }
   // Leaves only: an element that contains another candidate is left alone, so nothing moves twice.
-  // Never inside the calculator (owner, 14 Nov 2026: "don't play entry animation inside calculator").
-  const list = [...all].filter((el) => !el.closest("nav, form, [role='tablist'], .ms-pick, svg, [aria-hidden='true'], #what-if") && !el.querySelector("#what-if"));
+  // Never inside the calculator (owner, 14 Nov 2026: "don't play entry animation inside calculator"), nor inside the money
+  // loop: its route is measured from the icon centres, so the steps must not move on their own (the block around it lands).
+  const list = [...all].filter((el) => !el.closest("nav, form, [role='tablist'], .ms-pick, svg, [aria-hidden='true'], #what-if, .ml-stage") && !el.querySelector("#what-if"));
   return list.filter((el) => !list.some((other) => other !== el && el.contains(other)));
 }
 
@@ -63,16 +64,13 @@ export function SectionEntrance() {
     });
     const io = new IntersectionObserver(
       (entries) => {
+        // Sorted by the rectangles the observer already measured: no layout read here.
         const arriving = entries
           .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
           .flatMap((e) => {
             io.unobserve(e.target);
             return watched.get(e.target) ?? [];
-          })
-          .sort((a, b) => {
-            const ra = a.getBoundingClientRect();
-            const rb = b.getBoundingClientRect();
-            return ra.top - rb.top || ra.left - rb.left;
           });
         arriving.forEach((el, i) => {
           el.style.transitionDelay = `${Math.min(i * 85, 400)}ms`;

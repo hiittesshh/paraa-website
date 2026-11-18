@@ -10,6 +10,24 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Don't advertise the framework.
+  poweredByHeader: false,
+  // Security headers on every route. Strict-Transport-Security is left to Vercel. The CSP is
+  // frame-ancestors only: a script-src/default-src policy can break Next's inline scripts.
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
   // Tailwind runs through PostCSS (postcss.config.mjs), the documented setup. The old custom
   // `@tailwindcss/turbopack` loader rule missed source changes, so new classes didn't appear in dev.
 };

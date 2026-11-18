@@ -209,7 +209,7 @@
 
 /* ── 5. Layout tokens (surface-independent, so safe on :root) ── */
 :root {
-  --header-h: 4rem;      /* 64 at every width */
+  --header-h: 4.5rem;    /* 72: the band the floating nav pill hangs in (12 gap + 56 pill + 4) */
   --readout-h: 3rem;     /* 48 mobile result readout */
   --gutter: 1rem;        /* 16 */
   --container: 75rem;    /* 1200 including gutters */
@@ -374,7 +374,79 @@ html[data-look="dark"] :is([data-header], .hb-hero) {
   background-color: var(--p-ink);
   color: var(--p-white);
 }
-html[data-look="dark"] [data-header] { border-bottom-color: rgb(255 255 255 / .08); }
+/* The glass nav (header.tsx, mobile-menu.tsx), owner 18 Nov 2026: "glass with gold accent". A floating frosted bar and, below
+   1024, the open menu's card: a warm-white (light look) or ink (dark look) tint over a real backdrop blur, a 1px
+   highlight edge and one wide, soft shadow. Gold is the only colour: the active link's underline, the "Ask a CA" fill, the
+   menu's active marker. All tokens are the brand's (--p-gold, --p-ink, white); nothing new.
+   Contrast, worst case (pure black / pure white scrolling underneath, so a real page is always better): light look, ink
+   text 8.3:1 and the quieter ink-1 links 6.1:1; dark look, white 6.2:1 and grey-200 5.0:1; ink on gold 8.72:1 (9.83 on
+   the hover gold). Light tint .78 is the lowest alpha that keeps the bar clean rather than muddy over ink sections.
+   The pill's blur lives on ::before, not on the pill: a backdrop-filter element becomes the "backdrop root" for its
+   descendants, which would stop the menu card (a descendant of the pill) from blurring the page. */
+:root {
+  --nav-tint: rgb(255 252 246 / .78);
+  --nav-edge: rgb(255 255 255 / .55);
+  --nav-shadow: 0 10px 40px -10px rgb(39 42 51 / .22), 0 2px 8px -2px rgb(39 42 51 / .08);
+  --nav-fg: var(--p-ink);
+  --nav-fg-quiet: var(--p-ink-1);
+  --nav-hover: rgb(39 42 51 / .06);
+  --nav-ring: var(--p-ink);
+  --nav-halo: rgb(255 255 255 / .85);
+  --nav-solid: var(--p-white);
+}
+html[data-look="dark"] {
+  --nav-tint: rgb(39 42 51 / .74);
+  --nav-edge: rgb(255 255 255 / .12);
+  --nav-shadow: 0 10px 40px -10px rgb(0 0 0 / .55), 0 2px 8px -2px rgb(0 0 0 / .3);
+  --nav-fg: var(--p-white);
+  --nav-fg-quiet: var(--p-grey-200);
+  --nav-hover: rgb(255 255 255 / .08);
+  --nav-ring: var(--p-white);
+  --nav-halo: rgb(39 42 51 / .9);
+  --nav-solid: var(--p-ink-800);
+}
+.nav-pill { position: relative; isolation: isolate; border: 1px solid var(--nav-edge); box-shadow: var(--nav-shadow), inset 0 1px 0 var(--nav-edge); }
+.nav-pill::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background-color: var(--nav-solid); }
+.nav-card { border: 1px solid var(--nav-edge); border-radius: 1.5rem; background-color: var(--nav-solid); box-shadow: var(--nav-shadow), inset 0 1px 0 var(--nav-edge); }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .nav-pill::before { background-color: var(--nav-tint); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); }
+  .nav-card { background-color: var(--nav-tint); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); }
+}
+/* Focus: a ring that shows on glass, beige, ink and gold alike: ink (white in the dark look), a 2px gap filled by a halo. */
+[data-header] :is(a, button, summary):focus-visible { outline: 2px solid var(--nav-ring); outline-offset: 2px; box-shadow: 0 0 0 5px var(--nav-halo); }
+
+/* Links: medium weight, ink; the active one (aria-current, set by ScrollState) and hover draw a 2px gold underline that
+   grows from the centre. Hover is a half-strength preview. */
+.nav-link { color: var(--nav-fg-quiet); font-weight: 500; transition: color 150ms ease-out; }
+.nav-link::after {
+  content: ""; position: absolute; left: 0.875rem; right: 0.875rem; bottom: 0.4rem; height: 2px; border-radius: 2px;
+  background-color: var(--p-gold); box-shadow: 0 0 0 0.5px rgb(39 42 51 / .35);
+  transform: scaleX(0); transform-origin: 50% 50%; opacity: 0;
+  transition: transform 320ms var(--ease-out), opacity 200ms ease-out;
+}
+html[data-look="dark"] .nav-link::after { box-shadow: none; }
+.nav-link:hover { color: var(--nav-fg); }
+.nav-link:hover::after { transform: scaleX(.55); opacity: .75; }
+.nav-link[aria-current="location"] { color: var(--nav-fg); font-weight: 600; }
+.nav-link[aria-current="location"]::after { transform: scaleX(1); opacity: 1; }
+.nav-icon { color: var(--nav-fg-quiet); transition: color 150ms ease-out, background-color 150ms ease-out; }
+.nav-icon:hover, details[open] > summary.nav-icon { color: var(--nav-fg); background-color: var(--nav-hover); }
+
+/* "Ask a CA": filled gold, ink text (8.72:1), a hairline of deeper gold for definition on beige, a soft lift on hover. */
+.nav-cta {
+  background-color: var(--p-gold); color: var(--p-ink); border: 1px solid var(--p-gold-600);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .45) inset, 0 4px 12px -4px rgb(185 136 24 / .55);
+  transition: transform 200ms var(--ease-out), box-shadow 200ms ease-out, background-color 150ms ease-out;
+}
+.nav-cta:hover { background-color: var(--p-gold-400); transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 8px 18px -6px rgb(185 136 24 / .65); }
+.nav-cta:active { transform: translateY(0); background-color: var(--p-gold-500); }
+
+/* Menu rows (mobile): a plain list, a gold marker on the current one. */
+.nav-row { color: var(--nav-fg-quiet); font-weight: 500; transition: color 150ms ease-out, background-color 150ms ease-out; }
+.nav-row:hover { color: var(--nav-fg); background-color: var(--nav-hover); }
+.nav-row[aria-current="location"] { color: var(--nav-fg); font-weight: 600; }
+.nav-row::before { content: ""; position: absolute; left: 0.5rem; top: 50%; width: 3px; height: 1.25rem; margin-top: -0.625rem; border-radius: 2px; background-color: var(--p-gold); transform: scaleY(0); transition: transform 240ms var(--ease-out); }
+.nav-row[aria-current="location"]::before { transform: scaleY(1); }
 html[data-look="dark"] [data-top-sentinel] { background: var(--p-ink); }
 /* The gold logo on the light sand header: a hairline ink edge gives the letters definition. */
 html:not([data-look="dark"]) .theme-beige img { filter: drop-shadow(0 0 0.5px rgb(39 42 51 / .55)) drop-shadow(0 1px 1px rgb(39 42 51 / .25)); }
@@ -388,3 +460,28 @@ html:not([data-look="dark"]) .theme-beige img { filter: drop-shadow(0 0 0.5px rg
 [data-land="card"]:not([data-landed]) { opacity: 0; transform: perspective(1100px) translateY(36px) rotateX(-38deg) scale(.94); }
 [data-land="block"]:not([data-landed]) { opacity: 0; transform: translateY(60px); }
 [data-land][data-landed] { opacity: 1; transform: none; clip-path: inset(-0.25em -0.25em -0.35em -0.25em); }
+
+/* First-load cost (D2): the sections far below the first screen skip their first style/layout/paint until they near the
+   viewport. `auto` in contain-intrinsic-size remembers the real height once a section has been shown, so the scrollbar and
+   anchor jumps settle; the number is only the first guess (about the mobile height). Find-in-page, anchors and focus still
+   reach skipped content (the browser lays it out on demand). Never when printing. */
+@media screen {
+  main > #how, main > #security, main > #numbers, main > #faq, main > #ask, body > footer.theme-ink { content-visibility: auto; }
+  main > #how { contain-intrinsic-size: auto 1200px; }
+  main > #security { contain-intrinsic-size: auto 1600px; }
+  main > #numbers { contain-intrinsic-size: auto 1450px; }
+  main > #faq { contain-intrinsic-size: auto 1700px; }
+  main > #ask { contain-intrinsic-size: auto 1850px; }
+  body > footer.theme-ink { contain-intrinsic-size: auto 1080px; }
+}
+@media screen and (min-width: 1024px) {
+  main > #how { contain-intrinsic-size: auto 1030px; }
+  main > #security { contain-intrinsic-size: auto 1120px; }
+  main > #numbers { contain-intrinsic-size: auto 1060px; }
+  main > #faq { contain-intrinsic-size: auto 1220px; }
+  main > #ask { contain-intrinsic-size: auto 960px; }
+  body > footer.theme-ink { contain-intrinsic-size: auto 760px; }
+}
+
+/* Audit D2: animated scenes that are off screen stand still (components/motion/offscreen-pause.tsx). */
+[data-offscreen], [data-offscreen] *, [data-offscreen] *::before, [data-offscreen] *::after { animation-play-state: paused !important; }

@@ -51,14 +51,26 @@ export function Basket3DPrototype({ m }: { m: BadYear }) {
     let raf = 0;
     const until = performance.now() + 1100;
     const place = () => {
+      // Read everything first, then write: no layout is forced between the reads.
       const box = root.getBoundingClientRect();
+      const items: { label: HTMLElement; r: DOMRect; w: number; h: number }[] = [];
       root.querySelectorAll<HTMLElement>("[data-label]").forEach((label) => {
         const top = root.querySelector<HTMLElement>(`.is-${label.dataset.label} .b3-solid .m3-top`);
         if (!top) return;
-        const r = top.getBoundingClientRect();
-        label.style.transform = `translate(${r.left + r.width / 2 - box.left}px, ${r.top - box.top}px) translate(-50%, calc(-100% - 10px))`;
-        label.style.opacity = "1";
+        items.push({ label, r: top.getBoundingClientRect(), w: label.offsetWidth, h: label.offsetHeight });
       });
+      const placed: { l: number; r: number; t: number; b: number }[] = [];
+      for (const { label, r, w, h } of items) {
+        const cx = r.left + r.width / 2 - box.left;
+        let y = r.top - box.top - 10 - h; // the label's top edge
+        // Neighbouring labels can be wider than the gap between blocks (D4): lift this one clear of any it overlaps.
+        for (const p of placed) {
+          if (cx - w / 2 < p.r && cx + w / 2 > p.l && y < p.b && y + h > p.t) y = p.t - h - 4;
+        }
+        placed.push({ l: cx - w / 2, r: cx + w / 2, t: y, b: y + h });
+        label.style.transform = `translate(${cx}px, ${y}px) translate(-50%, 0)`;
+        label.style.opacity = "1";
+      }
     };
     const loop = (t: number) => {
       place();
@@ -130,7 +142,9 @@ export function Basket3DPrototype({ m }: { m: BadYear }) {
         <div className="mt-auto border-t pt-5" style={{ borderColor: "rgb(255 255 255 / .1)" }}>
           <p className="text-body-md text-muted-foreground">After one year</p>
           <p className="num mt-1 flex flex-wrap items-baseline gap-x-3 leading-none">
+            <span className="sr-only">After one year: </span>
             <span className="text-[3rem] font-bold tracking-[-0.04em] text-brand">{m.value}</span>
+            <span className="sr-only">. You put in: </span>
             <span className="text-body-lg font-semibold text-muted-foreground line-through decoration-1">{formatINR(m.amount)}</span>
           </p>
           <p className="num mt-2 text-body-md font-semibold">

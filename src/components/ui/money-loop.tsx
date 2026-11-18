@@ -1,30 +1,40 @@
 "use client";
 
-// Where your money goes (spec §4.11), as a loop (owner, 13 Nov 2026: "the pulses ... too basic, refine that
+// From sign-up to withdrawal (spec §4.11), as a loop (owner, 13 Nov 2026: "the pulses ... too basic, refine that
 // properly"). The road in runs along the top (your bank → Paraa wallet → basket units), turns down at maturity, and
 // the road back runs along the bottom (Paraa wallet → your bank, in your name). A gold ₹ coin travels the route on
 // one clock, easing into each step and resting there; a gold trail draws behind it; each step lights and lifts as the
 // coin arrives. Below 1024 the steps are one column and the route runs down it.
 //
 // The list is the content (a semantic <ol>, server-rendered, readable with JS off); the route, coin, trail and the
-// "Matures" label are decorative. The route is measured from the step icons, so it follows the layout at any
-// width. It runs only on screen, pauses on a hidden tab and by its control (WCAG 2.2.2), and under reduced motion
+// "Matures" label are decorative. The route is measured from the step icons' centres (they never translate, only
+// scale about the centre), so it follows the layout at any width and runs through the middle of every node. It runs only on screen, pauses on a hidden tab and by its control (WCAG 2.2.2), and under reduced motion
 // shows the whole route drawn, every step lit, with no coin.
 //
 // Custody isn't shown: a node is added only once custody is confirmed (spec §12).
-import { Landmark, Layers, Pause, Play, Wallet, type LucideIcon } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Landmark, Layers, Pause, Play, ScanFace, Wallet, type LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import "./money-loop.css";
 
-type Step = { node: string; how: string; icon: LucideIcon };
+type Step = { node: string; how: ReactNode; icon: LucideIcon };
 
+// The journey in the order it happens, in plain words (merged with the old step cards, Nov 2026).
 const STEPS: readonly Step[] = [
-  { node: "Your bank account", how: "You pay in rupees", icon: Landmark },
-  { node: "Paraa wallet", how: "By UPI or bank transfer, verified", icon: Wallet },
-  { node: "Basket units", how: "Invested at the next daily price", icon: Layers },
-  { node: "Paraa wallet", how: "Redeemed after it matures", icon: Wallet },
-  { node: "Your bank account, in your name", how: "Withdrawn in rupees", icon: Landmark },
+  {
+    node: "Verify your identity",
+    how: (
+      <>
+        <abbr title="know-your-customer checks">KYC</abbr> (know-your-customer checks) in the Paraa app: PAN, Aadhaar
+        through DigiLocker and a face scan.
+      </>
+    ),
+    icon: ScanFace,
+  },
+  { node: "Add money", how: "Pay in rupees by UPI or bank transfer. We verify the payment before you can invest it.", icon: Wallet },
+  { node: "Invest", how: "Your money buys units of the basket you choose, at the next price.", icon: Layers },
+  { node: "Redeem", how: "When your investment matures, redeem it back to your wallet.", icon: Wallet },
+  { node: "Withdraw", how: "Withdraw in rupees to a verified bank account in your name.", icon: Landmark },
 ];
 
 // The clock (ms): rest at the start, then for each leg a move and a rest at its step, then a hold with the whole
@@ -207,7 +217,7 @@ export function MoneyLoop({ className }: { className?: string }) {
           </g>
         </svg>
 
-        <ol aria-label="Where your money goes" className="ml-list">
+        <ol aria-label="From sign-up to withdrawal" className="ml-list">
           {STEPS.map((step, i) => {
             const Icon = step.icon;
             return (
@@ -216,7 +226,13 @@ export function MoneyLoop({ className }: { className?: string }) {
                   <Icon strokeWidth={1.75} />
                 </span>
                 <span className="ml-text">
-                  <span className="ml-name">{step.node}</span>
+                  <span className="ml-num" aria-hidden>
+                    Step {i + 1}
+                  </span>
+                  <span className="ml-name">
+                    <span className="sr-only">Step {i + 1}: </span>
+                    {step.node}
+                  </span>
                   <span className="ml-how">{step.how}</span>
                 </span>
               </li>

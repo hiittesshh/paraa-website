@@ -7,15 +7,19 @@
 //   3. a click outside the header closes it;
 //   4. focus leaving the menu closes it, so it never hides what has focus (WCAG 2.4.11);
 //   5. widening to 1024 closes it.
-// The toggle's name is "Menu" closed and "Close menu" open (it stays "Menu" without JS). No CTA inside
-// the panel: the header's "Ask a CA" stays visible above it (v1.1, N13). The panel fades over 200ms
-// where browsers can animate ::details-content, instantly elsewhere.
+// The toggle's name is "Menu" closed and "Close menu" open (it stays "Menu" without JS). The panel is a plain list (no arrows) ending with the look toggle as a labelled row, since
+// the pill has no toggle below 1024. No CTA inside
+// the panel: the header's gold "Ask a CA" stays visible above it (v1.1, N13). The panel is a glass card under the bar (its
+// width, 8px gap; the same blur, tint and edge: .nav-card in globals.css), a plain list whose current row carries a gold
+// marker. Rows use the same short labels as the desktop links ("Calculator"). It fades over 200ms where browsers can
+// animate ::details-content, instantly elsewhere.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
-import { BLOG_LINK, NAV } from "@/lib/nav";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { BLOG_LINK, HEADER_NAV } from "@/lib/nav";
 import { cn } from "@/lib/utils";
+import { LookToggle } from "./look-toggle";
 
-const ROWS: readonly { href: string; label: string; external?: boolean }[] = [...NAV, ...(BLOG_LINK ? [BLOG_LINK] : [])];
+const ROWS: readonly { id?: string; href: string; label: string; short?: string; page?: true; external?: boolean }[] = [...HEADER_NAV, ...(BLOG_LINK ? [BLOG_LINK] : [])];
 
 export function MobileMenu({ className }: { className?: string }) {
   const ref = useRef<HTMLDetailsElement>(null);
@@ -79,36 +83,36 @@ export function MobileMenu({ className }: { className?: string }) {
     >
       <summary
         aria-label={open ? "Close menu" : "Menu"}
-        className="grid size-11 cursor-pointer list-none place-items-center rounded-sm border border-input text-foreground transition-colors duration-150 ease-out hover:border-foreground [&::-webkit-details-marker]:hidden"
+        className="nav-icon grid size-11 cursor-pointer list-none place-items-center rounded-full [&::-webkit-details-marker]:hidden"
       >
         <Menu aria-hidden className="size-5 group-open:hidden" />
         <X aria-hidden className="hidden size-5 group-open:block" />
       </summary>
 
-      {/* Positioned against the header, so it spans the full width under it. */}
-      <div data-lenis-prevent className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-var(--header-h))] overflow-y-auto border-b bg-background shadow-panel">
-        <nav aria-label="Main menu" className="container-page py-3">
-          <ul className="divide-y">
+      {/* Positioned against the pill (relative): the pill's width, a rounded card 8px under it. */}
+      <div data-lenis-prevent className="nav-card absolute inset-x-0 top-full z-50 mt-2 max-h-[calc(100dvh-var(--header-h)-1rem)] overflow-y-auto">
+        <nav aria-label="Main menu" className="p-2">
+          <ul>
             {ROWS.map((row) => (
               <li key={row.href}>
                 {/* A plain <a> (v1.5, decision 68): HashHandler takes the in-page jump over. */}
                 <a
                   href={row.href}
                   onClick={close}
+                  data-nav-id={row.page ? undefined : row.id}
                   {...(row.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="flex min-h-13 items-center justify-between text-body-lg font-semibold text-foreground"
+                  className="nav-row relative flex min-h-12 items-center gap-1.5 rounded-xl px-3.5 text-body-lg"
                 >
-                  {row.label}
+                  {row.short ?? row.label}
                   {row.external && <span className="sr-only"> (opens in a new tab)</span>}
-                  {row.external ? (
-                    <ArrowUpRight aria-hidden className="size-5 text-muted-foreground" />
-                  ) : (
-                    <ArrowRight aria-hidden className="size-5 text-muted-foreground" />
-                  )}
+                  {row.external && <ArrowUpRight aria-hidden className="size-4" />}
                 </a>
               </li>
             ))}
           </ul>
+          <div className="mt-1 border-t border-(--nav-edge) pt-1">
+            <LookToggle variant="row" />
+          </div>
         </nav>
       </div>
     </details>

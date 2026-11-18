@@ -34,7 +34,10 @@ export type DisclosureId =
   | "fiu-band-v1"
   | "lose-money-v2"
   | "hold-units-cell-v1"
-  | "otp-cell-v1";
+  | "otp-cell-v1"
+  | "risk-usgo-v1"
+  | "risk-debtarb-v1"
+  | "not-advice-v1";
 
 export const DISCLOSURES: Record<DisclosureId, (ctx: DisclosureContext) => ReactNode> = {
   // Hero B (prototype v2, review 2), word for word from the v2 registry.
@@ -45,6 +48,23 @@ export const DISCLOSURES: Record<DisclosureId, (ctx: DisclosureContext) => React
   ),
   "hold-units-cell-v1": () => <>A unit follows its basket’s value. It isn’t a share in a fund, or a claim on gold or oil.</>,
   "otp-cell-v1": () => <>Not by call, not by message. Anyone who asks isn’t us.</>,
+
+  // What you're buying, "What can go wrong" on the two basket cards. Draft, pending legal review.
+  "risk-usgo-v1": () => (
+    <>
+      You can lose money. Shares, gold and oil can all fall together. A stronger rupee lowers your value in rupees; a
+      weaker one raises it. Nobody can promise you a result.
+    </>
+  ),
+  // Draft, pending legal review.
+  "risk-debtarb-v1": () => (
+    <>
+      You can lose money. Debt funds fall when interest rates rise, or if a borrower doesn’t repay. Arbitrage funds can
+      gain very little, or fall. Nobody can promise you a result.
+    </>
+  ),
+  // Under the two basket cards, once. Draft, pending legal review.
+  "not-advice-v1": () => <>This isn’t personal advice.</>,
 
   // Footer (owner-protected, unchanged).
   "global-risk-v3": () => (

@@ -1,6 +1,12 @@
 /* Where your money goes, as a loop (owner, 13 Nov 2026). Below 1024: one column, the route down the icons. From
    1024: the road in along the top (three steps), the turn at maturity on the right, the road back along the bottom
-   (two steps), and the step in hand set large in the middle. The route and coin are drawn by money-loop.tsx. */
+   (two steps), and the step in hand set large in the middle. The route and coin are drawn by money-loop.tsx.
+
+   Alignment: the route is measured from each .ml-dot's centre, so nothing may move a dot off its layout position
+   once measured: no translate on a dot or step (the entrance animation skips .ml-stage; the current dot only scales
+   about its centre). Steps share one centre axis by layout: stacked, the dot column is a fixed --dot wide, so every
+   dot centre is --dot / 2 from the left; looped, each step is a centred column with the dot first, so dots in a row
+   share one top and one centre line, whatever the label heights. */
 
 .ml { position: relative; }
 .ml-stage { --ml-wide: 0; --dot: 3rem; position: relative; }
@@ -24,11 +30,12 @@
 .ml-dot::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid var(--p-gold); opacity: 0; }
 .ml-text { display: grid; gap: 0.25rem; }
 .ml-name { color: var(--foreground); font-size: 1.0625rem; line-height: 1.5rem; font-weight: 700; text-wrap: balance; transition: color 450ms ease; }
+.ml-num { color: var(--p-gold); font-size: 0.75rem; line-height: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .ml-how { color: var(--copy); font-size: 0.9375rem; line-height: 1.375rem; text-wrap: pretty; }
 
 .ml-step[data-reached] .ml-dot { border-color: rgb(253 192 55 / .7); color: var(--p-gold); box-shadow: 0 0 0 4px rgb(253 192 55 / .08); }
 .ml-step[data-current] .ml-dot {
-  border-color: var(--p-gold); transform: translateY(-3px) scale(1.06);
+  border-color: var(--p-gold); transform: scale(1.06); /* scale only: it grows about its centre, so the route stays through it */
   box-shadow: 0 0 0 6px rgb(253 192 55 / .12), 0 0 40px 4px rgb(253 192 55 / .35), 0 12px 24px -8px rgb(0 0 0 / .6);
 }
 @media (prefers-reduced-motion: no-preference) {

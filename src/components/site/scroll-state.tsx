@@ -10,6 +10,9 @@
 import { useEffect } from "react";
 import { NAV } from "@/lib/nav";
 
+// Page items (About) are separate routes with no section on the homepage, so the scrollspy skips them.
+const SECTIONS = NAV.filter((item) => !item.page);
+
 export function ScrollState() {
   useEffect(() => {
     const header = document.querySelector<HTMLElement>("[data-header]");
@@ -23,17 +26,19 @@ export function ScrollState() {
   }, []);
 
   useEffect(() => {
-    const links = new Map<string, HTMLElement>();
-    document.querySelectorAll<HTMLElement>("[data-header] a[data-nav-id]").forEach((a) => links.set(a.dataset.navId!, a));
+    const links = new Map<string, HTMLElement[]>(); // the pill link and the menu row share an id
+    document.querySelectorAll<HTMLElement>("[data-header] a[data-nav-id]").forEach((a) => links.set(a.dataset.navId!, [...(links.get(a.dataset.navId!) ?? []), a]));
 
     const crossing = new Set<string>();
     const update = () => {
       // Page order wins if two sections ever touch the line at once.
-      const current = NAV.find((item) => crossing.has(item.id))?.id;
-      links.forEach((a, id) => {
-        if (id === current) a.setAttribute("aria-current", "location");
-        else a.removeAttribute("aria-current");
-      });
+      const current = SECTIONS.find((item) => crossing.has(item.id))?.id;
+      links.forEach((anchors, id) =>
+        anchors.forEach((a) => {
+          if (id === current) a.setAttribute("aria-current", "location");
+          else a.removeAttribute("aria-current");
+        }),
+      );
     };
 
     const observer = new IntersectionObserver(
@@ -43,7 +48,7 @@ export function ScrollState() {
       },
       { rootMargin: "-50% 0px -50% 0px" },
     );
-    NAV.forEach(({ id }) => {
+    SECTIONS.forEach(({ id }) => {
       const section = document.getElementById(id);
       if (section) observer.observe(section);
     });
