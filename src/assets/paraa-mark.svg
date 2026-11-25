@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="300" height="282" viewBox="0 0 300 282" fill="none">
-  <rect width="300" height="282" rx="14" fill="#F7F0E9"/>
+  <rect width="300" height="282" rx="14" fill="#F2F0EA"/>
   <g transform="translate(-129 -324.5)">
-    <g fill="#1D3C2F">
+    <g fill="#014134">
       <rect x="184" y="469" width="46" height="69"/>
       <rect x="256" y="438" width="47" height="100"/>
       <rect x="328" y="412" width="47" height="126"/>
       <rect x="176" y="546" width="207" height="12"/>
       <rect x="160" y="565" width="238" height="11"/>
     </g>
-    <g fill="#BD9C53">
+    <g fill="#DDA542">
       <rect x="320" y="396" width="63" height="9"/>
       <circle cx="351.5" cy="369.5" r="13.5"/>
     </g>

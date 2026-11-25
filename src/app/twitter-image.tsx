@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { BRAND_COLORS } from "@/lib/brand-colors";
 
 export const alt = "Paraa Capital: two baskets for residents of India";
 export const size = { width: 1200, height: 630 };
@@ -20,15 +21,16 @@ export default async function TwitterImage() {
           alignItems: "center",
           gap: 64,
           padding: "80px",
-          background: "#1D3C2F",
-          color: "#FFFFFF",
+          backgroundColor: BRAND_COLORS.deep,
+          backgroundImage: `radial-gradient(circle at 88% 12%, ${BRAND_COLORS.glow}, ${BRAND_COLORS.deep} 60%)`,
+          color: BRAND_COLORS.white,
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
         <img src={logo} width={280} height={263} alt="" />
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", width: 96, height: 8, background: "#006336", marginBottom: 36 }} />
-          <div style={{ display: "flex", fontSize: 88, fontWeight: 700, color: "#C3A457", letterSpacing: 2 }}>
+          <div style={{ display: "flex", width: 96, height: 8, background: BRAND_COLORS["gold-line"], marginBottom: 36 }} />
+          <div style={{ display: "flex", fontSize: 88, fontWeight: 700, color: BRAND_COLORS.gold, letterSpacing: 2 }}>
             Paraa Capital
           </div>
           <div style={{ display: "flex", fontSize: 46, marginTop: 20, lineHeight: 1.2 }}>Two baskets for residents of India</div>
