@@ -9,6 +9,7 @@ import { ArrowDownLeft, CalendarClock, Check, ChevronRight, CirclePlus, CircleUs
 import { ButtonLink } from "@/components/ui/button";
 import { Disclosure } from "@/components/ui/disclosure";
 import type { DisclosureId } from "@/content/disclosures";
+import { Money } from "@/components/ui/money";
 import { formatINR } from "@/lib/format";
 import { CTA } from "@/lib/nav";
 import { getImageProps } from "next/image";
@@ -99,7 +100,7 @@ const SCREENS = [
   <Screen key="home" tab="home" title="Home">
     <div className="hb-hero-card">
       <span className="hb-label hb-label-on-ink">Paraa wallet</span>
-      <span className="hb-figure">{formatINR(25_000)}</span>
+      <span className="hb-figure"><Money>{formatINR(25_000)}</Money></span>
       <span className="hb-duo">
         <span data-on="">Add money</span>
         <span>Withdraw</span>
@@ -161,7 +162,7 @@ const SCREENS = [
     </div>
     <div className="hb-amount">
       <span className="hb-label">Amount</span>
-      <span className="hb-figure">{formatINR(AMOUNT)}</span>
+      <span className="hb-figure"><Money>{formatINR(AMOUNT)}</Money></span>
     </div>
     <div className="hb-quick">
       <span>{formatINR(5_000)}</span>
@@ -288,7 +289,7 @@ const FLY = (
 
 export function HeroB() {
   return (
-    <section id="top" aria-labelledby="hero-title" className="hb-hero hb-beige">
+    <section id="top" aria-labelledby="hero-title" className="hb-hero hb-stone">
       {/* The ground: a gold glow and faint rings behind the illustration, a vignette at the edges (hero-b.css). */}
       <span className="hb-ground" aria-hidden />
       <div className="container-page hb-split">

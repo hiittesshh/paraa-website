@@ -21,10 +21,10 @@ function AppleGlyph() {
 function PlayGlyph() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden className="hb-badge-glyph">
-      <path d="M4.5 2.8 13.7 12l-9.2 9.2c-.3-.3-.5-.7-.5-1.2V4c0-.5.2-.9.5-1.2Z" fill="#4DB6E2" />
-      <path d="m16.8 8.9-3.1 3.1L4.5 2.8c.4-.4 1.1-.4 1.7-.1l10.6 6.2Z" fill="#5BC980" />
-      <path d="m16.8 15.1-10.6 6.2c-.6.3-1.3.3-1.7-.1l9.2-9.2 3.1 3.1Z" fill="#EE5B5B" />
-      <path d="m16.8 8.9 3.3 1.9c1.1.6 1.1 1.8 0 2.4l-3.3 1.9L13.7 12l3.1-3.1Z" fill="#FDC037" />
+      <path d="M4.5 2.8 13.7 12l-9.2 9.2c-.3-.3-.5-.7-.5-1.2V4c0-.5.2-.9.5-1.2Z" fill="var(--p-mark-play-blue)" />
+      <path d="m16.8 8.9-3.1 3.1L4.5 2.8c.4-.4 1.1-.4 1.7-.1l10.6 6.2Z" fill="var(--p-mark-play-green)" />
+      <path d="m16.8 15.1-10.6 6.2c-.6.3-1.3.3-1.7-.1l9.2-9.2 3.1 3.1Z" fill="var(--p-mark-play-red)" />
+      <path d="m16.8 8.9 3.3 1.9c1.1.6 1.1 1.8 0 2.4l-3.3 1.9L13.7 12l3.1-3.1Z" fill="var(--p-mark-play-yellow)" />
     </svg>
   );
 }

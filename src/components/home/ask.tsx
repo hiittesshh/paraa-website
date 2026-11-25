@@ -56,7 +56,7 @@ export function Ask() {
         </div>
 
         {/* id="ask-form": the form's permalink target (§7.1), so a post lands with its outcome in view. */}
-        <Panel id="ask-form" className="theme-ink ask-card mt-10 md:mt-12 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:mt-0">
+        <Panel id="ask-form" className="theme-deep ask-card mt-10 md:mt-12 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:mt-0">
           <AskForm />
         </Panel>
       </div>

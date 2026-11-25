@@ -63,7 +63,7 @@ export function Hero() {
           <p className="mt-3 text-body-md text-muted-foreground">Send a question first. You don’t need an account.</p>
         </div>
 
-        <div className="theme-ink rounded-2xl px-6 py-7 sm:px-8 lg:col-span-2 lg:row-start-2 lg:px-10 lg:py-10">
+        <div className="theme-deep rounded-2xl px-6 py-7 sm:px-8 lg:col-span-2 lg:row-start-2 lg:px-10 lg:py-10">
           <h2 className="sr-only">Before you start</h2>
           <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
             {facts.map((fact) => (

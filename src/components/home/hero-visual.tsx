@@ -10,6 +10,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { BriefcaseBusiness, Check, House, Landmark, LayoutGrid, Wallet } from "lucide-react";
 import { Disclosure } from "@/components/ui/disclosure";
 import { Swatch } from "@/components/ui/allocation-bar";
+import { Money } from "@/components/ui/money";
 import { ExampleTag } from "@/components/ui/tag";
 import { SLEEVES } from "@/lib/basket";
 import { cn } from "@/lib/utils";
@@ -21,7 +22,7 @@ export function HeroVisual({ className }: { className?: string }) {
     <figure aria-label="Example of the Paraa app" className={cn("relative", className)}>
       <div aria-hidden className="relative px-6 pb-12 sm:px-10 lg:pb-14">
         {/* The brand block the phone stands on. */}
-        <div className="absolute inset-x-0 top-14 bottom-0 overflow-hidden rounded-2xl bg-brand">
+        <div className="absolute inset-x-0 top-14 bottom-0 theme-deep overflow-hidden rounded-2xl">
           <div className="absolute -right-16 -bottom-24 size-80 rounded-full border-[3rem] border-brand-foreground/5" />
           <div className="absolute -top-20 -left-20 size-64 rounded-full border-[2.5rem] border-brand-foreground/5" />
         </div>
@@ -118,7 +119,7 @@ function Phone() {
         <p className="mt-3 px-5 type-subhead">Invest</p>
 
         {/* The basket card */}
-        <div className="theme-ink mx-4 mt-3 rounded-xl p-4">
+        <div className="theme-deep mx-4 mt-3 rounded-xl p-4">
           <p className="type-label text-muted-foreground">Basket</p>
           <p className="mt-1 text-body-md font-semibold">US stocks, gold and crude oil</p>
           <div className="mt-3 flex flex-wrap gap-1.5">
@@ -137,7 +138,9 @@ function Phone() {
         {/* Amount */}
         <div className="mt-4 px-5">
           <p className="text-micro text-muted-foreground">Amount</p>
-          <p className="type-figure mt-0.5">₹10,000</p>
+          <p className="type-figure mt-0.5">
+            <Money>₹10,000</Money>
+          </p>
         </div>
         <dl className="mx-5 mt-3 divide-y border-y text-body-md">
           <div className="flex justify-between gap-3 py-2">
