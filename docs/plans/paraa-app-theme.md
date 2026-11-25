@@ -1,6 +1,6 @@
 # Plan: Paraa Capital app theme and typography
 
-Status: **waiting for approval**. Nothing in `src/` has been edited. Written 25 Nov 2026.
+Status: **approved 25 Nov 2026** (option 2, all section 6 defaults) and built on `feat/paraa-app-theme`. Sections 1 to 3 record the state before.
 
 Goal: new colours and type across the site. Words, figures, legal text, order, layout, routes, motion and 3D geometry stay.
 

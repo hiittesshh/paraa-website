@@ -1,84 +1,83 @@
-# Design tokens extracted from the design file
+# Design tokens
 
-These were written down **before** any concept was designed. The design file (colors board +
-typography board) is binding. The current grade.capital screenshot was used only to read the
-*tone* (dark canvas, gold as the single accent), not its layout or copy.
+The Paraa Capital app theme (owner, 25 Nov 2026). It replaces the brand board of 11 Nov, the rebrand of 23 Nov and every
+earlier palette and font in this repo. Plan and decisions: [`plans/paraa-app-theme.md`](plans/paraa-app-theme.md).
 
-Code version: [`src/app/globals.css`](../src/app/globals.css) (`@theme`). No component may
-introduce a raw hex value. The site uses the light theme (round 2), so the dark-canvas notes below
-are the original reading of the file, not what ships.
+Code: [`src/app/globals.css`](../src/app/globals.css). Primitives (`--p-*`) hold the only raw colours. Components read roles
+(`--background`, `--primary` ...) where one fits, and a primitive in drawings and one-off pieces. No component may add a raw colour.
+Tools that can't read CSS variables (`themeColor`, share images) use [`src/lib/brand-colors.ts`](../src/lib/brand-colors.ts); its test
+fails if it ever differs from `globals.css`. SVG and PNG artwork in `src/assets` and `src/app` holds the same values.
 
-## 1. Color
+## 1. Colour: about 60% stone, 30% white, 10% green, gold as a small accent
 
-### Brand (labelled in the design file)
-| Token | Hex | Source | Use |
-|---|---|---|---|
-| `--gold-500` (Secondary) | `#FDC037` | labelled | Primary CTA fill, key highlights, focus ring on dark |
-| `--ink-900` (Primary) | `#272A33` | labelled | Dark surfaces, text on gold |
-| `--paper` (Light) | `#F2F2F2` | labelled | Light section background |
-
-### "Main" gold trio (top of the board, unlabelled; eyedropped, approximate)
-| Token | Hex (approx.) | Use |
+| Primitive | Value | Use |
 |---|---|---|
-| `--gold-main-1` | `#FFB000` | Hover on gold CTA |
-| `--gold-main-2` | `#F2A900` | Pressed state / chart line |
-| `--gold-main-3` | `#C68C0A` | Gold on light backgrounds (large text and icons only) |
+| `--p-stone` | `#F2F0EA` | Page background |
+| `--p-white` | `#FFFFFF` | Cards, inputs, nav |
+| `--p-ivory` | `#FCFBF8` | Large panels on deep green |
+| `--p-green` | `#33754B` | Links, selected states, gains |
+| `--p-deep` | `#014134` | Dark sections, large figures, the logo |
+| `--p-darkest` | `#013A2F` | Deepest end of dark sections |
+| `--p-btn-top` to `--p-deep` | `#0D5F4A` to `#014134` | Main button fill, text `--p-btn-text` `#FBF3DF` |
+| `--p-glow` | `#12634D` | The one soft light on a dark section |
+| `--p-pale-1`, `--p-pale-2` | `#E6EFE9`, `#F0F6F2` | Quiet fills |
+| `--p-mid-1`, `--p-mid-2` | `#A9CBB6`, `#5FAA86` | Charts and bars only |
+| `--p-text`, `-2`, `-3` | `#272727`, `#4F514A`, `#66685F` | Main, secondary, muted text. `-3` is also the form border |
+| `--p-hairline` | `#E6E4DC` | Dividers, card borders; secondary text on deep green |
+| `--p-control` | `#DFDBCF` | Decorative outline of pills. Not enough for a form field |
+| `--p-gold`, `--p-gold-2` | `#F3D08A`, `#F6DFAE` | Figures and highlights on deep green |
+| `--p-gold-line` | `#DDA542` | Thin lines, small marks, charts |
+| `--p-gold-btn-top` to `-bottom` | `#F8E4B5` to `#E6BC68` | Main button on deep green, text `--p-deep` |
+| `--p-amber`, `--p-amber-tint` | `#85560A`, `#FAF0DA` | Warnings, a market fall |
+| `--p-loss`, `--p-loss-tint` | `#A3382B`, `#FBF1EF` | A loss or an error only |
 
-### Generated ramps (from "Colors Generator" + "Additional Colors"; approximate)
-| Step | Gold | Dark |
+Derived (no new hue): `--p-shade` (shadows on deep green), `--p-on-deep-soft` (the softer half of a two-tone heading on deep
+green), `--p-art-*` (shading in the drawings). Exceptions: `--p-device-*` is the drawn phone's metal and glass, and `--p-mark-*`
+is other companies' trademark colours.
+
+### Rules
+- Red means a loss or an error. A market fall is amber. Both are chips on their tint when they sit on deep green.
+- Gold stays small: a figure, a line, one mark. No gold sections.
+- A dark section is `.theme-deep`: deep green with one glow. Nested dark panels have none.
+- Alternate sections (`.theme-alt`) stay on stone with a hairline above, so white cards always stand out.
+
+### Measured contrast
+| Pair | Ratio |
+|---|---|
+| `#272727` on stone, on white | 13.1, 14.9 |
+| `#4F514A` on stone, on white | 7.1, 8.1 |
+| `#66685F` on stone, on white, on pale-1 | 5.0, 5.7, 4.8 |
+| `#33754B` on stone, on white, on pale-1 | 4.9, 5.6, 4.7 |
+| White on deep, on glow | 11.6, 7.2 |
+| `#E6E4DC` on deep, on glow | 9.1, 5.7 |
+| `#F3D08A` on deep, on glow | 7.9, 4.9 |
+| `#FBF3DF` on the main button, top and bottom | 6.9, 10.5 |
+| `#014134` on the gold button, top and bottom | 9.3, 6.5 |
+| `#85560A` on `#FAF0DA`; `#A3382B` on `#FBF1EF` | 5.6; 6.0 |
+
+Never: `#DDA542` as text or an icon on light (1.9 to 2.2), `#F3D08A` on `#33754B` (3.8), `#33754B`, amber or red as text on deep
+green (2.1, 1.8, 1.8). `#5FAA86` and `#A9CBB6` are under 3 on light, so a bar in them needs a label.
+
+## 2. Typography
+| Role | Font | Weight |
 |---|---|---|
-| 400 | `#FDD060` | `#888A90` |
-| 500 | `#FDBA2C` | `#62646C` |
-| 600 | `#E5A823` | `#484B55` |
-| 700 | `#BB861A` | `#32353F` |
-| 800 | `#8E6414` | `#1F2027` |
-| 900 | `#5E450F` | `#131416` |
+| h1 to h3, section titles, large standalone figures | Trajan Pro, then Cinzel | 600 |
+| h4 to h6 and every card title, whatever its tag | Poppins | 600 |
+| Body | Poppins | 400 |
+| Labels, buttons, nav, tabs, figures in tables and sentences | Poppins | 500 |
+| Small strong text | Poppins | 600 |
 
-### Alerts (labelled)
-Success `#10B981` · Warning `#FACC15` · Error `#EF4444`
+- Trajan Pro is licensed and not in the repo. To switch to it, add its web files to `public/fonts/` and the `@font-face` rules
+  where `globals.css` says. Its widths differ from Cinzel's, so check heading wraps then.
+- Cinzel has no ₹. In the heading font, figures go through [`components/ui/money.tsx`](../src/components/ui/money.tsx), which sets
+  ₹ in Poppins 500 at 0.8em. Poppins `latin-ext` holds ₹.
+- Headings have no added letter spacing and no capitals transform. Line height: headings 1.2 to 1.3, body 1.5 to 1.6.
+- Never Cinzel for paragraphs, buttons, fields, legal text or anything under 16px.
 
-### Greyscale (labelled, exact)
-50 `#F8F9FD` · 100 `#F1F5F9` · 200 `#E2E8F0` · 300 `#CBD5E1` · 400 `#94A3B8` ·
-500 `#64748B` · 600 `#475569` · 700 `#334155` · 800 `#1E293B` · 900 `#0F172A`
-
-### Contrast rules that fall out of this palette (WCAG AA, 4.5:1 body text)
-| Pair | Ratio (approx.) | Verdict |
-|---|---|---|
-| Gold `#FDC037` on dark `#131416` | ~10:1 | ✅ any text |
-| Dark `#131416` text on gold button | ~10:1 | ✅ CTA labels are **dark**, never white |
-| Grey-400 `#94A3B8` on `#131416` | ~7:1 | ✅ muted text on dark |
-| Grey-500 `#64748B` on `#131416` | ~3.9:1 | ❌ **not** for body text on dark |
-| Grey-500 on white | ~4.8:1 | ✅ muted text on light |
-| Gold `#FDC037` on white | ~1.7:1 | ❌ never gold text on light; use `--gold-800` `#8E6414` (~5:1) |
-| White on gold | ~1.7:1 | ❌ never |
-
-## 2. Typography: Manrope only
-Weights in the file: Regular 400, Medium 500, Semibold 600, Bold 700, Extrabold 800.
-
-| Style | Size (desktop) | Weight | Mobile size (our call; the file shows desktop only) |
-|---|---|---|---|
-| Heading 1 | 48px | Bold | 34px |
-| Heading 2 | 40px | Bold | 30px |
-| Heading 3 | 32px | Bold | 26px |
-| Heading 4 | 24px | Bold | 21px |
-| Heading 5 | 20px | Bold | 19px |
-| Heading 6 | 18px | Bold | 17px |
-| Body XLarge | 18px | Bold / Medium / Regular | 18px |
-| Body Large | 16px | Bold / Medium / Regular | 16px |
-| Body Medium | 14px | Bold / Medium / Regular | 14px |
-| Body Small | 12px | Extrabold / Medium / Regular | 12px |
-| Body XSmall | 10px | Extrabold / Medium / Regular | 10px (labels only, never sentences) |
-
-Line-heights are not in the file. We use 1.15 for H1–H2, 1.25 for H3–H6 and 1.6 for body.
-
-## 3. Spacing, radius, elevation (not in the file; inferred)
-- **Spacing**: 4px base, scale 4/8/12/16/24/32/48/64/96/128. Spacious marketing density.
-- **Radius**: 8 (inputs, chips) · 12 (buttons) · 16 (cards) · 24 (feature panels). The
-  swatches on the board are drawn at ~16–24px corners, and the screenshot cards are ~12–16px.
-- **Elevation**: on dark, depth comes from surface steps (`#131416` → `#1F2027` → `#272A33`)
-  and 1px borders, not shadows. On light, a single soft shadow.
-
-## 4. Tone read from the screenshot
-Dark near-black canvas, gold used sparingly as the one accent, rounded cards, big numeric
-"proof" tiles. We keep the **canvas + accent discipline** and drop the **unverifiable
-return numbers** (see `content-rules.md` R4).
+## 3. Shape
+- Cards: white, 18px corners, 20px padding, `0 4px 18px` of deep green at 6%.
+- Buttons: two pills. Main (at least 48px, button green, or gold on deep green) and outline.
+- Selected pill: deep green with `#FBF3DF`; on deep green, gold with deep green text.
+- Focus: 2px green on light, 2px gold on deep green.
+- Rows are divided by hairlines. Bars in charts are flat.
+- Spacing: 4px base, scale 4/8/12/16/24/32/48/64/96/128.

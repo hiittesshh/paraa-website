@@ -41,13 +41,13 @@ src/
 docs/
   build-brief.md    rules for changing the site: design system, motion, accessibility, compliance
   content-rules.md  site map, footer/legal block, copy rulebook (binding), illustrative dataset
-  design-tokens.md  colours and type extracted from the design file
+  design-tokens.md  colours and type: the Paraa Capital app theme
 ```
 
 ## Stack and why
 | Piece | Used for | Why this and not something else |
 |---|---|---|
-| Next.js 16 (App Router) | Pages, static prerendering, `next/font` | The homepage prerenders to static HTML. Manrope is self-hosted at build time, so visitors' browsers never call Google. |
+| Next.js 16 (App Router) | Pages, static prerendering, `next/font` | The homepage prerenders to static HTML. Poppins and Cinzel are self-hosted at build time, so visitors' browsers never call Google. |
 | Tailwind CSS 4 | Styling | The design file's tokens live once in `src/app/globals.css` (`@theme`); every component uses them. |
 | shadcn/ui | The `ui/` component pattern, the `cn()` helper | Source is copied in, not imported, so it is restyled to the design file. Tabs and Button are hand-built (round 17) to keep JavaScript small. |
 | lucide-react | Icons | One icon set. `react-icons` was removed. |

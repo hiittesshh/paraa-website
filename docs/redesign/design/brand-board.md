@@ -1,5 +1,7 @@
 # Brand board: binding theme (owner, 11 Nov 2026)
 
+> **Superseded, 25 Nov 2026.** The colours and fonts below were replaced by the Paraa Capital app theme. See [`docs/design-tokens.md`](../../design-tokens.md). Kept as history.
+
 The owner sent the design file's **Colors** board and said: "This should be the design theme and typography." This overrides any earlier spec decision that conflicts with it. Source image: [`img/brand-colors-board.png`](img/brand-colors-board.png) (5760×13888).
 
 Values were sampled from the full-resolution image using the median of a 9×9 patch at each swatch's centre (`scratchpad/sample-board.mjs`). Labelled hex values always win over samples. Every labelled swatch sampled identical to its label, except Warning: it is labelled `#FACC15` but samples as `#FFD023`, so `#FACC15` is used.

@@ -5,7 +5,7 @@ Where it conflicts with the code, fix this file. For design decisions see `build
 
 ## Stack
 Next.js 16 App Router (`cacheComponents`, `partialPrefetching`), React 19, strict TypeScript,
-Tailwind 4 through PostCSS, Manrope via `next/font`. Hosted on Vercel (named in `next.config.ts` comments).
+Tailwind 4 through PostCSS, Poppins and Cinzel via `next/font`. Hosted on Vercel (named in `next.config.ts` comments).
 Package manager is npm.
 
 ## Layers (`src/`)

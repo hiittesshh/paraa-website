@@ -1,5 +1,7 @@
 # Build brief: Paraa Capital site (Next.js 16 + Tailwind 4 + shadcn + Watermelon UI)
 
+> **Superseded, 25 Nov 2026.** The colours and fonts below were replaced by the Paraa Capital app theme. See [`docs/design-tokens.md`](design-tokens.md). Kept as history.
+
 ## ROUND 18 (2026-11-11): bold brand blocks, overrides ROUND 17's visual rules
 The owner rejected the round-17 result as flat and empty: "absolute trash". The problems they named were no brand, no real product visuals, no motion, and a weak hero and typography. They chose **"Bold brand blocks"**. Content, copy, calculators, the form and its states, accessibility and every honesty limit are unchanged. Only the visual layer changed.
 
