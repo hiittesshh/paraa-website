@@ -1,9 +1,9 @@
 "use client";
 
 // The refined vault and pumpjack (owner, 14 Nov 2026: "vault door is kinda good, but feels buggy and not attention
-// grabbing; same for pumpjack"). The vault door now swings on its hinge in real 3D (CSS perspective) with its thickness
-// showing, after its bolts draw back and its wheel turns; a burst of gold light and turning rays spill out over glowing
-// bullion. The pumpjack is a real linkage solved every frame: the crank turns, the pitman arm drives the walking beam,
+// grabbing; same for pumpjack"). The vault door is a flat, front-on disc (owner, 23 Nov 2026: no 3D): its bolts draw
+// back and its wheel turns, then the door slides aside and fades; a burst of gold light and turning rays spill out over
+// glowing bullion. The pumpjack is a real linkage solved every frame: the crank turns, the pitman arm drives the walking beam,
 // the horse head lifts the rod in step; two smaller jacks work in the distance against a large sunset.
 // Both pause off screen; still under reduced motion.
 import { useEffect, useRef } from "react";
@@ -19,20 +19,15 @@ export function VaultScene({ u }: { u: string }) {
         <svg viewBox="0 0 400 400" className="vx-room-svg">
           <defs>
             <radialGradient id={`vx-in-${u}`} cx="50%" cy="55%" r="55%">
-              <stop offset="0" stopColor="#FFE7A0" />
-              <stop offset=".35" stopColor="#E09A16" />
-              <stop offset=".75" stopColor="#5A3806" />
+              <stop offset="0" stopColor="#E5D8B7" />
+              <stop offset=".35" stopColor="#BB973F" />
+              <stop offset=".75" stopColor="#5C4309" />
               <stop offset="1" stopColor="#1A1206" />
             </radialGradient>
             <linearGradient id={`vx-bar-${u}`} x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#FFF4CF" />
-              <stop offset=".35" stopColor="#FDC037" />
-              <stop offset="1" stopColor="#8C5A08" />
-            </linearGradient>
-            <linearGradient id={`vx-bartop-${u}`} x1="0" x2="1">
-              <stop offset="0" stopColor="#F4B02A" />
-              <stop offset=".5" stopColor="#FFFBEA" />
-              <stop offset="1" stopColor="#F6C24A" />
+              <stop offset="0" stopColor="#E5D8B7" />
+              <stop offset=".35" stopColor="#C3A457" />
+              <stop offset="1" stopColor="#8A6409" />
             </linearGradient>
           </defs>
           <circle cx="200" cy="200" r="170" fill={`url(#vx-in-${u})`} />
@@ -46,8 +41,8 @@ export function VaultScene({ u }: { u: string }) {
             [200, 194],
           ].map(([x, y], i) => (
             <g key={i} transform={`translate(${x - 44} ${y})`}>
-              <path d="M8 0H80L88 -10H16Z" fill={`url(#vx-bartop-${u})`} />
-              <path d="M0 26H88L80 0H8Z" fill={`url(#vx-bar-${u})`} />
+              <path d="M10 0H78L88 26H0Z" fill={`url(#vx-bar-${u})`} />
+              <path d="M10 0H78L80 5H8Z" fill="#E5D8B7" opacity=".75" />
             </g>
           ))}
         </svg>
@@ -58,36 +53,35 @@ export function VaultScene({ u }: { u: string }) {
       {/* the door frame */}
       <span className="vx-frame" />
 
-      {/* the door: face + thickness, hinged on its left edge */}
+      {/* the door: a flat face that slides aside */}
       <div className="vx-door">
-        <span className="vx-edge" />
         <svg viewBox="0 0 400 400" className="vx-face">
           <defs>
             <radialGradient id={`vx-steel-${u}`} cx="35%" cy="30%" r="80%">
               <stop offset="0" stopColor="#D9DADC" />
-              <stop offset=".45" stopColor="#7D7F85" />
-              <stop offset="1" stopColor="#272A33" />
+              <stop offset=".45" stopColor="#778A82" />
+              <stop offset="1" stopColor="#1D3C2F" />
             </radialGradient>
             <radialGradient id={`vx-plate-${u}`} cx="40%" cy="35%" r="80%">
-              <stop offset="0" stopColor="#52555C" />
+              <stop offset="0" stopColor="#4A6359" />
               <stop offset="1" stopColor="#15161A" />
             </radialGradient>
             <linearGradient id={`vx-gold-${u}`} x1="0" x2="1" y1="0" y2="1">
-              <stop offset="0" stopColor="#FFF4CF" />
-              <stop offset=".4" stopColor="#FDC037" />
-              <stop offset="1" stopColor="#8C6612" />
+              <stop offset="0" stopColor="#E5D8B7" />
+              <stop offset=".4" stopColor="#C3A457" />
+              <stop offset="1" stopColor="#9A700D" />
             </linearGradient>
           </defs>
           <circle cx="200" cy="200" r="196" fill={`url(#vx-steel-${u})`} />
           <circle cx="200" cy="200" r="168" fill={`url(#vx-plate-${u})`} stroke="#9A9CA2" strokeWidth="3" />
           {[150, 118, 86].map((r) => (
-            <circle key={r} cx="200" cy="200" r={r} fill="none" stroke="#FDC037" strokeOpacity={r === 150 ? 0.8 : 0.35} strokeWidth={r === 150 ? 3 : 1.5} />
+            <circle key={r} cx="200" cy="200" r={r} fill="none" stroke="#C3A457" strokeOpacity={r === 150 ? 0.8 : 0.35} strokeWidth={r === 150 ? 3 : 1.5} />
           ))}
           {/* the bolts round the rim: they slide inward before it opens */}
           {bolts.map((a) => (
             <g key={a} transform={`rotate(${a} 200 200)`}>
               <g className="vx-bolt">
-                <rect x="190" y="14" width="20" height="30" rx="4" fill={`url(#vx-gold-${u})`} stroke="#5F440C" />
+                <rect x="190" y="14" width="20" height="30" rx="4" fill={`url(#vx-gold-${u})`} stroke="#5C4309" />
               </g>
             </g>
           ))}
@@ -95,16 +89,16 @@ export function VaultScene({ u }: { u: string }) {
           <g className="vx-wheel">
             {[0, 60, 120].map((a) => (
               <g key={a} transform={`rotate(${a} 200 200)`}>
-                <rect x="193" y="96" width="14" height="208" rx="7" fill={`url(#vx-gold-${u})`} stroke="#5F440C" strokeWidth="1.5" />
-                <circle cx="200" cy="96" r="13" fill={`url(#vx-gold-${u})`} stroke="#5F440C" strokeWidth="1.5" />
-                <circle cx="200" cy="304" r="13" fill={`url(#vx-gold-${u})`} stroke="#5F440C" strokeWidth="1.5" />
+                <rect x="193" y="96" width="14" height="208" rx="7" fill={`url(#vx-gold-${u})`} stroke="#5C4309" strokeWidth="1.5" />
+                <circle cx="200" cy="96" r="13" fill={`url(#vx-gold-${u})`} stroke="#5C4309" strokeWidth="1.5" />
+                <circle cx="200" cy="304" r="13" fill={`url(#vx-gold-${u})`} stroke="#5C4309" strokeWidth="1.5" />
               </g>
             ))}
-            <circle cx="200" cy="200" r="36" fill={`url(#vx-gold-${u})`} stroke="#5F440C" strokeWidth="3" />
-            <circle cx="200" cy="200" r="14" fill="#5F440C" />
+            <circle cx="200" cy="200" r="36" fill={`url(#vx-gold-${u})`} stroke="#5C4309" strokeWidth="3" />
+            <circle cx="200" cy="200" r="14" fill="#5C4309" />
           </g>
           {/* the brand plate */}
-          <text x="200" y="378" textAnchor="middle" fontSize="13" fontWeight="800" letterSpacing="4" fill="#FDC037" fillOpacity=".8">
+          <text x="200" y="378" textAnchor="middle" fontSize="13" fontWeight="800" letterSpacing="4" fill="#C3A457" fillOpacity=".8">
             PARAA
           </text>
         </svg>
@@ -202,27 +196,27 @@ export function PumpjackScene({ u }: { u: string }) {
             <stop offset="0" stopColor="#0B0B0D" />
             <stop offset=".35" stopColor="#2A1606" />
             <stop offset=".62" stopColor="#9A4E08" />
-            <stop offset=".78" stopColor="#F0A417" />
-            <stop offset=".9" stopColor="#FFE3A0" />
+            <stop offset=".78" stopColor="#BB973F" />
+            <stop offset=".9" stopColor="#E5D8B7" />
           </linearGradient>
           <radialGradient id={`px-sun-${u}`}>
-            <stop offset="0" stopColor="#FFFBEA" />
-            <stop offset=".35" stopColor="#FFE3A0" />
-            <stop offset="1" stopColor="#FDC037" stopOpacity="0" />
+            <stop offset="0" stopColor="#E5D8B7" />
+            <stop offset=".35" stopColor="#E5D8B7" />
+            <stop offset="1" stopColor="#C3A457" stopOpacity="0" />
           </radialGradient>
           <linearGradient id={`px-rim-${u}`} x1="1" x2="0">
-            <stop offset="0" stopColor="#FFC24A" />
+            <stop offset="0" stopColor="#CCB16F" />
             <stop offset=".25" stopColor="#050505" />
           </linearGradient>
         </defs>
         <rect width="600" height="600" fill={`url(#px-sky-${u})`} />
         <circle className="px-sun" cx="330" cy="410" r="150" fill={`url(#px-sun-${u})`} />
-        <circle cx="330" cy="410" r="62" fill="#FFF6D5" />
+        <circle cx="330" cy="410" r="62" fill="#E5D8B7" />
         {/* distant hills */}
         <path d="M0 420C80 396 150 404 230 412S400 392 470 402S560 410 600 400V600H0Z" fill="#1A0F05" opacity=".85" />
         {/* the ground */}
         <path d="M0 438C140 428 260 440 380 432S540 426 600 434V600H0Z" fill="#050505" />
-        <path d="M0 438C140 428 260 440 380 432S540 426 600 434" fill="none" stroke="#FFC24A" strokeOpacity=".5" strokeWidth="1.5" />
+        <path d="M0 438C140 428 260 440 380 432S540 426 600 434" fill="none" stroke="#CCB16F" strokeOpacity=".5" strokeWidth="1.5" />
 
         {jacks.map((j, k) => {
           const s = j.s;
@@ -260,7 +254,7 @@ export function PumpjackScene({ u }: { u: string }) {
         })}
         {/* heat shimmer of dust in the low light */}
         {Array.from({ length: 14 }, (_, i) => (
-          <circle key={i} className="px-mote" style={{ animationDelay: `${-i * 0.7}s` }} cx={(i * 47) % 600} cy={440 + ((i * 13) % 30)} r={1 + (i % 3) * 0.6} fill="#FFD764" />
+          <circle key={i} className="px-mote" style={{ animationDelay: `${-i * 0.7}s` }} cx={(i * 47) % 600} cy={440 + ((i * 13) % 30)} r={1 + (i % 3) * 0.6} fill="#D5BE87" />
         ))}
       </svg>
     </div>

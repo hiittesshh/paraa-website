@@ -1,7 +1,7 @@
 // Spec check values: docs/content-rules.md §0.4 and round-1 spec B3 (y = 1995).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { birthYearResult, RATES, seriesWindow, strongYears, FIRST_YEAR, LAST_YEAR } from "./rupee.ts";
+import { birthYearResult, RATES, rupeeStats, seriesWindow, strongYears, FIRST_YEAR, LAST_YEAR } from "./rupee.ts";
 import { formatINR, formatPct, formatUSD } from "./format.ts";
 
 test("1995: ₹1,000 then, in dollar terms today", () => {
@@ -37,4 +37,25 @@ test("too-recent years and windows with no strengthening", () => {
   const r = birthYearResult(2025);
   assert.equal(r.worstYr, null);
   assert.equal(r.strongYrs, 0);
+});
+
+test("rupeeStats 1980 to 2026 is derived from the series", () => {
+  const s = rupeeStats(FIRST_YEAR, LAST_YEAR);
+  assert.equal(s.years, 46);
+  assert.equal(s.strengthened, 7);
+  assert.equal(s.weakened, 39);
+  assert.equal(s.largestStrengthening!.year, 2007);
+  assert.ok(Math.abs(s.largestStrengthening!.change - (41.35 / 45.31 - 1)) < 1e-9);
+  assert.ok(Math.abs(s.largestStrengthening!.change - -0.0874) < 1e-4);
+  assert.equal(s.largestWeakening.year, 1991);
+  assert.ok(Math.abs(s.largestWeakening.change - (22.74 / 17.5 - 1)) < 1e-9);
+  assert.ok(Math.abs(s.largestWeakening.change - 0.2994) < 1e-4);
+  assert.equal(strongYears(FIRST_YEAR, LAST_YEAR).length, s.strengthened);
+});
+
+test("rupeeStats has no strengthening move in a window where the rupee only weakened", () => {
+  const s = rupeeStats(2011, 2016);
+  assert.equal(s.strengthened, 0);
+  assert.equal(s.largestStrengthening, null);
+  assert.equal(s.weakened, 5);
 });

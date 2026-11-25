@@ -20,7 +20,7 @@
 }
 .bk-card {
   position: relative; display: grid; align-content: start; padding: 10px; border-radius: 24px; background: var(--card);
-  box-shadow: 0 0 0 1px var(--border-strong), 0 1px 2px rgb(39 42 51 / .05), 0 18px 40px -28px rgb(39 42 51 / .3);
+  box-shadow: 0 0 0 1px var(--border-strong), 0 1px 2px rgb(29 60 47 / .05), 0 18px 40px -28px rgb(29 60 47 / .3);
   transition: box-shadow 220ms ease, transform 220ms ease;
 }
 @media (width >= 48rem) {
@@ -29,9 +29,9 @@
   .bk-card { grid-row: span 3; grid-template-rows: subgrid; }
 }
 @media (hover: hover) {
-  .bk-tab:hover .bk-card { box-shadow: 0 0 0 1px var(--p-grey-400), 0 1px 2px rgb(39 42 51 / .05), 0 26px 48px -26px rgb(39 42 51 / .36); transform: translateY(-2px); }
+  .bk-tab:hover .bk-card { box-shadow: 0 0 0 1px var(--p-grey-400), 0 1px 2px rgb(29 60 47 / .05), 0 26px 48px -26px rgb(29 60 47 / .36); transform: translateY(-2px); }
 }
-.bk-tab[aria-selected="true"] .bk-card { box-shadow: 0 0 0 4px var(--p-gold), 0 26px 48px -26px rgb(39 42 51 / .36); transform: none; }
+.bk-tab[aria-selected="true"] .bk-card { box-shadow: 0 0 0 4px var(--p-gold), 0 26px 48px -26px rgb(29 60 47 / .36); transform: none; }
 .bk-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 8px; }
 /* The notch under the selected card, pointing at the story below (side by side only). */
 @media (width >= 48rem) {
@@ -46,7 +46,7 @@
 .bk-pic {
   position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 2 / 1; border-radius: 16px;
   background:
-    radial-gradient(60% 80% at 50% 105%, rgb(253 192 55 / .26), transparent 70%),
+    radial-gradient(60% 80% at 50% 105%, rgb(195 164 87 / .26), transparent 70%),
     color-mix(in srgb, var(--p-gold) 9%, var(--p-light-6));
 }
 .bk-ill { display: block; width: 92%; height: 92%; overflow: visible; }
@@ -76,7 +76,7 @@
 .bk-nojs .bk-tab-name, .bk-nojs .bk-follows, .bk-nojs .bk-risk-line { padding-inline: 0; }
 
 /* The illustrations' parts. Ink, white and gold; each moving part goes both ways (alternate), on its own clock. */
-.bk-ill-shadow { fill: rgb(39 42 51 / .1); }
+.bk-ill-shadow { fill: rgb(29 60 47 / .1); }
 .bk-ill-ink, .bk-ill-col { fill: var(--p-ink); }
 .bk-ill-col-gold, .bk-ill-gold { fill: var(--p-gold); stroke: var(--p-gold-700); stroke-width: 2; }
 .bk-ill-ink-top { fill: var(--p-ink-2); }
@@ -126,7 +126,7 @@
 /* The debt and arbitrage rows' decorative glyph, in the place of the example weight. */
 .mk-glyph { display: grid; place-items: center; flex: none; align-self: center; width: 48px; height: 48px; color: var(--foreground); }
 .mk-what { max-width: 38ch; font-size: 1.375rem; line-height: 2rem; font-weight: 600; color: var(--foreground); }
-.mk-inline { margin: 8px 0 0; overflow: hidden; border-radius: 16px; background: #1F2027; }
+.mk-inline { margin: 8px 0 0; overflow: hidden; border-radius: 16px; background: #163026; }
 .mk-inline .m3, .mk-shot .m3 { display: block; width: 100%; height: 100%; }
 .mk-inline :is(.m3, .ms, .bk-art) { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; }
 .mk-inline .bk-art { display: grid; }
@@ -167,7 +167,7 @@
 
 .mk[data-live] .mk-frame {
   position: relative; height: min(calc(100svh - var(--header-h) - 120px), 700px); overflow: hidden;
-  border-radius: 20px; background: #1F2027; box-shadow: 0 40px 80px -40px rgb(39 42 51 / .5), 0 0 0 1px rgb(39 42 51 / .08);
+  border-radius: 20px; background: #163026; box-shadow: 0 40px 80px -40px rgb(29 60 47 / .5), 0 0 0 1px rgb(29 60 47 / .08);
 }
 .mk[data-live] .mk-frame::after {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
@@ -195,7 +195,7 @@
 /* The scene on show. Step 0 also covers "no step written yet". */
 .mk[data-live]:is([data-step="0"], :not([data-step])) .mk-step[data-i="0"],
 .mk[data-live][data-step="1"] .mk-step[data-i="1"],
-.mk[data-live][data-step="2"] .mk-step[data-i="2"] { background: linear-gradient(90deg, rgb(253 192 55 / .26), rgb(253 192 55 / 0) 85%); }
+.mk[data-live][data-step="2"] .mk-step[data-i="2"] { background: linear-gradient(90deg, rgb(195 164 87 / .26), rgb(195 164 87 / 0) 85%); }
 .mk[data-live]:is([data-step="0"], :not([data-step])) .mk-step[data-i="0"] .mk-name,
 .mk[data-live][data-step="1"] .mk-step[data-i="1"] .mk-name,
 .mk[data-live][data-step="2"] .mk-step[data-i="2"] .mk-name { color: var(--foreground); }
@@ -221,7 +221,7 @@
   position: absolute; inset: 0; z-index: 1; display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 14px;
   background: transparent; cursor: pointer;
 }
-.mk[data-live] .mk-jump:hover { background: rgb(39 42 51 / .04); }
+.mk[data-live] .mk-jump:hover { background: rgb(29 60 47 / .04); }
 .mk[data-live] .mk-jump:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
 /* The cue, under the scene's line: it names what comes next and shows a bobbing chevron. Not on the last scene. */
@@ -260,7 +260,7 @@
 .mk-units { position: relative; isolation: isolate; }
 .mk-units::before {
   content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: min(900px, 90%); height: 480px; pointer-events: none;
-  background: radial-gradient(50% 50% at 30% 50%, rgb(253 192 55 / .09), transparent 70%);
+  background: radial-gradient(50% 50% at 30% 50%, rgb(195 164 87 / .09), transparent 70%);
 }
 .mk-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--p-grey-300); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .mk-eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--p-gold); }
@@ -277,10 +277,10 @@
   border-radius: 16px; background: linear-gradient(180deg, rgb(255 255 255 / .05), rgb(255 255 255 / .015));
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1);
 }
-.mk-link-own { box-shadow: inset 0 0 0 1px rgb(253 192 55 / .55), 0 0 60px -20px rgb(253 192 55 / .35); }
+.mk-link-own { box-shadow: inset 0 0 0 1px rgb(195 164 87 / .55), 0 0 60px -20px rgb(195 164 87 / .35); }
 .mk-link-not { background: transparent; box-shadow: none; outline: 1px dashed rgb(255 255 255 / .28); outline-offset: -1px; }
 .mk-link-tag { color: var(--p-grey-300); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-.mk-link-own .mk-link-tag { color: var(--p-gold); }
+.mk-link-own .mk-link-tag { color: var(--brand); }
 .mk-link-name { color: var(--foreground); font-size: 1.5rem; line-height: 1.875rem; font-weight: 700; letter-spacing: -0.02em; }
 .mk-link-body { max-width: 30ch; color: var(--copy); font-size: 1.0625rem; line-height: 1.625rem; }
 .mk-link-not :is(.mk-link-name, .mk-link-body) { color: var(--p-ink-6); }
@@ -300,10 +300,10 @@
 
 /* ── The debt and arbitrage pictures: the same dark card as the market scenes (a soft gold glow, a faint floor grid), the
    graphic large in the middle. Both move both ways; still under reduced motion, where a dashed outline shows the other end. ── */
-.bk-art { position: relative; display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; background: #1F2027; isolation: isolate; }
+.bk-art { position: relative; display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; background: #163026; isolation: isolate; }
 .bk-art-glow {
   position: absolute; inset: 0; z-index: -1;
-  background: radial-gradient(45% 42% at 50% 56%, rgb(253 192 55 / .16), transparent 70%), radial-gradient(90% 70% at 50% 110%, rgb(0 0 0 / .5), transparent 70%);
+  background: radial-gradient(45% 42% at 50% 56%, rgb(195 164 87 / .16), transparent 70%), radial-gradient(90% 70% at 50% 110%, rgb(0 0 0 / .5), transparent 70%);
 }
 .bk-art-glow::after {
   content: ""; position: absolute; inset: 0;

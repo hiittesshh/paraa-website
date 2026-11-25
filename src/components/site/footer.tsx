@@ -32,8 +32,8 @@ async function CurrentYear() {
 
 export function SiteFooter() {
   return (
-    // Round 18: an ink footer closes the page on the brand's dark, and the gold wordmark finally has contrast.
-    <footer className="theme-ink">
+    // Owner, 23 Nov 2026: the same cream as the nav bar (theme-beige, #F7F0E9), with the logo lock-up in deep green.
+    <footer className="theme-beige">
       <div className="container-page pt-16 pb-10 lg:pt-20">
         <h2 className="sr-only">Site information</h2>
 

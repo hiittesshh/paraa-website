@@ -22,7 +22,7 @@ const buttonVariants = cva(
           "border-primary bg-primary text-primary-foreground hover:border-primary-hover hover:bg-primary-hover active:bg-primary-active",
         secondary: "border-input bg-transparent text-foreground hover:border-foreground hover:bg-accent",
         quiet: "border-transparent bg-transparent text-foreground hover:bg-accent",
-        // gold: the header's "Ask a CA" (ink on gold 8.72). Its lift and hover live in .nav-cta (globals.css).
+        // gold: a gold-3 fill, ink text (5.98). The header's "Ask a CA" restyles it green in .nav-cta (globals.css).
         gold: "border-transparent bg-brand text-brand-foreground",
       },
       // min-h, not h: a quiet prompt button wraps to two lines at 320 (spec §8, 1.4.12). A one-line
@@ -40,6 +40,7 @@ const buttonVariants = cva(
   },
 );
 
+// The content-are
 type Variant = "primary" | "secondary" | "quiet" | "gold";
 type Size = "md" | "lg" | "icon";
 

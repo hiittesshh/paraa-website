@@ -1,0 +1,73 @@
+// EXAMPLE custody hops for the ?prototypes view only (design-trust-features.md). Every name, number and link here is
+// invented (example.com is reserved) and every hop is tagged isExample, so isRenderableHop rejects them in production.
+// Imported only by the client-side prototype view, never by the production path.
+import type { CustodyHop } from "./custody.ts";
+
+export const EXAMPLE_CUSTODY_HOPS: readonly CustodyHop[] = [
+  {
+    where: "Your bank",
+    holder: "Example Bank Ltd",
+    country: "India",
+    role: "Holds the money in your own account",
+    regulator: "Example Banking Regulator",
+    registrationNumber: "EX-0001",
+    lookupUrl: "https://example.com/lookup/bank",
+    step: "verify",
+    isExample: true,
+  },
+  {
+    where: "Payment partner",
+    holder: "Example Payments Pvt Ltd",
+    country: "India",
+    role: "Carries your payment to your Paraa wallet",
+    regulator: "Example Payments Regulator",
+    registrationNumber: "EX-0002",
+    lookupUrl: "https://example.com/lookup/payments",
+    step: "add",
+    isExample: true,
+  },
+  {
+    where: "Paraa wallet",
+    holder: "Example Wallet Services Pvt Ltd",
+    country: "India",
+    role: "Keeps your wallet balance until you invest it",
+    regulator: "Example Wallet Regulator",
+    registrationNumber: "EX-0003",
+    lookupUrl: "https://example.com/lookup/wallet",
+    step: "add",
+    isExample: true,
+  },
+  {
+    where: "The basket's account",
+    holder: "Example Fund Custodian Ltd",
+    country: "Example country",
+    role: "Holds the assets the basket's units follow",
+    regulator: "Example Securities Regulator",
+    registrationNumber: "EX-0004",
+    lookupUrl: "https://example.com/lookup/custodian",
+    step: "invest",
+    isExample: true,
+  },
+  {
+    where: "Paraa wallet",
+    holder: "Example Wallet Services Pvt Ltd",
+    country: "India",
+    role: "Receives the money from your redeemed units",
+    regulator: "Example Wallet Regulator",
+    registrationNumber: "EX-0003",
+    lookupUrl: "https://example.com/lookup/wallet",
+    step: "redeem",
+    isExample: true,
+  },
+  {
+    where: "Back in your bank",
+    holder: "Example Bank Ltd",
+    country: "India",
+    role: "Receives the withdrawal into your own account",
+    regulator: "Example Banking Regulator",
+    registrationNumber: "EX-0001",
+    lookupUrl: "https://example.com/lookup/bank",
+    step: "withdraw",
+    isExample: true,
+  },
+];

@@ -1,0 +1,149 @@
+/* What a dollar cost in rupees (#rupee): the chart. Plain CSS reads role variables (var(--foreground) …), never the
+   --color-* aliases, so it would re-colour correctly inside a theme block. Everything drawn is decorative; every value
+   is also spoken by the slider and listed in "See the numbers". */
+
+/* The card that frames the chart: Light on white, the section's one object. */
+.rc-card { border-radius: 1.5rem; background: var(--background-alt); padding: 1.25rem 1rem 0.5rem; }
+@media (width >= 40rem) { .rc-card { padding: 1.75rem 2rem 0.75rem; } }
+@media (width >= 64rem) { .rc-card { padding: 2.25rem 2.75rem 1rem; } }
+
+.rc-plot {
+  position: relative; margin-top: 1.25rem; height: 16rem;
+  touch-action: pan-y; /* a vertical swipe still scrolls the page; a sideways drag scrubs */
+  cursor: ew-resize; user-select: none; -webkit-user-select: none; border-radius: 0.5rem; outline: none;
+}
+@media (width >= 40rem) { .rc-plot { height: 21rem; margin-top: 1.5rem; } }
+@media (width >= 64rem) { .rc-plot { height: 26rem; } }
+.rc-plot:focus-visible { outline: 2px solid var(--ring); outline-offset: 0.5rem; }
+/* The drawing sits inside the plot so the right edge leaves room for the pinned "today" tag. */
+.rc-draw { position: absolute; inset: 0 5.75rem 0 0; }
+@media (width < 40rem) { .rc-draw { inset: 0 0 0 0; } }
+
+.rc-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rc-stop { stop-color: var(--brand); }
+.rc-line { fill: none; stroke: var(--foreground); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+/* The highlighter: a broad gold stroke under the ink line, on the years the rupee got stronger. */
+.rc-highlight { fill: none; stroke: var(--brand); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The line draws left to right once, when it is first seen (only after JS has armed it). */
+.rc-reveal { clip-path: inset(-14px -14px -14px -14px); transition: clip-path 1400ms var(--ease-out); }
+.rc-plot[data-phase="armed"] .rc-reveal { clip-path: inset(-14px 100% -14px -14px); transition: none; }
+.rc-plot[data-phase="armed"] :is(.rc-dot, .rc-cursor, .rc-tag, .rc-today, .rc-end) { opacity: 0; }
+:is(.rc-today, .rc-end) { transition: opacity 400ms ease 1100ms; }
+
+/* Grid: a dashed hairline with its value sitting on it, at the left. */
+.rc-grid { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed var(--border-strong); opacity: .7; }
+.rc-grid > span {
+  position: absolute; left: 0; bottom: 0.25rem;
+  color: var(--muted-foreground); font-size: 0.75rem; line-height: 1rem; font-weight: 600;
+}
+.rc-draw::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-top: 1.5px solid var(--foreground); }
+
+/* The chosen year: a hairline up the chart, a dot on the line, and the ink tag that rides above it. */
+.rc-cursor {
+  position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--foreground); opacity: .4; pointer-events: none;
+}
+.rc-dot {
+  position: absolute; z-index: 2; width: 1.125rem; height: 1.125rem; translate: -50% -50%; border-radius: 999px;
+  background: var(--card); border: 3px solid var(--foreground); pointer-events: none;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--brand) 40%, transparent), 0 6px 16px -4px color-mix(in srgb, var(--foreground) 45%, transparent);
+}
+.rc-dot-strong { background: var(--brand); }
+
+.rc-tag {
+  position: absolute; z-index: 3; display: grid; gap: 0.125rem; min-width: 7.5rem; padding: 0.625rem 0.875rem;
+  translate: -50% calc(-100% - 1.125rem); border-radius: 0.75rem; pointer-events: none; white-space: nowrap;
+  background: var(--foreground); color: var(--background);
+  box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--foreground) 70%, transparent);
+}
+.rc-tag::after { /* the pointer under the tag */
+  content: ""; position: absolute; left: 50%; bottom: -0.3125rem; width: 0.625rem; height: 0.625rem; translate: -50% 0; rotate: 45deg;
+  background: var(--foreground); border-radius: 0.125rem;
+}
+.rc-tag-below { translate: -50% 1.125rem; }
+.rc-tag-below::after { top: -0.3125rem; bottom: auto; }
+.rc-tag-left { translate: -1.25rem calc(-100% - 1.125rem); }
+.rc-tag-left::after { left: 1.25rem; }
+.rc-tag-right { translate: calc(-100% + 1.25rem) calc(-100% - 1.125rem); }
+.rc-tag-right::after { left: auto; right: 0.9375rem; translate: 0 0; }
+.rc-tag-below.rc-tag-left { translate: -1.25rem 1.125rem; }
+.rc-tag-below.rc-tag-right { translate: calc(-100% + 1.25rem) 1.125rem; }
+.rc-tag-label { font-size: 0.75rem; line-height: 1rem; font-weight: 600; opacity: .75; }
+.rc-tag-value { font-size: 1.5rem; line-height: 1.875rem; font-weight: 700; letter-spacing: -0.02em; }
+.rc-tag-move { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; line-height: 1rem; font-weight: 600; opacity: .85; }
+
+/* Today: a gold-ringed end point and a light tag pinned beside it, outside the line's run. */
+.rc-end {
+  position: absolute; right: 0; z-index: 1; width: 0.75rem; height: 0.75rem; translate: 50% -50%; border-radius: 999px;
+  background: var(--brand); box-shadow: 0 0 0 3px var(--foreground);
+}
+.rc-today {
+  position: absolute; left: calc(100% + 0.875rem); z-index: 1; display: grid; gap: 0.125rem; padding: 0.5rem 0.75rem;
+  translate: 0 -50%; border-radius: 0.75rem; background: var(--card); white-space: nowrap;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.rc-today .rc-tag-label { color: var(--muted-foreground); opacity: 1; }
+.rc-today .rc-tag-value { font-size: 1.125rem; line-height: 1.5rem; color: var(--foreground); }
+.rc-today-hidden { opacity: 0; }
+/* On a phone there's no room beside the line: today moves to the card's top row (.rc-today-row). */
+@media (width < 40rem) { .rc-today { display: none; } }
+.rc-today-row { display: inline-flex; align-items: baseline; gap: 0.375rem; color: var(--foreground); font-weight: 600; }
+@media (width >= 40rem) { .rc-today-row { display: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rc-dot, .rc-tag { transition: left 160ms var(--ease-out), top 160ms var(--ease-out); }
+  .rc-cursor, .rc-year { transition: left 160ms var(--ease-out); }
+  .rc-dot { transition-property: left, top, background-color; }
+}
+
+/* The hint: shown until the visitor has used the chart. */
+.rc-hint { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--foreground); transition: opacity 300ms ease; }
+.rc-hint-off { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .rc-hint:not(.rc-hint-off) svg { animation: rc-nudge 1600ms ease-in-out infinite; }
+}
+@keyframes rc-nudge { 0%, 100% { translate: -2px 0; } 50% { translate: 2px 0; } }
+
+/* The axis under the chart: notches for the stronger years, decade labels, and the chosen year in an ink tag. */
+.rc-axis { position: relative; height: 2.75rem; margin-right: 5.75rem; }
+@media (width < 40rem) { .rc-axis { margin-right: 0; } }
+.rc-notch {
+  position: absolute; top: 0.375rem; width: 0.625rem; height: 0.5rem; translate: -50% 0;
+  background: var(--brand); clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.rc-tick {
+  position: absolute; top: 1.125rem; translate: -50% 0;
+  color: var(--muted-foreground); font-size: 0.75rem; line-height: 1rem; font-weight: 600; transition: opacity 150ms ease;
+}
+.rc-tick:first-of-type { translate: 0 0; }
+.rc-tick-end { left: 100%; translate: -100% 0; }
+.rc-year {
+  position: absolute; top: 0.875rem; translate: -50% 0; padding: 0.125rem 0.5rem; border-radius: 0.25rem;
+  background: var(--foreground); color: var(--background); font-size: 0.75rem; line-height: 1rem; font-weight: 700;
+}
+
+/* The four figures: one slim strip with hairline dividers, inside the card. */
+.rc-stats {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0.75rem; border-top: 1px solid var(--border-strong);
+}
+.rc-stat { padding: 1rem 0.75rem 1rem 0; }
+.rc-stat:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--border-strong); }
+.rc-stat:nth-child(n + 3) { border-top: 1px solid var(--border-strong); }
+@media (width >= 64rem) {
+  .rc-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rc-stat { padding: 1.25rem 1.5rem; border-top: 0 !important; }
+  .rc-stat:first-child { padding-left: 0; }
+  .rc-stat + .rc-stat { border-left: 1px solid var(--border-strong); }
+}
+
+/* The swatch that stands for "the rupee got stronger": a short stroke of highlighter. */
+.rc-swatch {
+  display: inline-block; width: 1.25rem; height: 0.5rem; border-radius: 999px; background: var(--brand); flex: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 25%, transparent);
+}
+.rc-swatch-sm { width: 0.875rem; height: 0.375rem; }
+
+.rc-details > summary { list-style: none; }
+.rc-details > summary::-webkit-details-marker { display: none; }
+.rc-details > summary::after { content: "+"; margin-left: 0.5rem; font-weight: 700; }
+.rc-details[open] > summary::after { content: "−"; }

@@ -24,7 +24,16 @@ type Mode = "load" | "hashchange" | "click";
 // No tabs since the tax estimate was removed (owner, 14 Nov 2026): #tax forwards to the calculator section.
 const TAB_HASHES = new Set<string>([]);
 // "security-fakes": the "How to spot a fake" block was removed (owner, 14 Nov 2026); old links land on Security.
-const RENAMED: Record<string, string> = { tour: "top", trust: "security", "security-fakes": "security", tax: "numbers" };
+// "withdraw" and "custody": folded into the one journey in How it works (19 Nov 2026); Journey opens the matching step.
+const RENAMED: Record<string, string> = {
+  tour: "top",
+  trust: "security",
+  "security-fakes": "security",
+  tax: "numbers",
+  withdraw: "how",
+  custody: "how",
+  fees: "compare", // the old "Run the fees" section became the comparison scene (19 Nov 2026)
+};
 const LEFT_TO_THE_PAGE = new Set(["ask-form"]);
 const NATIVELY_FOCUSABLE = "a[href], button, input, select, textarea, summary";
 

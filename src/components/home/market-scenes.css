@@ -96,12 +96,12 @@
   max-width: calc(100vw - 24px); padding: 8px 10px; border-radius: 14px; background: rgb(21 21 23 / .94); color: #F2F2F2;
   box-shadow: 0 20px 40px -10px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(255 255 255 / .1); font-size: 13px; }
 .ms-pick-group { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.ms-pick-label { padding: 0 6px; color: #FDC037; font-weight: 700; }
+.ms-pick-label { padding: 0 6px; color: #C3A457; font-weight: 700; }
 .ms-pick-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 10px; border-radius: 9px; cursor: pointer; font-weight: 600; color: #C9CACD; }
 .ms-pick-btn:hover { color: #FFFFFF; background: rgb(255 255 255 / .06); }
-.ms-pick-btn[aria-pressed="true"] { background: #F2F2F2; color: #272A33; }
+.ms-pick-btn[aria-pressed="true"] { background: #F2F2F2; color: #1D3C2F; }
 .ms-pick-n { opacity: .6; font-variant-numeric: tabular-nums; }
-.ms-pick-btn:focus-visible { outline: 2px solid #FDC037; outline-offset: 2px; }
+.ms-pick-btn:focus-visible { outline: 2px solid #C3A457; outline-offset: 2px; }
 
 /* The simple gold brick and barrels: a gentle float, a soft shine. */
 @media (prefers-reduced-motion: no-preference) {

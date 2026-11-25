@@ -12,7 +12,7 @@ import type { DisclosureId } from "@/content/disclosures";
 import { formatINR } from "@/lib/format";
 import { CTA } from "@/lib/nav";
 import { getImageProps } from "next/image";
-import LOGO from "@/assets/paraa-logo.png";
+import LOGO from "@/assets/paraa-mark.svg";
 import { HeroPhoneFigure } from "./hero-phone";
 import "./hero-b.css";
 

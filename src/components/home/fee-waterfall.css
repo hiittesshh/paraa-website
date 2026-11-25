@@ -1,0 +1,5 @@
+/* The fee waterfall's piece patterns (fee-waterfall.tsx). Role variables only, so they follow the ink card. */
+.fw-s0 { background: var(--brand); }
+.fw-s1 { background: repeating-linear-gradient(-45deg, var(--brand) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1.5px var(--brand); }
+.fw-s2 { box-shadow: inset 0 0 0 1.5px var(--brand); }
+.fw-s3 { background: radial-gradient(var(--brand) 1.2px, transparent 1.6px) 0 0 / 5px 5px; box-shadow: inset 0 0 0 1.5px var(--brand); }

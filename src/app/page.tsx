@@ -9,10 +9,12 @@ import { Ask } from "@/components/home/ask";
 // to bring it back, swap which of the two imports below is active (both export `Basket`).
 import { Basket } from "@/components/home/basket-original";
 // two-basket: import { Basket } from "@/components/home/basket";
+import { Compare } from "@/components/home/compare";
 import { Faq } from "@/components/home/faq";
 import { HashHandler } from "@/components/home/hash-handler";
 import { HeroB } from "@/components/home/hero-b";
 import { HowItWorks } from "@/components/home/how-it-works";
+import { Rupee } from "@/components/home/rupee";
 import { Security } from "@/components/home/security";
 import { Tools } from "@/components/home/tools";
 import { SiteFooter } from "@/components/site/footer";
@@ -40,9 +42,11 @@ export default function Home() {
         <TopSentinel />
         <HeroB />
         <Basket />
+        <Rupee />
         <HowItWorks />
         <Security />
         <Tools />
+        <Compare />
         <Faq />
         <Ask />
       </main>

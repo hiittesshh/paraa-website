@@ -17,6 +17,7 @@
 .ml-coin { opacity: 0; transition: opacity 250ms ease; }
 .ml-coin-face { fill: var(--p-gold); stroke: rgb(255 255 255 / .75); stroke-width: 1.5; }
 .ml-coin-mark { fill: var(--p-ink); font-size: 13px; font-weight: 800; font-family: inherit; }
+.ml-halo-stop { stop-color: var(--p-gold); }
 
 .ml-list { position: relative; z-index: 1; display: grid; gap: 1.25rem; }
 .ml-step { display: grid; grid-template-columns: var(--dot) minmax(0, 1fr); column-gap: 1.25rem; align-items: center; }
@@ -30,13 +31,13 @@
 .ml-dot::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid var(--p-gold); opacity: 0; }
 .ml-text { display: grid; gap: 0.25rem; }
 .ml-name { color: var(--foreground); font-size: 1.0625rem; line-height: 1.5rem; font-weight: 700; text-wrap: balance; transition: color 450ms ease; }
-.ml-num { color: var(--p-gold); font-size: 0.75rem; line-height: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.ml-num { color: var(--brand); font-size: 0.75rem; line-height: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .ml-how { color: var(--copy); font-size: 0.9375rem; line-height: 1.375rem; text-wrap: pretty; }
 
-.ml-step[data-reached] .ml-dot { border-color: rgb(253 192 55 / .7); color: var(--p-gold); box-shadow: 0 0 0 4px rgb(253 192 55 / .08); }
+.ml-step[data-reached] .ml-dot { border-color: rgb(195 164 87 / .7); color: var(--brand); box-shadow: 0 0 0 4px rgb(195 164 87 / .08); }
 .ml-step[data-current] .ml-dot {
   border-color: var(--p-gold); transform: scale(1.06); /* scale only: it grows about its centre, so the route stays through it */
-  box-shadow: 0 0 0 6px rgb(253 192 55 / .12), 0 0 40px 4px rgb(253 192 55 / .35), 0 12px 24px -8px rgb(0 0 0 / .6);
+  box-shadow: 0 0 0 6px rgb(195 164 87 / .12), 0 0 40px 4px rgb(195 164 87 / .35), 0 12px 24px -8px rgb(0 0 0 / .6);
 }
 @media (prefers-reduced-motion: no-preference) {
   .ml-step[data-current] .ml-dot::after { animation: ml-ring 1100ms cubic-bezier(.22, .8, .24, 1) both; }
@@ -52,16 +53,64 @@
   .ml-list { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 4rem; column-gap: 2rem; }
   .ml-step { grid-template-columns: none; justify-items: center; row-gap: 1.125rem; align-items: start; align-content: start; text-align: center; }
   .ml-text { max-width: 15rem; }
-  .ml-step:nth-child(1) { grid-area: 1 / 1; }
-  .ml-step:nth-child(2) { grid-area: 1 / 2; }
-  .ml-step:nth-child(3) { grid-area: 1 / 3; }
-  .ml-step:nth-child(4) { grid-area: 2 / 3; }
-  .ml-step:nth-child(5) { grid-area: 2 / 1; }
+  /* Placed by data-i, not position: the one-column "Matures" stop sits between steps 3 and 4 in the DOM. */
+  .ml-step[data-i="0"] { grid-area: 1 / 1; }
+  .ml-step[data-i="1"] { grid-area: 1 / 2; }
+  .ml-step[data-i="2"] { grid-area: 1 / 3; }
+  .ml-step[data-i="3"] { grid-area: 2 / 3; }
+  .ml-step[data-i="4"] { grid-area: 2 / 1; }
 
   .ml-turn {
     position: absolute; z-index: 1; right: 0; top: 50%; translate: 0 -50%; padding: 0.25rem 0.625rem; border-radius: 999px;
-    background: var(--p-ink); box-shadow: inset 0 0 0 1px rgb(253 192 55 / .45); color: var(--p-gold);
+    background: var(--p-ink); box-shadow: inset 0 0 0 1px rgb(195 164 87 / .45); color: var(--brand);
     font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+}
+
+/* ── One journey: picking a step (plan §2) ── */
+button.ml-dot { padding: 0; font: inherit; cursor: pointer; }
+button.ml-dot:focus-visible { outline: 2px solid var(--p-white); outline-offset: 4px; }
+[data-selectable] .ml-text { cursor: pointer; }
+@media (hover: hover) {
+  [data-selectable] .ml-step:hover .ml-dot { border-color: rgb(195 164 87 / .7); color: var(--brand); }
+  [data-selectable] .ml-step:hover .ml-name { color: var(--brand); }
+}
+/* The step whose details are open: a gold-filled node and a gold name, whatever the coin is doing. */
+.ml-step[data-selected] .ml-dot {
+  border-color: var(--p-gold); color: var(--p-ink); background: var(--p-gold);
+  box-shadow: 0 0 0 6px rgb(195 164 87 / .14), 0 0 36px 2px rgb(195 164 87 / .35);
+}
+.ml-step[data-selected] .ml-name { color: var(--brand); }
+
+/* One column: details open under the picked step's words, in the text column. */
+.ml-detail { grid-column: 2; grid-row: 2; margin-top: 1rem; min-width: 0; }
+
+/* One column: the turn at maturity as a stop of its own, a gold diamond on the route and a pill beside it. */
+.ml-mature { display: grid; grid-template-columns: var(--dot) minmax(0, 1fr); column-gap: 1.25rem; align-items: center; }
+.ml-mature-mark {
+  position: relative; z-index: 1; justify-self: center; width: 0.75rem; height: 0.75rem; rotate: 45deg;
+  background: var(--p-ink); border: 1.5px solid var(--p-gold);
+}
+.ml-mature[data-reached] .ml-mature-mark, .ml-mature[data-selected] .ml-mature-mark { background: var(--p-gold); }
+.ml-mature-btn, button.ml-turn {
+  display: inline-flex; align-items: center; min-height: 2rem; padding: 0.25rem 0.75rem; border-radius: 999px; cursor: pointer;
+  background: var(--p-ink); box-shadow: inset 0 0 0 1px rgb(195 164 87 / .45); color: var(--brand);
+  font: inherit; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+.ml-mature-btn { justify-self: start; }
+@media (hover: hover) { .ml-mature-btn:hover, button.ml-turn:hover { box-shadow: inset 0 0 0 1px var(--p-gold); } }
+.ml-mature-btn[aria-pressed="true"], button.ml-turn[aria-pressed="true"] { background: var(--p-gold); color: var(--p-ink); }
+.ml-mature-btn:focus-visible, button.ml-turn:focus-visible { outline: 2px solid var(--p-white); outline-offset: 3px; }
+/* Each layout shows one of the two "Matures" controls (they come after the base rules, so they're re-stated here). */
+@media (width < 64rem) { button.ml-turn { display: none; } }
+@media (width >= 64rem) { .ml-mature { display: none; } }
+
+/* The balance, riding the road back in the empty middle of the loop (from 1024). */
+.ml-meter { display: none; }
+@media (width >= 64rem) {
+  .ml-meter {
+    display: block; position: absolute; z-index: 2; left: var(--ml-meter-x); top: var(--ml-meter-y); translate: -50% -50%;
   }
 }
 

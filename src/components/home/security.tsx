@@ -1,11 +1,11 @@
 // How we protect your account (round 18b, in the language of the hero and basket: contained colour tiles on
 // white). Four tiles, one per promise, each with a small visual of what it means: withdrawals (ink, with an
-// example withdraw card), the OTP/PIN rule (gold, six masked code boxes), payment checks (Light, a verified
+// example withdraw card), the OTP/PIN rule (Primary green, six masked code boxes), payment checks (Light, a verified
 // chip) and the FIU-IND registration with its limit (outlined). (Owner, 14 Nov 2026: "How to spot a fake" removed.)
 // with the scam lines drawn as message bubbles and the truth under each.
 //
 // The tile headings keep their anchor ids for the hero's fact cells and the FAQ (#security-withdrawals,
-// #security-otp, #security-checks, #security-registration, and the retired #security-fakes forwards to #security); each takes focus from script.
+// #security-otp, #security-checks, #security-registration (kept on the FIU heading inside #check-us), and the retired #security-fakes forwards to #security); each takes focus from script.
 import { Check } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { Disclosure } from "@/components/ui/disclosure";
@@ -14,6 +14,8 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { ExampleTag, Tag } from "@/components/ui/tag";
 import { FIU_REG_NO } from "@/lib/links";
 import { cn } from "@/lib/utils";
+import { CHECK_US_VALUES, CheckUsBlock, hasCheckUsData } from "./check-us";
+import { CheckUsSwap } from "./check-us-example";
 
 const TILE = "flex flex-col rounded-2xl p-6 sm:p-8 lg:p-10";
 
@@ -73,8 +75,8 @@ export function Security() {
           </figure>
         </li>
 
-        {/* OTP and PIN: gold, with six masked code boxes. */}
-        <li className={cn(TILE, "theme-gold lg:col-span-5")}>
+        {/* OTP and PIN: Primary green (rebrand), with six masked code boxes. */}
+        <li className={cn(TILE, "theme-green lg:col-span-5")}>
           <TileHeading id="security-otp">We never ask for your OTP or PIN</TileHeading>
           <p className="mt-3 text-body-lg text-copy">
             Not by call, not by message. We also never ask you to pay into a personal account. Anyone who does isn’t us.
@@ -93,7 +95,8 @@ export function Security() {
         </li>
 
         {/* Payment checks: Light, with a verified chip. */}
-        <li className={cn(TILE, "theme-alt lg:col-span-5")}>
+        {/* When the wide #check-us block is on the next row, this tile spans the row too, so no gap is left beside it. */}
+        <li className={cn(TILE, "theme-alt lg:col-span-5 lg:[ul:has(#check-us)_&]:col-span-12")}>
           <TileHeading id="security-checks">We check every payment you add</TileHeading>
           <p className="mt-3 text-body-lg text-copy">
             You add money by UPI or bank transfer, and we verify it before you can invest.
@@ -108,12 +111,19 @@ export function Security() {
           </div>
         </li>
 
-        {/* The registration and its limit: outlined, so it reads as a statement, not a badge. */}
-        <li className={cn(TILE, "border-2 border-foreground lg:col-span-7")}>
-          <TileHeading id="security-registration">Registered with FIU-IND</TileHeading>
-          <Disclosure id="fiu-band-v1" as="p" className="mt-3 max-w-[60ch] text-body-lg text-copy" />
-          {FIU_REG_NO && <p className="mt-3 text-body-md text-muted-foreground num">Registration no. {FIU_REG_NO}</p>}
-        </li>
+        {/* The registration and its limit. Plain outlined tile until any "Check us" value is supplied (lib/links.ts),
+            then the wider #check-us block; ?prototypes swaps in the block on example values for review. */}
+        <CheckUsSwap>
+          {hasCheckUsData(CHECK_US_VALUES) ? (
+            <CheckUsBlock values={CHECK_US_VALUES} />
+          ) : (
+            <li className={cn(TILE, "border-2 border-foreground lg:col-span-7")}>
+              <TileHeading id="security-registration">Registered with FIU-IND</TileHeading>
+              <Disclosure id="fiu-band-v1" as="p" className="mt-3 max-w-[60ch] text-body-lg text-copy" />
+              {FIU_REG_NO && <p className="mt-3 text-body-md text-muted-foreground num">Registration no. {FIU_REG_NO}</p>}
+            </li>
+          )}
+        </CheckUsSwap>
       </Reveal>
 
     </Section>

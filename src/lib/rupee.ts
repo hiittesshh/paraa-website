@@ -96,3 +96,47 @@ export function seriesWindow(from: number, to: number): { year: number; rate: nu
   }
   return rows;
 }
+
+export type RupeeSource = { name: string; url: string | null; asOf: string };
+
+/** The real RBI/FBIL series' source. null until the owner supplies a real series; the section stays off while null. */
+export const RUPEE_SOURCE: RupeeSource | null = null;
+
+/** For ?prototypes only: labels the illustrative series honestly. */
+export const EXAMPLE_RUPEE_SOURCE: RupeeSource = {
+  name: "Illustrative series, not RBI or FBIL data",
+  url: null,
+  asOf: "2026",
+};
+
+/** change is a fraction against the year before; positive = the rupee weakened. */
+export type YearMove = { year: number; change: number };
+
+export type RupeeStats = {
+  from: number;
+  to: number;
+  years: number;
+  weakened: number;
+  strengthened: number;
+  largestWeakening: YearMove;
+  largestStrengthening: YearMove | null;
+};
+
+/** Over the years from+1..to: counts, and the largest one-year move each way. Derived from RATES, never hard-coded. */
+export function rupeeStats(from: number, to: number): RupeeStats {
+  let weakened = 0;
+  let strengthened = 0;
+  let largestWeakening: YearMove = { year: from + 1, change: -Infinity };
+  let largestStrengthening: YearMove | null = null;
+  for (let y = from + 1; y <= to; y++) {
+    const change = yearlyChange(y);
+    if (change < 0) {
+      strengthened++;
+      if (largestStrengthening === null || change < largestStrengthening.change) largestStrengthening = { year: y, change };
+    } else {
+      weakened++;
+    }
+    if (change > largestWeakening.change) largestWeakening = { year: y, change };
+  }
+  return { from, to, years: Math.max(0, to - from), weakened, strengthened, largestWeakening, largestStrengthening };
+}

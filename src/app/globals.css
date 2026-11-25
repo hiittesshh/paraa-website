@@ -28,13 +28,21 @@
   --p-grey-50: #F8F9FD;  --p-grey-100: #F1F5F9; --p-grey-200: #E2E8F0; --p-grey-300: #CBD5E1; --p-grey-400: #94A3B8;
   --p-grey-500: #64748B; --p-grey-600: #475569; --p-grey-700: #334155; --p-grey-800: #1E293B; --p-grey-900: #0F172A;
   /* Primary (labelled); 1–6 = the tints under the Primary bar; 400–900 = Additional dark */
-  --p-ink: #272A33;
-  --p-ink-1: #3D3F47; --p-ink-2: #52555C; --p-ink-3: #686A70; --p-ink-4: #7D7F85; --p-ink-5: #939499; --p-ink-6: #A9AAAD;
-  --p-ink-400: #86888F; --p-ink-500: #64666F; --p-ink-600: #4C4E57; --p-ink-700: #343844; --p-ink-800: #1F2027; --p-ink-900: #151517;
-  /* Secondary (labelled); 1–6 = the tints under the Secondary bar; 400–900 = Additional gold */
-  --p-gold: #FDC037;
-  --p-gold-1: #FDC64B; --p-gold-2: #FDCD5F; --p-gold-3: #FED373; --p-gold-4: #FED987; --p-gold-5: #FEDF9B; --p-gold-6: #FEE6AF;
-  --p-gold-400: #FED05F; --p-gold-500: #FEBE2F; --p-gold-600: #E5A920; --p-gold-700: #B98818; --p-gold-800: #8C6612; --p-gold-900: #5F440C;
+  --p-ink: #1D3C2F;
+  --p-ink-1: #345044; --p-ink-2: #4A6359; --p-ink-3: #61766D; --p-ink-4: #778A82; --p-ink-5: #8E9E97; --p-ink-6: #A5B1AC;
+  --p-ink-400: #7A9488; --p-ink-500: #557466; --p-ink-600: #3A5A4C; --p-ink-700: #27483A; --p-ink-800: #163026; --p-ink-900: #0F2219;
+  /* Rebrand (owner, 23 Nov 2026). Secondary #AA7D0F; 1–7 = the board's tints; 400–900 = shades. The base is 3.86:1 on
+     ink and 3.72:1 on white, so it's for lines and graphics only; gold TEXT and fills with ink text use gold-3 (5.98). */
+  --p-gold: #AA7D0F;
+  --p-gold-1: #B38A27; --p-gold-2: #BB973F; --p-gold-3: #C3A457; --p-gold-4: #CCB16F; --p-gold-5: #D5BE87; --p-gold-6: #DDCB9F; --p-gold-7: #E5D8B7;
+  --p-gold-400: #CCB16F; --p-gold-500: #BB973F; --p-gold-600: #AA7D0F; --p-gold-700: #9A700D; --p-gold-800: #8A6409; --p-gold-900: #5C4309;
+  /* Primary #006336 (white on it 7.40); 1–7 = the board's tints; 700–900 = hover, pressed, deep. */
+  --p-green: #006336;
+  --p-green-1: #1A734A; --p-green-2: #33825E; --p-green-3: #4D9272; --p-green-4: #66A186; --p-green-5: #80B19A; --p-green-6: #99C1AF; --p-green-7: #B2D0C3;
+  --p-green-700: #00522D; --p-green-800: #004124; --p-green-900: #002E1A;
+  /* The logo's own colours (paraa-mark.svg): deep green, gold, cream. */
+  --p-forest: #1D3C2F; --p-forest-700: #27483A; --p-forest-800: #163026; /* = the ink ramp since the green shift */
+  --p-logo-green: #1D3C2F; --p-logo-gold: #BD9C53; --p-cream: #F7F0E9;
   /* Light (the third main swatch) and the Colors Generator's light row */
   --p-light: #F2F2F2;
   --p-light-1: #F3F3F3; --p-light-2: #F4F4F4; --p-light-3: #F6F6F6; --p-light-4: #F7F7F7; --p-light-5: #F8F8F8; --p-light-6: #FAFAFA;
@@ -49,17 +57,18 @@
   --background-alt: var(--p-light);       /* v1.3 Light: alternate sections, result inset, read-only fields */
   --card: var(--p-white);                 /* panels, inputs, mock frames                       1.12 against Light */
   --muted: var(--p-light);                /* v1.3: quiet fills on white: mock note, money-path middle nodes, info alert */
-  --foreground: var(--p-ink);             /* headings, figures, labels on controls, links   14.33 white · 12.80 Light */
+  --heading: var(--p-ink);                /* heading colour (same charcoal as text; owner wanted a lighter WEIGHT, not colour) */
+  --foreground: var(--p-ink);             /* figures, labels on controls, links             14.33 white · 12.80 Light */
   --copy: var(--p-grey-700);              /* body paragraphs, answers                         10.35 white · 9.25 Light */
   --muted-foreground: var(--p-grey-600);  /* secondary text, captions, legal, row labels      7.58 white · 6.77 Light */
   --placeholder: var(--p-grey-600);       /* v1.3: the +91 adornment (no placeholders exist)  7.58 white · 6.77 read-only Light */
-  --primary: var(--p-ink);                /* primary button fill, checked chip                 white on it 14.33 */
-  --primary-hover: var(--p-ink-1);        /* v1.3 board Primary-1                              white on it 10.50 */
-  --primary-active: var(--p-ink-900);     /*                                                   white on it 18.24 */
+  --primary: var(--p-green);              /* rebrand: primary button fill, checked chip        white on it 7.40 */
+  --primary-hover: var(--p-green-700);    /*                                                   white on it 9.35 */
+  --primary-active: var(--p-green-800);
   --primary-foreground: var(--p-white);
-  --brand: var(--p-gold);                 /* v1.3 Secondary: gold fills with ink on them (decision 58). Never text, never state */
-  --brand-foreground: var(--p-ink);       /*                                                   ink on gold 8.72 */
-  --brand-soft: var(--p-gold-6);          /* round 18d: calculator value boxes; ink on it 13.9 */
+  --brand: var(--p-gold-3);               /* rebrand: gold fills (ink on it 5.98) and gold text on ink (5.98) */
+  --brand-foreground: var(--p-ink);
+  --brand-soft: var(--p-gold-7);          /* calculator value boxes; ink on it */
   --accent: var(--p-light);               /* shadcn meaning: quiet hover fill (on white) */
   --accent-foreground: var(--p-ink);
   --border: var(--p-grey-200);            /* 1px hairlines on white (decorative); .theme-alt steps it up on Light */
@@ -70,7 +79,7 @@
   --error: var(--p-error);                /* error borders and icons only                       3.76 white · 3.36 Light, ≥ 3:1 */
   --success: var(--p-success);            /* v1.3: fills, icons, borders only, ink on it 5.65; never text on light (2.54). No class yet */
   --warning: var(--p-warning);            /* v1.3: fills only, ink on it 9.36; never text, icon or border on light (1.53). No class yet */
-  --selection: var(--p-gold-6);           /* v1.3 Secondary-6                                  grey-900 on it 14.58 */
+  --selection: var(--p-gold-6);
   --data-us: var(--p-ink);                /* sleeve colours: always beside a text label */
   --data-gold: var(--p-gold);
   --data-oil: var(--p-grey-400);
@@ -91,6 +100,7 @@
   --card: var(--p-ink-800);
   --muted: var(--p-ink-700);
   --foreground: var(--p-white);           /* 14.33 */
+  --heading: var(--p-white);
   --copy: var(--p-grey-300);              /* 9.65 */
   --muted-foreground: var(--p-grey-300);  /* 9.65 (one light grey in the band; labels differ by size and case) */
   --primary: var(--p-white);
@@ -114,13 +124,13 @@
    inside it stay white (--card), and middle money-path nodes use --muted (white). */
 .theme-gold {
   color-scheme: light;
-  --background: var(--p-gold);
-  --background-alt: var(--p-gold);
+  --background: var(--p-gold-3);
+  --background-alt: var(--p-gold-3);
   --card: var(--p-white);
   --muted: var(--p-white);
   --foreground: var(--p-ink);
   --copy: var(--p-ink);
-  --muted-foreground: var(--p-ink-1);
+  --muted-foreground: var(--p-ink);
   --primary: var(--p-ink);
   --primary-hover: var(--p-ink-1);
   --primary-active: var(--p-ink-900);
@@ -131,6 +141,32 @@
   --rule: var(--p-ink);
   --input: var(--p-ink-2);
   --ring: var(--p-ink);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Rebrand (23 Nov 2026): a Primary-green block. White text 7.40; inner cards a deeper green. */
+.theme-green {
+  color-scheme: dark;
+  --background: var(--p-green);
+  --background-alt: var(--p-green-700);
+  --card: var(--p-green-800);
+  --muted: var(--p-green-700);
+  --foreground: var(--p-white);
+  --heading: var(--p-white);
+  --copy: var(--p-white);
+  --muted-foreground: var(--p-white);
+  --primary: var(--p-white);
+  --primary-hover: var(--p-green-7);
+  --primary-active: var(--p-green-6);
+  --primary-foreground: var(--p-green);
+  --accent: var(--p-green-700);
+  --accent-foreground: var(--p-white);
+  --border: rgb(255 255 255 / .25);
+  --border-strong: rgb(255 255 255 / .4);
+  --rule: var(--p-white);
+  --input: var(--p-white);
+  --ring: var(--p-white);
   background-color: var(--background);
   color: var(--foreground);
 }
@@ -257,7 +293,22 @@
   @media (width >= 48rem) { font-size: 2.5rem; line-height: 2.875rem; } }
 @utility type-label { font-size: 0.75rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 
+/* Headings: Denton (owner, 23 Nov 2026). Denton is a licensed typeface, not on Google Fonts: put the owner's web files in
+   public/fonts/ with these names and every heading switches to it. Until they exist the files 404 quietly and headings use
+   Georgia as a serif stand-in. ₹ falls back per glyph to the next font in the stack if Denton lacks it. */
+@font-face { font-family: "Denton"; src: url("/fonts/Denton-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Denton"; src: url("/fonts/Denton-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+:root { --font-heading: var(--font-cinzel), var(--font-manrope), Georgia, serif; } /* owner, 23 Nov 2026: Cinzel for headings (Manrope next, for ₹) */
+/* The nav logo's wordmark: Trajan Pro (owner, 23 Nov 2026), licensed, so it shows once these files are in public/fonts/;
+   until then Cinzel (layout.tsx), drawn from the same Roman capitals. */
+@font-face { font-family: "Trajan Pro"; src: url("/fonts/TrajanPro-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Trajan Pro"; src: url("/fonts/TrajanPro-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+:root { --font-logo: "Trajan Pro", var(--font-cinzel), Georgia, serif; }
+/* Owner, 23 Nov 2026: headings lighter than bold. Unlayered so it beats the type-* utilities' 700. */
+:is(h1, h2, h3, h4, h5, h6, .type-display, .type-title, .type-heading, .type-subhead, .type-scenario) { font-weight: 400; letter-spacing: .01em; }
+
 @layer base {
+  h1, h2, h3, h4, h5, h6, .type-display, .type-title, .type-heading, .type-subhead, .type-scenario { font-family: var(--font-heading); color: var(--heading); }
   /* v1.2: the raw role variable, not the --color-border alias. Aliases from @theme inline resolve once on
      :root, so only role variables re-colour inside .theme-ink. Rule for all plain CSS: read var(--role),
      never var(--color-role). */
@@ -341,37 +392,42 @@ html, body { overflow-x: clip; }
 
 /* Owner, 13 Nov 2026: the nav bar and hero on beige "for now". Light roles (ink text), a warm ground. */
 .theme-beige {
-  --background: #F4EEE3; /* the hero's beige (owner, 13 Nov 2026: "make the nav bar color and hero bg same") */
+  --background: #F7F0E9; /* the logo's cream (rebrand, 23 Nov 2026); was the hero's beige (owner, 13 Nov 2026: "make the nav bar color and hero bg same") */
   --background-alt: #EDE5D6;
   --muted: #EDE5D6;
   --accent: #EDE5D6;
-  --border: rgb(39 42 51 / .12);
+  --border: rgb(29 60 47 / .12);
   background-color: var(--background);
   color: var(--foreground);
 }
 
-/* The dark look, from the header's toggle (html[data-look="dark"]): the header and hero back on ink. */
+/* The dark look, from the header's toggle (html[data-look="dark"]). Owner, 23 Nov 2026: dark GREEN, the logo's own
+   (--p-forest #1D3C2F; white on it 12.1:1, grey-300 8.2:1), with the logo and its words in off-white. */
+html[data-look="dark"] {
+  --p-forest: #1D3C2F; --p-forest-700: #27483A; --p-forest-800: #163026;
+}
 html[data-look="dark"] :is([data-header], .hb-hero) {
   color-scheme: dark;
-  --background: var(--p-ink);
-  --background-alt: var(--p-ink-700);
-  --card: var(--p-ink-800);
-  --muted: var(--p-ink-700);
+  --background: var(--p-forest);
+  --background-alt: var(--p-forest-700);
+  --card: var(--p-forest-800);
+  --muted: var(--p-forest-700);
   --foreground: var(--p-white);
+  --heading: var(--p-white);
   --copy: var(--p-grey-300);
   --muted-foreground: var(--p-grey-300);
   --primary: var(--p-white);
   --primary-hover: var(--p-grey-200);
   --primary-active: var(--p-grey-300);
-  --primary-foreground: var(--p-ink);
-  --accent: var(--p-ink-700);
+  --primary-foreground: var(--p-forest);
+  --accent: var(--p-forest-700);
   --accent-foreground: var(--p-white);
-  --border: var(--p-ink-600);
-  --border-strong: var(--p-ink-500);
+  --border: rgb(255 255 255 / .16);
+  --border-strong: rgb(255 255 255 / .28);
   --rule: var(--p-white);
   --input: var(--p-grey-400);
   --ring: var(--p-white);
-  background-color: var(--p-ink);
+  background-color: var(--p-forest);
   color: var(--p-white);
 }
 /* The glass nav (header.tsx, mobile-menu.tsx), owner 18 Nov 2026: "glass with gold accent". A floating frosted bar and, below
@@ -384,26 +440,26 @@ html[data-look="dark"] :is([data-header], .hb-hero) {
    The pill's blur lives on ::before, not on the pill: a backdrop-filter element becomes the "backdrop root" for its
    descendants, which would stop the menu card (a descendant of the pill) from blurring the page. */
 :root {
-  --nav-tint: rgb(255 252 246 / .78);
+  --nav-tint: rgb(247 240 233 / .94); /* owner, 23 Nov 2026: the logo's cream #F7F0E9, a touch of glass kept */
   --nav-edge: rgb(255 255 255 / .55);
-  --nav-shadow: 0 10px 40px -10px rgb(39 42 51 / .22), 0 2px 8px -2px rgb(39 42 51 / .08);
+  --nav-shadow: 0 10px 40px -10px rgb(29 60 47 / .22), 0 2px 8px -2px rgb(29 60 47 / .08);
   --nav-fg: var(--p-ink);
   --nav-fg-quiet: var(--p-ink-1);
-  --nav-hover: rgb(39 42 51 / .06);
+  --nav-hover: rgb(29 60 47 / .06);
   --nav-ring: var(--p-ink);
   --nav-halo: rgb(255 255 255 / .85);
-  --nav-solid: var(--p-white);
+  --nav-solid: var(--p-cream);
 }
 html[data-look="dark"] {
-  --nav-tint: rgb(39 42 51 / .74);
+  --nav-tint: rgb(29 60 47 / .9); /* dark green, the logo's (owner, 23 Nov 2026) */
   --nav-edge: rgb(255 255 255 / .12);
   --nav-shadow: 0 10px 40px -10px rgb(0 0 0 / .55), 0 2px 8px -2px rgb(0 0 0 / .3);
   --nav-fg: var(--p-white);
   --nav-fg-quiet: var(--p-grey-200);
   --nav-hover: rgb(255 255 255 / .08);
   --nav-ring: var(--p-white);
-  --nav-halo: rgb(39 42 51 / .9);
-  --nav-solid: var(--p-ink-800);
+  --nav-halo: rgb(29 60 47 / .9);
+  --nav-solid: var(--p-forest);
 }
 .nav-pill { position: relative; isolation: isolate; border: 1px solid var(--nav-edge); box-shadow: var(--nav-shadow), inset 0 1px 0 var(--nav-edge); }
 .nav-pill::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background-color: var(--nav-solid); }
@@ -420,7 +476,7 @@ html[data-look="dark"] {
 .nav-link { color: var(--nav-fg-quiet); font-weight: 500; transition: color 150ms ease-out; }
 .nav-link::after {
   content: ""; position: absolute; left: 0.875rem; right: 0.875rem; bottom: 0.4rem; height: 2px; border-radius: 2px;
-  background-color: var(--p-gold); box-shadow: 0 0 0 0.5px rgb(39 42 51 / .35);
+  background-color: var(--p-gold); box-shadow: 0 0 0 0.5px rgb(29 60 47 / .35);
   transform: scaleX(0); transform-origin: 50% 50%; opacity: 0;
   transition: transform 320ms var(--ease-out), opacity 200ms ease-out;
 }
@@ -432,14 +488,17 @@ html[data-look="dark"] .nav-link::after { box-shadow: none; }
 .nav-icon { color: var(--nav-fg-quiet); transition: color 150ms ease-out, background-color 150ms ease-out; }
 .nav-icon:hover, details[open] > summary.nav-icon { color: var(--nav-fg); background-color: var(--nav-hover); }
 
-/* "Ask a CA": filled gold, ink text (8.72:1), a hairline of deeper gold for definition on beige, a soft lift on hover. */
+/* "Ask a CA" (rebrand): Primary green, white text (7.40), a gold hairline, a soft lift on hover. */
 .nav-cta {
-  background-color: var(--p-gold); color: var(--p-ink); border: 1px solid var(--p-gold-600);
-  box-shadow: 0 1px 0 rgb(255 255 255 / .45) inset, 0 4px 12px -4px rgb(185 136 24 / .55);
+  background-color: var(--p-green); color: var(--p-white); border: 1px solid var(--p-gold);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .18) inset, 0 4px 12px -4px rgb(0 99 54 / .5);
   transition: transform 200ms var(--ease-out), box-shadow 200ms ease-out, background-color 150ms ease-out;
 }
-.nav-cta:hover { background-color: var(--p-gold-400); transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 8px 18px -6px rgb(185 136 24 / .65); }
-.nav-cta:active { transform: translateY(0); background-color: var(--p-gold-500); }
+.nav-cta:hover { background-color: var(--p-green-700); transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / .2) inset, 0 8px 18px -6px rgb(0 99 54 / .6); }
+.nav-cta:active { transform: translateY(0); background-color: var(--p-green-800); }
+/* Dark look: green on dark green would vanish, so the button turns off-white with dark-green text. */
+html[data-look="dark"] .nav-cta { background-color: var(--p-cream); color: var(--p-forest); box-shadow: 0 4px 12px -4px rgb(0 0 0 / .4); }
+html[data-look="dark"] .nav-cta:hover { background-color: var(--p-white); }
 
 /* Menu rows (mobile): a plain list, a gold marker on the current one. */
 .nav-row { color: var(--nav-fg-quiet); font-weight: 500; transition: color 150ms ease-out, background-color 150ms ease-out; }
@@ -447,9 +506,29 @@ html[data-look="dark"] .nav-link::after { box-shadow: none; }
 .nav-row[aria-current="location"] { color: var(--nav-fg); font-weight: 600; }
 .nav-row::before { content: ""; position: absolute; left: 0.5rem; top: 50%; width: 3px; height: 1.25rem; margin-top: -0.625rem; border-radius: 2px; background-color: var(--p-gold); transform: scaleY(0); transition: transform 240ms var(--ease-out); }
 .nav-row[aria-current="location"]::before { transform: scaleY(1); }
-html[data-look="dark"] [data-top-sentinel] { background: var(--p-ink); }
-/* The gold logo on the light sand header: a hairline ink edge gives the letters definition. */
-html:not([data-look="dark"]) .theme-beige img { filter: drop-shadow(0 0 0.5px rgb(39 42 51 / .55)) drop-shadow(0 1px 1px rgb(39 42 51 / .25)); }
+html[data-look="dark"] [data-top-sentinel] { background: var(--p-forest); }
+/* The brand lock-up (brand.tsx, rebrand): the logo tile, then the name stacked beside it in the colours of wherever it sits. */
+/* Owner's reference (23 Nov 2026): mark, then PARAA large in the heading serif, CAPITAL small and spaced beneath. */
+.brand { color: var(--p-logo-green); }
+.brand-word { display: grid; line-height: 1; }
+/* The owner's logo choice (lib/brand-logos.ts): every mark is in the page; only the one on <html data-logo> shows. */
+[data-logo-variant] { display: none; }
+html[data-logo="bars-head"] [data-logo-variant="bars-head"],
+html[data-logo="bars-bar"] [data-logo-variant="bars-bar"],
+html[data-logo="pillars"] [data-logo-variant="pillars"],
+html[data-logo="bars-steps"] [data-logo-variant="bars-steps"],
+html[data-logo="squares"] [data-logo-variant="squares"] { display: block; }
+/* Text only (owner, 23 Nov 2026): with no mark, the words move in from the nav's edge. */
+html[data-logo="none"] .brand-word { margin-left: 1rem; }
+.brand-word b { font-family: var(--font-logo); font-size: 1.3125rem; font-weight: 400; letter-spacing: .045em; /* 21px (owner: smaller) */
+  /* Owner, 23 Nov 2026: "a bit darker": a deeper green and a hairline stroke that thickens the letters a touch, short of bold. */
+  color: color-mix(in srgb, currentColor 78%, #000); -webkit-text-stroke: .35px currentColor; }
+.brand-word small { font-family: var(--font-logo); margin-top: .3rem; padding-left: .2rem; font-size: .5625rem; font-weight: 600; letter-spacing: .5em; }
+/* On dark grounds (the dark look's header, any ink block) the green turns cream; the gold stays gold. */
+:is(.theme-ink, html[data-look="dark"] [data-header]) .brand { color: var(--p-cream); }
+/* Off-white words on dark: no darkening mix there (that is for the green on cream). */
+/* Owner, 23 Nov 2026: in the dark look PARAA is lighter and brighter: pure white, no thickening stroke. */
+:is(.theme-ink, html[data-look="dark"] [data-header]) .brand-word b { color: var(--p-white); -webkit-text-stroke: 0; }
 
 /* Landing animations (section-entrance.tsx): per element, as each comes into view. Headings rise out of a mask;
    cards rise and settle from a touch smaller; other blocks rise. Transform, opacity and clip-path only. */
@@ -466,13 +545,13 @@ html:not([data-look="dark"]) .theme-beige img { filter: drop-shadow(0 0 0.5px rg
    anchor jumps settle; the number is only the first guess (about the mobile height). Find-in-page, anchors and focus still
    reach skipped content (the browser lays it out on demand). Never when printing. */
 @media screen {
-  main > #how, main > #security, main > #numbers, main > #faq, main > #ask, body > footer.theme-ink { content-visibility: auto; }
+  main > #how, main > #security, main > #numbers, main > #faq, main > #ask, body > footer { content-visibility: auto; }
   main > #how { contain-intrinsic-size: auto 1200px; }
   main > #security { contain-intrinsic-size: auto 1600px; }
   main > #numbers { contain-intrinsic-size: auto 1450px; }
   main > #faq { contain-intrinsic-size: auto 1700px; }
   main > #ask { contain-intrinsic-size: auto 1850px; }
-  body > footer.theme-ink { contain-intrinsic-size: auto 1080px; }
+  body > footer { contain-intrinsic-size: auto 1080px; }
 }
 @media screen and (min-width: 1024px) {
   main > #how { contain-intrinsic-size: auto 1030px; }
@@ -480,7 +559,7 @@ html:not([data-look="dark"]) .theme-beige img { filter: drop-shadow(0 0 0.5px rg
   main > #numbers { contain-intrinsic-size: auto 1060px; }
   main > #faq { contain-intrinsic-size: auto 1220px; }
   main > #ask { contain-intrinsic-size: auto 960px; }
-  body > footer.theme-ink { contain-intrinsic-size: auto 760px; }
+  body > footer { contain-intrinsic-size: auto 760px; }
 }
 
 /* Audit D2: animated scenes that are off screen stand still (components/motion/offscreen-pause.tsx). */

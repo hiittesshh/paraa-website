@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import { Cinzel, Manrope } from "next/font/google";
 import "./globals.css";
+import { DEFAULT_LOGO, LOGOS, LOGO_STORAGE_KEY } from "@/lib/brand-logos";
 import { SITE_URL } from "@/lib/site-url";
 import { OrganizationJsonLd } from "./structured-data";
 
@@ -13,6 +14,10 @@ const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
+
+// The nav logo's wordmark (owner, 23 Nov 2026: Trajan Pro). Trajan Pro is a licensed Adobe font: until its web files are in
+// public/fonts/ (globals.css @font-face "Trajan Pro"), Cinzel, a free face drawn from the same Roman capitals, stands in.
+const cinzel = Cinzel({ variable: "--font-cinzel", subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 // Spec §6.0. The page sets its own `title.absolute`; these are the defaults for every route.
 const TITLE = "Paraa Capital: two baskets for residents of India";
@@ -40,13 +45,13 @@ export const viewport: Viewport = { themeColor: "#FFFFFF", colorScheme: "light" 
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${manrope.variable} h-full`} suppressHydrationWarning>
+    <html lang="en-IN" data-logo={DEFAULT_LOGO} className={`${manrope.variable} ${cinzel.variable} h-full`} suppressHydrationWarning>
       <head>
         {/* Before first paint (owner, 13 Nov 2026): a saved "dark" look; html.js so the hero splash waits for the page to
             finish loading (hero-phone.tsx starts it), with a 2.5 s safety net that starts it anyway. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("paraa-look")==="dark")document.documentElement.dataset.look="dark"}catch(e){}document.documentElement.classList.add("js");setTimeout(function(){var f=document.querySelector(".hb-figure-wrap");if(f)f.setAttribute("data-go","")},4000);`,
+            __html: `try{if(localStorage.getItem("paraa-look")==="dark")document.documentElement.dataset.look="dark";var l=localStorage.getItem("${LOGO_STORAGE_KEY}");if(${JSON.stringify(LOGOS.map((x) => x.id))}.indexOf(l)>-1)document.documentElement.dataset.logo=l}catch(e){}document.documentElement.classList.add("js");setTimeout(function(){var f=document.querySelector(".hb-figure-wrap");if(f)f.setAttribute("data-go","")},4000);`,
           }}
         />
         <OrganizationJsonLd />

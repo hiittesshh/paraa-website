@@ -1,79 +1,59 @@
-/* The 3D basket (basket3d.tsx). Built on the market scenes' box faces (.m3-box, market-art.css). */
-.b3 { position: relative; overflow: hidden; container-type: size; background: #1F2027; isolation: isolate; }
-.b3 > * { font-size: min(1.55cqw, 2.2cqh); }
+/* The basket (basket3d.tsx): a flat, front-on bar chart (owner, 23 Nov 2026: no 3D in the calculator). */
+.b3 { position: relative; overflow: hidden; container-type: size; background: #163026; isolation: isolate; }
 .b3-glow { position: absolute; inset: 0; background:
-  radial-gradient(50% 45% at 50% 60%, rgb(253 192 55 / .2), transparent 70%),
+  radial-gradient(50% 45% at 50% 60%, rgb(195 164 87 / .2), transparent 70%),
   radial-gradient(90% 70% at 50% 115%, rgb(0 0 0 / .55), transparent 70%); }
-.b3-scene { position: absolute; inset: 0; perspective: 90em; perspective-origin: 50% 20%; }
-.b3-world { position: absolute; left: 50%; top: 66%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(60deg) rotateZ(-28deg); }
+
+/* One shared baseline. The chart's content box is the bar area: every bar starts at half of it (what you put in) and is
+   that height x --s now. The padding above is the room the tags need over a tall bar (a gain of up to ~80%). */
+.b3-chart { position: absolute; left: 0; right: 0; top: 0; bottom: 3.25rem; box-sizing: border-box; padding-top: 5.5rem;
+  display: flex; align-items: flex-end; justify-content: center; gap: 7cqw; }
+.b3-base { position: absolute; left: 6cqw; right: 6cqw; bottom: 3.25rem; height: 1px; background: rgb(255 255 255 / .2); }
+
+/* A column: the tag, then the bar, stacked at the baseline. Width follows the example weight (--w is 50, 30, 20). */
+.b3-col { position: relative; flex: none; width: max(2.5rem, calc(var(--w) * .7cqw)); height: 100%;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.b3-bar { flex: none; width: 100%; height: calc(50% * var(--s)); }
 @media (prefers-reduced-motion: no-preference) {
-  .b3-world { animation: b3-sway 16s ease-in-out infinite alternate; }
+  .b3-bar { transition: height 900ms cubic-bezier(.22, .9, .26, 1); }
 }
-@keyframes b3-sway { from { transform: rotateX(60deg) rotateZ(-36deg); } to { transform: rotateX(58deg) rotateZ(-20deg); } }
 
-.b3-platform { position: absolute; left: -18em; top: -7em; width: 36em; height: 14em; transform: translateZ(-1px); border-radius: 1.2em;
-  background: radial-gradient(closest-side, rgb(253 192 55 / .16), rgb(255 255 255 / .03));
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 0 4em rgb(253 192 55 / .12); }
-.b3-block { position: absolute; left: var(--x); top: -4em; transform-style: preserve-3d; }
-.b3-grow { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform-origin: 0 0 0; transform: scale3d(1, 1, var(--s));
-  transition: transform 900ms cubic-bezier(.22, .9, .26, 1); }
-@media (prefers-reduced-motion: reduce) { .b3-grow { transition: none; } }
+/* What you put in: a dashed outline at the starting height. */
+.b3-ghost { position: absolute; left: 0; bottom: 0; width: 100%; height: 50%; box-sizing: border-box;
+  border: 1px dashed rgb(242 242 242 / .5); }
+/* On a gain the bar rises past its outline, so a dashed line across it keeps the start visible. */
+.b3-start { position: absolute; left: 0; bottom: 50%; width: 100%; border-top: 2px dashed var(--line, #163026); }
 
-/* The ghost: thin dashed edges where the block began. */
-.b3-ghost .m3-f { border: 1px dashed rgb(242 242 242 / .35); background: transparent; }
-
-/* The solid blocks. */
-.is-us .b3-solid .m3-top { background: #F2F2F2; box-shadow: 0 0 1.4em rgb(255 255 255 / .35); }
-.is-us .b3-solid :is(.m3-front, .m3-back) { background: linear-gradient(to bottom, #6E7079, #D9DADC); }
-.is-us .b3-solid :is(.m3-right, .m3-left) { background: linear-gradient(to right, #4C4E57, #A9AAAD); }
-.is-gold .b3-solid .m3-top { background: linear-gradient(135deg, #FFF3CC, #FBD26A 35%, #E9AE30 70%, #B57F17); box-shadow: 0 0 1.8em rgb(253 192 55 / .6); }
-.is-gold .b3-solid :is(.m3-front, .m3-back) { background: linear-gradient(to bottom, #6E4D0D, #D79E27 70%, #F6C552); }
-.is-gold .b3-solid :is(.m3-right, .m3-left) { background: linear-gradient(to right, #4E380A, #B07A15 75%, #DDA233); }
-.is-oil .b3-solid .m3-top { background: radial-gradient(circle at 30% 30%, #5A5D66, #16171B 60%); box-shadow: inset 0 0 0 .12em #FDC037, 0 0 1.4em rgb(253 192 55 / .35); }
-.is-oil .b3-solid :is(.m3-front, .m3-back) { background: linear-gradient(to bottom, #050506, #2B2D34); box-shadow: inset 0 0 0 .08em rgb(253 192 55 / .5); }
-.is-oil .b3-solid :is(.m3-right, .m3-left) { background: linear-gradient(to right, #020203, #1F2027); box-shadow: inset 0 0 0 .08em rgb(253 192 55 / .35); }
+.is-us { --line: #163026; }
+.is-gold { --line: #163026; }
+.is-oil { --line: #F2F2F2; }
+.is-us .b3-bar { background: linear-gradient(to bottom, #FFFFFF, #C9CFCB); }
+.is-gold .b3-bar { background: linear-gradient(to bottom, #E5D8B7, #BB973F 55%, #9A700D); }
+.is-oil .b3-bar { background: #0F2219; box-shadow: inset 0 0 0 1px rgb(195 164 87 / .6); }
 
 /* The rupee needle. */
 .b3-needle { transform-origin: 100px 100px; transition: transform 900ms cubic-bezier(.22, .9, .26, 1); }
 @media (prefers-reduced-motion: reduce) { .b3-needle { transition: none; } }
 
-/* Self-explanatory pass (owner, 14 Nov 2026): a steady angle, labels riding on the blocks, a key. */
-.b3-world { animation: none !important; transform: rotateX(60deg) rotateZ(-28deg); }
-.b3-tag { position: absolute; left: 0; top: 0; z-index: 2; display: grid; justify-items: center; padding: 6px 10px; border-radius: 10px;
+/* The tag sits directly above its bar, centred, and moves with it. */
+.b3-tag { position: relative; z-index: 2; flex: none; margin-bottom: 8px; display: grid; justify-items: center; gap: 1px; padding: 6px 10px; border-radius: 10px;
   background: rgb(21 21 23 / .82); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); color: #FFFFFF;
-  font-size: 0.9375rem; font-weight: 700; line-height: 1.2; white-space: nowrap; opacity: 0; pointer-events: none; }
-.b3-tag-name { font-size: 0.75rem; font-weight: 600; color: #A9AAAD; }
-.b3-tag.is-up { box-shadow: inset 0 0 0 1px rgb(253 192 55 / .6); color: #FDC037; }
-.b3-key { position: absolute; left: 16px; bottom: 12px; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8125rem; color: #A9AAAD; }
+  font-size: 0.9375rem; font-weight: 700; line-height: 1.2; white-space: nowrap; pointer-events: none; }
+.b3-tag-name { font-size: 0.6875rem; font-weight: 600; letter-spacing: .02em; color: #A5B1AC; }
+.b3-tag.is-up { box-shadow: inset 0 0 0 1px rgb(195 164 87 / .6); color: #C3A457; }
+.b3-tag-move { font-size: 0.75rem; font-weight: 700; color: #C3A457; }
+.b3-tag-move.is-down { color: #A5B1AC; }
+.b3-tag-from { font-size: 0.6875rem; font-weight: 600; color: #A5B1AC; }
+
+.b3-key { position: absolute; left: 16px; bottom: 12px; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8125rem; color: #A5B1AC; }
 .b3-key > span { display: inline-flex; align-items: center; gap: 6px; }
 .b3-key i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
-.b3-key-solid { background: linear-gradient(135deg, #F2F2F2, #FDC037); }
-.b3-key-ghost { border: 1px dashed rgb(242 242 242 / .6); }
+.b3-key-solid { background: linear-gradient(135deg, #F2F2F2, #C3A457); }
+.b3-key-ghost { border: 1px dashed #FFFFFF; }
 
-/* Spread out and seen more from the front, so each block's label has its own room. */
-.b3-world { transform: rotateX(58deg) rotateZ(-10deg) !important; top: 68%; }
-.b3-platform { left: -22em; width: 44em; }
-@media (width < 40rem) { .b3-tag { padding: 4px 7px; font-size: 0.75rem; } .b3-tag-name { display: none; } .b3-key { flex-direction: row; font-size: 0.75rem; } }
-
-/* Minimal, side by side (owner, 14 Nov 2026). The tags carry name, share, value and move. */
-.b3 > :not(.b3-tag, .b3-key) { font-size: min(1.45cqw, 2cqh); }
-.b3-world { top: 64%; }
-.b3-tag { gap: 1px; }
-.b3-tag-name { font-size: 0.6875rem; font-weight: 600; letter-spacing: .02em; }
-.b3-tag-move { font-size: 0.75rem; font-weight: 700; color: #FDC037; }
-.b3-tag-move.is-down { color: #A9AAAD; }
-@media (width < 40rem) { .b3-tag-name, .b3-tag-move { display: none; } }
-
-/* What you put in, kept visible on a gain (owner, 14 Nov 2026): a dashed ring round the block at its starting height,
-   and "from ₹…" on every label. */
-.b3-collar { position: absolute; left: 0; top: 0; border: .18em dashed #FFFFFF; border-radius: .3em;
-  box-shadow: 0 0 1.2em rgb(255 255 255 / .35); opacity: .9; }
-.b3-tag-from { font-size: 0.6875rem; font-weight: 600; color: #A9AAAD; }
-.b3-key-ghost { border-color: #FFFFFF; }
-@media (width < 40rem) { .b3-tag-from { display: block; } }
-
-/* A front-side view (owner, 14 Nov 2026: "change the top view to side or front view, in a 3D way"): the camera is
-   lowered, so the blocks stand up as towers seen from the front at an angle. */
-.b3-scene { perspective: 70em; perspective-origin: 50% 45%; }
-.b3-world { transform: rotateX(84deg) rotateZ(-26deg) !important; top: 74%; }
-.b3-world { left: 58%; top: 74%; }
+@media (width < 40rem) {
+  .b3-chart { padding-top: 4rem; }
+  .b3-tag { padding: 4px 7px; font-size: 0.75rem; }
+  .b3-tag-name, .b3-tag-move { display: none; }
+  .b3-key { flex-direction: row; font-size: 0.75rem; }
+}

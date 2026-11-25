@@ -23,6 +23,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { NavLink } from "@/components/ui/link";
 import { BLOG_LINK, CTA, HEADER_NAV } from "@/lib/nav";
 import { Brand } from "./brand";
+import { LogoPicker } from "./logo-picker";
 import { LookToggle } from "./look-toggle";
 import { MobileMenu } from "./mobile-menu";
 
@@ -32,7 +33,8 @@ export function SiteHeader() {
     <header data-header="" className="theme-beige relative top-0 z-40 h-header">
       <div className="pointer-events-none absolute inset-x-0 top-3 z-40 tall:fixed">
         <div className="container-page">
-          <div className="nav-pill pointer-events-auto relative flex h-14 items-center gap-2 rounded-full py-1 pr-2 pl-5">
+          {/* Owner, 23 Nov 2026: 3px taller (59px) and more side padding, so the logo and "Ask a CA" sit well inside. */}
+          <div className="nav-pill pointer-events-auto relative flex h-[3.6875rem] items-center gap-2 rounded-full py-1 pr-3.5 pl-6">
             <Brand />
 
             <nav aria-label="Main" className="hidden flex-1 justify-center lg:flex">
@@ -70,6 +72,8 @@ export function SiteHeader() {
           </div>
         </div>
       </div>
+      {/* Owner's logo switcher: only with ?prototypes in the URL. */}
+      <LogoPicker />
     </header>
   );
 }

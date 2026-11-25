@@ -1,78 +1,48 @@
-/* The markets' 3D scenes (market-art.tsx). Each scene is a size container; its parts are sized in em from the
-   container, so the scene scales with its frame. Boxes are built from faces in a preserve-3d world: base in the XY
-   plane, height up the Z axis. Only transform and opacity animate. */
+/* The US stocks scene (market-art.tsx): a flat, front-on skyline (owner, 23 Nov 2026: no 3D in What you're buying).
+   The scene is a size container; parts are sized in em and cq units, so it scales with its frame. Only transform and
+   opacity animate. */
 
-.m3 { position: relative; width: 100%; height: 100%; overflow: hidden; container-type: size; background: #1F2027; isolation: isolate; }
+.m3 { position: relative; width: 100%; height: 100%; overflow: hidden; container-type: size; background: #163026; isolation: isolate; }
 .m3 > * { font-size: min(1.6cqw, 1.3cqh); }
 .m3-glow { position: absolute; inset: 0; background:
-  radial-gradient(45% 40% at 50% 58%, rgb(253 192 55 / .22), transparent 70%),
+  radial-gradient(45% 40% at 50% 58%, rgb(195 164 87 / .22), transparent 70%),
   radial-gradient(90% 70% at 50% 110%, rgb(0 0 0 / .5), transparent 70%); }
-.m3-scene { position: absolute; inset: 0; perspective: 80em; perspective-origin: 50% 25%; }
-.m3-world { position: absolute; left: 50%; top: 60%; width: 0; height: 0; transform-style: preserve-3d; }
 
-/* A box: base --bw × --bd at z = 0, height --bh up the Z axis. */
-.m3-box { position: absolute; left: 0; top: 0; width: var(--bw); height: var(--bd); transform-style: preserve-3d; }
-.m3-f { position: absolute; display: block; }
-.m3-top { left: 0; top: 0; width: var(--bw); height: var(--bd); transform: translateZ(var(--bh)); }
-/* side faces stand up from an edge: their far edge (bottom or right in the face's own box) is the top of the box */
-.m3-front { left: 0; top: var(--bd); width: var(--bw); height: var(--bh); transform-origin: 0 0; transform: rotateX(90deg); }
-.m3-back { left: 0; top: 0; width: var(--bw); height: var(--bh); transform-origin: 0 0; transform: rotateX(90deg); }
-.m3-right { left: var(--bw); top: 0; width: var(--bh); height: var(--bd); transform-origin: 0 0; transform: rotateY(-90deg); }
-.m3-left { left: 0; top: 0; width: var(--bh); height: var(--bd); transform-origin: 0 0; transform: rotateY(-90deg); }
+/* ── US stocks: the skyline ──
+   --H is the height of the tallest possible column. A column's bar is --hi of it and breathes down to --lo; its sign
+   rides the roof on the same clock (the bar scales from --lo/--hi up to 1, the sign drops by (--hi - --lo) of --H). */
+.m3-us > * { font-size: min(2.1cqw, 1.7cqh); }
+.m3-sky { position: absolute; left: 9%; right: 9%; bottom: 17%; height: var(--H); --H: min(54cqh, 34cqw);
+  display: flex; align-items: flex-end; gap: 1.1cqw; }
+.m3-grid { position: absolute; left: 6%; right: 6%; bottom: 17%; height: min(54cqh, 34cqw);
+  background: repeating-linear-gradient(to top, rgb(255 255 255 / .07) 0 1px, transparent 1px calc(min(54cqh, 34cqw) / 5));
+  -webkit-mask: linear-gradient(to top, #000, transparent); mask: linear-gradient(to top, #000, transparent); }
+.m3-base { position: absolute; left: 6%; right: 6%; bottom: 17%; height: 2px;
+  background: linear-gradient(90deg, transparent, rgb(229 216 183 / .7) 15%, rgb(229 216 183 / .7) 85%, transparent);
+  box-shadow: 0 0 1.4em rgb(195 164 87 / .35); }
+.m3-col { position: relative; flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: flex-end; }
+.m3-col-in { width: 100%; height: calc(var(--hi) * 100%); transform-origin: 50% 100%; border-radius: .35em .35em 0 0;
+  background: linear-gradient(to bottom, rgb(242 242 242 / .86), rgb(242 242 242 / .1));
+  box-shadow: inset 0 .14em 0 rgb(255 255 255 / .9), 0 0 1.4em rgb(255 255 255 / .12); }
+.m3-col.is-gold .m3-col-in { background: linear-gradient(to bottom, #E5D8B7, #C3A457 40%, rgb(179 138 39 / .14));
+  box-shadow: inset 0 .14em 0 #F4EBD3, 0 0 1.8em rgb(195 164 87 / .45); }
 
-/* ── US stocks: the lit city ── */
-.m3-city { transform: rotateX(58deg) rotateZ(-40deg); }
-.m3-floor { position: absolute; left: -17em; top: -17em; width: 34em; height: 34em; transform: translateZ(-1px);
-  background:
-    radial-gradient(closest-side, rgb(253 192 55 / .18), transparent),
-    repeating-linear-gradient(0deg, rgb(255 255 255 / .09) 0 1px, transparent 1px 5em),
-    repeating-linear-gradient(90deg, rgb(255 255 255 / .09) 0 1px, transparent 1px 5em);
-  -webkit-mask: radial-gradient(closest-side, #000 55%, transparent); mask: radial-gradient(closest-side, #000 55%, transparent); }
-.m3-col { position: absolute; left: calc((var(--gx) - 2) * 5em - 1.6em); top: calc((var(--gy) - 2) * 5em - 1.6em); transform-style: preserve-3d; }
-.m3-col-in { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform-origin: 0 0 0; transform: scale3d(1, 1, var(--hi)); }
-.m3-col .m3-top { background: #F2F2F2; box-shadow: 0 0 1.2em rgb(255 255 255 / .35); }
-.m3-col .m3-front, .m3-col .m3-back { background: linear-gradient(to bottom, rgb(242 242 242 / .06), rgb(242 242 242 / .72)); }
-.m3-col .m3-right, .m3-col .m3-left { background: linear-gradient(to right, rgb(242 242 242 / .03), rgb(242 242 242 / .42)); }
-.m3-col.is-gold .m3-top { background: #FDC037; box-shadow: 0 0 1.6em rgb(253 192 55 / .7); }
-.m3-col.is-gold .m3-front, .m3-col.is-gold .m3-back { background: linear-gradient(to bottom, rgb(253 192 55 / .08), rgb(253 192 55 / .85)); }
-.m3-col.is-gold .m3-right, .m3-col.is-gold .m3-left { background: linear-gradient(to right, rgb(185 136 24 / .05), rgb(185 136 24 / .7)); }
+/* Ticker signs on the columns' roofs. */
+.m3-tick { position: absolute; left: 50%; bottom: calc(var(--hi) * 100% + .55em); translate: -50% 0; z-index: 2; }
+.m3-tick > span { display: inline-flex; align-items: center; gap: .4em; padding: .3em .6em; border-radius: .45em; white-space: nowrap;
+  font: 700 .8em/1 var(--font-sans, system-ui), sans-serif; letter-spacing: .02em; color: #FFFFFF;
+  background: rgb(21 21 23 / .9); box-shadow: inset 0 0 0 .08em rgb(195 164 87 / .65), 0 0 1em rgb(195 164 87 / .25); }
+.m3-col.is-gold .m3-tick > span { color: #C3A457; }
+.m3-mark { width: 1.2em; height: 1.2em; flex: none; }
 
-/* ── Gold: the turning stack ── */
-.m3-stack { top: 64%; transform: rotateX(62deg) rotateZ(-32deg); }
-.m3-shadow { position: absolute; left: -21em; top: -10em; width: 42em; height: 20em; transform: translateZ(-1px);
-  background: radial-gradient(closest-side, rgb(0 0 0 / .6), transparent); }
-.m3-bar { position: absolute; left: calc(var(--bx) - 7.3em); top: -3.3em; transform-style: preserve-3d; transform: translateZ(var(--bz)); }
-.is-metal .m3-top { overflow: hidden; border-radius: .3em;
-  background: linear-gradient(135deg, #FFF3CC 0%, #FBD26A 30%, #E9AE30 62%, #B57F17 100%);
-  box-shadow: inset 0 0 0 .22em rgb(255 255 255 / .28), inset 0 0 1.6em rgb(140 102 18 / .55); }
-.is-metal .m3-front, .is-metal .m3-back { background: linear-gradient(to bottom, #6E4D0D, #D79E27 70%, #F6C552); }
-.is-metal .m3-right { background: linear-gradient(to right, #4E380A, #B07A15 75%, #DDA233); }
-.is-metal .m3-left { background: linear-gradient(to right, #5F440C, #C38A1C 75%, #EBB440); }
-/* the light gliding over each bar's top */
-.is-metal .m3-top::after { content: ""; position: absolute; top: -120%; left: 0; width: 26%; height: 340%;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .85), transparent);
-  transform: translateX(-200%) rotate(24deg); }
-
-/* ── Crude oil ── */
-.m3-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.m3-svg * { transform-box: fill-box; }
-.m3-drop { transform-origin: 50% 100%; opacity: 0; }
-.m3-ring { transform-origin: 50% 50%; opacity: 0; }
-.m3-spray { transform-origin: 50% 50%; opacity: 0; }
-
-/* ── Gold dust, every scene ── */
+/* ── Gold dust ── */
 .m3-dust { position: absolute; inset: 0; pointer-events: none; }
 .m3-dust i { position: absolute; left: var(--x); bottom: -1em; width: var(--s); height: var(--s); border-radius: 50%;
-  background: #FDC037; box-shadow: 0 0 .7em rgb(253 192 55 / .9); opacity: 0; }
+  background: #C3A457; box-shadow: 0 0 .7em rgb(195 164 87 / .9); opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .m3-city { animation: m3-sway 14s ease-in-out infinite alternate; }
   .m3-col-in { animation: m3-col var(--dur) ease-in-out var(--delay) infinite alternate; }
-  .m3-stack { animation: m3-turn 11s ease-in-out infinite alternate; }
-  .is-metal .m3-top::after { animation: m3-shine 4.2s cubic-bezier(.45, 0, .25, 1) infinite; animation-delay: calc(var(--k) * .7s); }
-  .m3-drop { animation: m3-drop 3.2s linear infinite; }
-  .m3-ring { animation: m3-ring 3.2s ease-out infinite; }
-  .m3-spray { animation: m3-spray 3.2s ease-out infinite; }
+  .m3-tick { animation: m3-tick var(--dur) ease-in-out var(--delay) infinite alternate; }
   .m3-dust i { animation: m3-dust var(--d) linear var(--w) infinite; }
 
   /* Only the market on screen moves. */
@@ -81,114 +51,10 @@
   .mk[data-live]:not([data-step="2"]) .mk-shot[data-i="2"] :is(.m3 *, .m3 *::after) { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .m3-drop { opacity: 1; transform: translateY(-120px); }
   .m3-dust { display: none; }
 }
 
-@keyframes m3-sway { from { transform: rotateX(58deg) rotateZ(-48deg); } to { transform: rotateX(56deg) rotateZ(-32deg); } }
-@keyframes m3-col { from { transform: scale3d(1, 1, var(--lo)); } to { transform: scale3d(1, 1, var(--hi)); } }
-@keyframes m3-turn { from { transform: rotateX(62deg) rotateZ(-46deg); } to { transform: rotateX(60deg) rotateZ(-14deg); } }
-@keyframes m3-shine { 0% { transform: translateX(-200%) rotate(24deg); } 50%, 100% { transform: translateX(520%) rotate(24deg); } }
-@keyframes m3-drop {
-  0% { opacity: 0; transform: translateY(-260px) scale(.5); }
-  12% { opacity: 1; transform: translateY(-260px) scale(1); }
-  30% { opacity: 1; transform: translateY(-256px) scale(.96, 1.06); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
-  46% { opacity: 1; transform: translateY(26px) scale(.86, 1.18); }
-  48%, 100% { opacity: 0; transform: translateY(32px) scale(1.5, .3); }
-}
-@keyframes m3-ring { 0%, 46% { opacity: 0; transform: scale(.3); } 48% { opacity: 1; transform: scale(.45); } 100% { opacity: 0; transform: scale(3.6); } }
-@keyframes m3-spray {
-  0%, 46% { opacity: 0; transform: translate(0, 0); }
-  49% { opacity: 1; }
-  62% { opacity: 1; transform: translate(var(--dx), var(--dy)); }
-  76%, 100% { opacity: 0; transform: translate(calc(var(--dx) * 1.5), 0); }
-}
+@keyframes m3-col { from { transform: scaleY(calc(var(--lo) / var(--hi))); } to { transform: scaleY(1); } }
+@keyframes m3-tick { from { transform: translateY(calc((var(--hi) - var(--lo)) * var(--H))); } to { transform: translateY(0); } }
 @keyframes m3-dust { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: .85; } 100% { opacity: 0; transform: translateY(-34em); } }
-
-/* Tuning after review: the city larger in its frame; the gold pyramid seen from the front, turning gently. */
-.m3-us > * { font-size: min(2.1cqw, 1.7cqh); }
-.m3-us .m3-world { top: 58%; }
-.m3-gold > * { font-size: min(1.55cqw, 1.3cqh); }
-.m3-stack { top: 62%; transform: rotateX(64deg) rotateZ(-8deg); }
-.m3-shadow { left: -28em; top: -11em; width: 56em; height: 22em; }
-@keyframes m3-turn { from { transform: rotateX(64deg) rotateZ(-20deg); } to { transform: rotateX(60deg) rotateZ(6deg); } }
-
-/* Ticker signs on the city's buildings (owner, 14 Nov 2026). Each sign stands on its building's roof and faces the
-   viewer (it undoes the city's tilt), rising and falling with the building on the same clock. */
-.m3-city { animation: none !important; transform: rotateX(58deg) rotateZ(-40deg); }
-.m3-tick {
-  position: absolute; left: 1.6em; top: 1.6em; z-index: 2; transform-origin: 0 0;
-  transform: translate3d(0, 0, calc(var(--hi) * 11em + .6em)) rotateZ(40deg) rotateX(-58deg);
-}
-/* The sign itself: sized here, so its em never scales the lift above. */
-.m3-tick > span {
-  display: block; translate: -50% -100%; padding: .3em .6em; border-radius: .45em; white-space: nowrap;
-  font: 700 1em/1 var(--font-sans, system-ui), sans-serif; letter-spacing: .02em; color: #FFFFFF;
-  background: rgb(21 21 23 / .9); box-shadow: inset 0 0 0 .08em rgb(253 192 55 / .65), 0 0 1em rgb(253 192 55 / .25);
-}
-.m3-col.is-gold .m3-tick > span { color: #FDC037; }
-@media (prefers-reduced-motion: no-preference) {
-  .m3-tick { animation: m3-tick var(--dur) ease-in-out var(--delay) infinite alternate; }
-}
-@keyframes m3-tick {
-  from { transform: translate3d(0, 0, calc(var(--lo) * 11em + .6em)) rotateZ(40deg) rotateX(-58deg); }
-  to { transform: translate3d(0, 0, calc(var(--hi) * 11em + .6em)) rotateZ(40deg) rotateX(-58deg); }
-}
-
-/* Gold, more like gold (owner, 14 Nov 2026: "the gold is not feeling like gold"): polished, banded metal with a bright
-   specular sweep, a bevelled edge, and "FINE GOLD 999.9" stamped into each bar's top. */
-.is-metal .m3-top {
-  background: linear-gradient(160deg, #FFF6D5 0%, #FFD86B 16%, #F4B127 42%, #CF8D14 62%, #F9CF5C 82%, #FFF1C2 100%) !important;
-  box-shadow: inset 0 0 0 .3em rgb(255 244 205 / .6), inset 0 0 0 .55em rgb(140 92 12 / .55), inset 0 0 2.2em rgb(120 80 10 / .35), 0 0 2.5em rgb(253 192 55 / .35) !important;
-  display: grid; place-content: center;
-}
-.is-metal .m3-top::before {
-  content: "FINE GOLD\A 999.9"; white-space: pre; text-align: center;
-  font: 800 1.05em/1.25 var(--font-sans, system-ui), sans-serif; letter-spacing: .14em;
-  color: rgb(126 84 10 / .85); text-shadow: 0 .06em 0 rgb(255 248 220 / .7), 0 -.04em 0 rgb(90 58 6 / .4);
-}
-.is-metal :is(.m3-front, .m3-back) { background: linear-gradient(to bottom, #7A520B, #D9991E 45%, #FFD25A 85%, #FFE9A6) !important; }
-.is-metal .m3-right { background: linear-gradient(to right, #5A3D08, #B67C12 55%, #EDB238) !important; }
-.is-metal .m3-left { background: linear-gradient(to right, #6B490A, #C98E19 55%, #F6C24A) !important; }
-.m3-gold .m3-glow { background:
-  radial-gradient(45% 40% at 50% 58%, rgb(253 192 55 / .38), transparent 70%),
-  radial-gradient(90% 70% at 50% 110%, rgb(0 0 0 / .5), transparent 70%); }
-
-/* Crude oil barrels: the drip falls from the tap (x 402) to the pool (x 470 is the pool; the drop lands short and
-   the ripple sits under the tap), the light slides across each drum. */
-.m3-oil .m3-ring { transform-origin: 50% 50%; }
-.m3-oil .m3-glow { background: radial-gradient(50% 40% at 50% 62%, rgb(242 242 242 / .1), transparent 70%), radial-gradient(90% 70% at 50% 110%, rgb(0 0 0 / .5), transparent 70%); }
-@media (prefers-reduced-motion: no-preference) {
-  .m3-oil .m3-drop { animation: m3-drip 2.4s cubic-bezier(.55, 0, 1, .45) infinite; }
-  .m3-oil .m3-ring { animation: m3-ring2 2.4s ease-out infinite; }
-  .m3-drum-shine { animation: m3-drum-shine 4.5s ease-in-out infinite; }
-}
-@keyframes m3-drip { 0% { opacity: 0; transform: translateY(-6px) scale(.4); } 35% { opacity: 1; transform: translateY(0) scale(1); } 80% { opacity: 1; transform: translateY(26px); } 82%, 100% { opacity: 0; transform: translateY(30px) scale(1.4, .3); } }
-@keyframes m3-ring2 { 0%, 80% { opacity: 0; transform: scale(.4); } 83% { opacity: .9; } 100% { opacity: 0; transform: scale(2.2); } }
-@keyframes m3-drum-shine { 0% { transform: translateX(0); } 60%, 100% { transform: translateX(240px); } }
-
-/* Gold as bullion (the SVG ingots). */
-.m3-gold .m3-glow { background:
-  radial-gradient(50% 42% at 50% 55%, rgb(253 192 55 / .32), transparent 70%),
-  radial-gradient(90% 70% at 50% 112%, rgb(0 0 0 / .55), transparent 70%); }
-.au-glint { transform-origin: 50% 50%; opacity: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .au-sweep { animation: au-sweep 4.2s cubic-bezier(.45, 0, .25, 1) infinite; }
-  .au-glint { animation: au-glint 3.6s ease-in-out infinite; }
-  .au-stack { transform-origin: 50% 100%; animation: au-breathe 7s ease-in-out infinite alternate; }
-}
-@keyframes au-sweep { 0% { transform: skewX(-22deg) translateX(0); } 55%, 100% { transform: skewX(-22deg) translateX(1000px); } }
-@keyframes au-glint { 0%, 68%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); } 80% { opacity: 1; transform: scale(1) rotate(45deg); } }
-@keyframes au-breathe { from { transform: translateY(0); } to { transform: translateY(-4px); } }
-.m3-tick > span { display: inline-flex; align-items: center; gap: .4em; }
-.m3-mark { width: 1.2em; height: 1.2em; flex: none; }
-
-/* Liquid metal scenes (gold, crude oil). The gradient is the still frame under reduced motion or without WebGL; the
-   canvas fades in on its first frame. */
-.m3-liquid-gold { background: radial-gradient(80% 70% at 40% 35%, #FFE9A6, #F0A417 45%, #6B4A0E); }
-.m3-liquid-oil { background: radial-gradient(80% 70% at 40% 35%, #6E4A18, #1A1208 50%, #050505); }
-.m3-liquid-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 800ms ease; }
-.m3-liquid-canvas[data-ready] { opacity: 1; }
-.m3-liquid-shade { position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(120% 95% at 50% 45%, transparent 55%, rgb(14 14 17 / .55)); }
 

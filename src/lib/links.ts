@@ -9,6 +9,31 @@ export const BLOG_URL: string | null = null;
 // note once it's set.
 export const FIU_REG_NO: string | null = null;
 
+// "Check us" (the wide block in Security, #check-us). Each line shows only once its value is supplied; while all of
+// these are null (and no FIU_CHECK_URL), Security keeps the plain "Registered with FIU-IND" tile. Never guess a value.
+
+// Paraa's registered legal entity name, exactly as on the MCA record.
+export const LEGAL_ENTITY_NAME: string | null = null;
+
+// The company's Corporate Identity Number (CIN), 21 characters, from the MCA record.
+export const CIN: string | null = null;
+
+// The address of the company's own page on the MCA company lookup (a link, not a guess: paste the real one).
+// Shown beside the CIN. null hides the link and leaves the CIN as text.
+export const MCA_LOOKUP_URL: string | null = null;
+
+// The grievance officer's name and how to reach them (email or phone), and the route if the answer isn't enough
+// (plain words, for example the next body to write to). Each line shows only when set.
+export const GRIEVANCE_OFFICER: string | null = null;
+export const GRIEVANCE_CONTACT: string | null = null;
+export const GRIEVANCE_ESCALATION: string | null = null;
+
+// The page on fiuindia.gov.in where a visitor can check the registration. NOT SUPPLIED: as of 19 Nov 2026 no
+// official FIU-IND page listing registered firms has been found (see docs/design-trust-features.md section 3), so
+// do not put a guessed or third-party list here. Compliance confirms which page, and that it suits a non-crypto
+// service (R14). null hides the "Check the FIU-IND list" button; the rest of the block still works.
+export const FIU_CHECK_URL: string | null = null;
+
 // The official app listing or web-app address, on the official domain or store. null hides every app link.
 export const APP_URL: string | null = null;
 
