@@ -25,7 +25,7 @@ export function Basket() {
       id="basket"
       labelledBy="basket-title"
       count={SLEEVES.length}
-      className="mk theme-ink py-section"
+      className="mk theme-deep py-section"
       frame={
         <>
           {SLEEVES.map((s, i) => (

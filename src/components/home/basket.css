@@ -20,7 +20,7 @@
 }
 .bk-card {
   position: relative; display: grid; align-content: start; padding: 10px; border-radius: 24px; background: var(--card);
-  box-shadow: 0 0 0 1px var(--border-strong), 0 1px 2px rgb(29 60 47 / .05), 0 18px 40px -28px rgb(29 60 47 / .3);
+  box-shadow: 0 0 0 1px var(--border-strong), 0 1px 2px color-mix(in srgb, var(--p-deep) 5%, transparent), 0 18px 40px -28px color-mix(in srgb, var(--p-deep) 30%, transparent);
   transition: box-shadow 220ms ease, transform 220ms ease;
 }
 @media (width >= 48rem) {
@@ -29,15 +29,15 @@
   .bk-card { grid-row: span 3; grid-template-rows: subgrid; }
 }
 @media (hover: hover) {
-  .bk-tab:hover .bk-card { box-shadow: 0 0 0 1px var(--p-grey-400), 0 1px 2px rgb(29 60 47 / .05), 0 26px 48px -26px rgb(29 60 47 / .36); transform: translateY(-2px); }
+  .bk-tab:hover .bk-card { box-shadow: 0 0 0 1px var(--p-mid-1), 0 1px 2px color-mix(in srgb, var(--p-deep) 5%, transparent), 0 26px 48px -26px color-mix(in srgb, var(--p-deep) 36%, transparent); transform: translateY(-2px); }
 }
-.bk-tab[aria-selected="true"] .bk-card { box-shadow: 0 0 0 4px var(--p-gold), 0 26px 48px -26px rgb(29 60 47 / .36); transform: none; }
+.bk-tab[aria-selected="true"] .bk-card { box-shadow: 0 0 0 4px var(--p-gold-line), 0 26px 48px -26px color-mix(in srgb, var(--p-deep) 36%, transparent); transform: none; }
 .bk-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 8px; }
 /* The notch under the selected card, pointing at the story below (side by side only). */
 @media (width >= 48rem) {
   .bk-tab[aria-selected="true"] .bk-card::after {
     content: ""; position: absolute; left: 50%; bottom: -14px; width: 20px; height: 20px; background: var(--card);
-    border-right: 4px solid var(--p-gold); border-bottom: 4px solid var(--p-gold); border-bottom-right-radius: 5px;
+    border-right: 4px solid var(--p-gold-line); border-bottom: 4px solid var(--p-gold-line); border-bottom-right-radius: 5px;
     transform: translateX(-50%) rotate(45deg);
   }
 }
@@ -46,26 +46,26 @@
 .bk-pic {
   position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 2 / 1; border-radius: 16px;
   background:
-    radial-gradient(60% 80% at 50% 105%, rgb(195 164 87 / .26), transparent 70%),
-    color-mix(in srgb, var(--p-gold) 9%, var(--p-light-6));
+    radial-gradient(60% 80% at 50% 105%, color-mix(in srgb, var(--p-gold) 26%, transparent), transparent 70%),
+    color-mix(in srgb, var(--p-gold-line) 9%, var(--p-ivory));
 }
 .bk-ill { display: block; width: 92%; height: 92%; overflow: visible; }
 .bk-check {
   position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px;
-  color: var(--p-ink); background: var(--p-white); box-shadow: inset 0 0 0 2px var(--p-grey-500);
+  color: var(--p-text); background: var(--p-white); box-shadow: inset 0 0 0 2px var(--p-text-3);
 }
 .bk-check svg { opacity: 0; }
-.bk-tab[aria-selected="true"] .bk-check { background: var(--p-gold); box-shadow: 0 0 0 3px var(--p-white); }
+.bk-tab[aria-selected="true"] .bk-check { background: var(--p-gold-line); box-shadow: 0 0 0 3px var(--p-white); }
 .bk-tab[aria-selected="true"] .bk-check svg { opacity: 1; }
 
 .bk-tab-name {
-  display: block; padding: 20px 14px 0; color: var(--foreground); font-size: 1.75rem; line-height: 2.125rem; font-weight: 700;
+  display: block; padding: 20px 14px 0; color: var(--foreground); font-size: 1.75rem; line-height: 2.125rem; font-weight: 600;
   letter-spacing: -0.03em; text-wrap: balance;
 }
 @media (width >= 64rem) { .bk-tab-name { padding: 24px 18px 0; font-size: 2rem; line-height: 2.375rem; } }
 .bk-follows { display: block; padding: 8px 14px 14px; color: var(--copy); font-size: 1.125rem; line-height: 1.75rem; }
 @media (width >= 64rem) { .bk-follows { padding: 10px 18px 18px; } }
-.bk-k { color: var(--foreground); font-weight: 700; }
+.bk-k { color: var(--foreground); font-weight: 600; }
 /* Both risk lines: directly under their card, the same size, weight, colour and position whichever card is selected. */
 .bk-risk-line { display: block; margin-top: 20px; padding-inline: 4px; color: var(--copy); font-size: 1.0625rem; line-height: 1.625rem; font-weight: 400; }
 @media (width >= 48rem) { .bk-risk-line { margin-top: 24px; padding-inline: 8px; } }
@@ -76,19 +76,19 @@
 .bk-nojs .bk-tab-name, .bk-nojs .bk-follows, .bk-nojs .bk-risk-line { padding-inline: 0; }
 
 /* The illustrations' parts. Ink, white and gold; each moving part goes both ways (alternate), on its own clock. */
-.bk-ill-shadow { fill: rgb(29 60 47 / .1); }
-.bk-ill-ink, .bk-ill-col { fill: var(--p-ink); }
-.bk-ill-col-gold, .bk-ill-gold { fill: var(--p-gold); stroke: var(--p-gold-700); stroke-width: 2; }
-.bk-ill-ink-top { fill: var(--p-ink-2); }
-.bk-ill-band { fill: var(--p-gold); }
-.bk-ill-gold-top { fill: var(--p-gold-4); stroke: var(--p-gold-700); stroke-width: 2; stroke-linejoin: round; }
-.bk-ill-gold-mark { fill: var(--p-gold-600); }
-.bk-ill-drop { fill: var(--p-ink); stroke: var(--p-gold); stroke-width: 3; }
+.bk-ill-shadow { fill: color-mix(in srgb, var(--p-deep) 10%, transparent); }
+.bk-ill-ink, .bk-ill-col { fill: var(--p-deep); }
+.bk-ill-col-gold, .bk-ill-gold { fill: var(--p-gold-line); stroke: var(--p-art-gold-4); stroke-width: 2; }
+.bk-ill-ink-top { fill: var(--p-art-green-2); }
+.bk-ill-band { fill: var(--p-gold-line); }
+.bk-ill-gold-top { fill: var(--p-gold); stroke: var(--p-art-gold-4); stroke-width: 2; stroke-linejoin: round; }
+.bk-ill-gold-mark { fill: var(--p-gold-line); }
+.bk-ill-drop { fill: var(--p-deep); stroke: var(--p-gold-line); stroke-width: 3; }
 .bk-ill-shine { fill: none; stroke: var(--p-white); stroke-opacity: .7; stroke-width: 3; stroke-linecap: round; }
-.bk-ill-plank, .bk-ill-board, .bk-ill-block { fill: var(--p-white); stroke: var(--p-ink); stroke-width: 3; }
-.bk-ill-board-head { fill: var(--p-grey-300); }
-.bk-ill-ghost { fill: none; stroke: var(--p-ink-5); stroke-width: 2; stroke-dasharray: 6 6; }
-.bk-ill-gap { fill: var(--p-gold); stroke: var(--p-gold-700); stroke-width: 2; }
+.bk-ill-plank, .bk-ill-board, .bk-ill-block { fill: var(--p-white); stroke: var(--p-deep); stroke-width: 3; }
+.bk-ill-board-head { fill: var(--p-control); }
+.bk-ill-ghost { fill: none; stroke: var(--p-mid-2); stroke-width: 2; stroke-dasharray: 6 6; }
+.bk-ill-gap { fill: var(--p-gold-line); stroke: var(--p-art-gold-4); stroke-width: 2; }
 .bk-ill-col { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--rest)); }
 .bk-ill-float, .bk-ill-bob { transform-box: fill-box; transform-origin: 50% 50%; }
 .bk-ill-sway { transform-box: view-box; transform-origin: 132px 146px; transform: rotate(-6deg); }
@@ -116,17 +116,17 @@
 .mk-stage { display: grid; gap: 40px; }
 /* The stage's own heading, small: the tab above already names the basket in large type. */
 .mk-inside-title { display: flex; align-items: center; gap: 12px; color: var(--foreground); font-size: 1.125rem; line-height: 1.625rem; font-weight: 600; letter-spacing: -0.005em; }
-.mk-inside-title::before { content: ""; flex: none; width: 24px; height: 2px; background: var(--p-gold); }
+.mk-inside-title::before { content: ""; flex: none; width: 24px; height: 2px; background: var(--p-gold-line); }
 .mk-example { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
 .mk-steps { display: grid; margin-top: 32px; }
 .mk-step { --l: 1; position: relative; display: grid; row-gap: 12px; padding-block: 28px; border-top: 1px solid var(--border); }
 .mk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.mk-name { font-size: 2rem; line-height: 2.375rem; font-weight: 700; letter-spacing: -0.025em; }
-.mk-pct { font-size: 3rem; line-height: 1; font-weight: 700; letter-spacing: -0.045em; font-variant-numeric: tabular-nums lining-nums; }
+.mk-name { font-size: 2rem; line-height: 2.375rem; font-weight: 600; letter-spacing: -0.025em; }
+.mk-pct { font-size: 3rem; line-height: 1; font-weight: 600; letter-spacing: -0.045em; font-variant-numeric: tabular-nums lining-nums; }
 /* The debt and arbitrage rows' decorative glyph, in the place of the example weight. */
 .mk-glyph { display: grid; place-items: center; flex: none; align-self: center; width: 48px; height: 48px; color: var(--foreground); }
 .mk-what { max-width: 38ch; font-size: 1.375rem; line-height: 2rem; font-weight: 600; color: var(--foreground); }
-.mk-inline { margin: 8px 0 0; overflow: hidden; border-radius: 16px; background: #163026; }
+.mk-inline { margin: 8px 0 0; overflow: hidden; border-radius: 16px; background: var(--p-darkest); }
 .mk-inline .m3, .mk-shot .m3 { display: block; width: 100%; height: 100%; }
 .mk-inline :is(.m3, .ms, .bk-art) { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; }
 .mk-inline .bk-art { display: grid; }
@@ -158,7 +158,7 @@
 .mk[data-live] .mk-steps { margin-top: 28px; }
 .mk[data-live] .mk-inline { display: none; }
 .mk[data-live] .mk-step { border-top: 0; padding: 14px 0 14px 20px; row-gap: 0; border-radius: 14px; transition: background-color 350ms ease; }
-.mk[data-live] :is(.mk-name, .mk-pct, .mk-glyph) { color: var(--p-ink-4); transition: color 450ms var(--ease); }
+.mk[data-live] :is(.mk-name, .mk-pct, .mk-glyph) { color: var(--p-text-3); transition: color 450ms var(--ease); }
 /* The step's own line stays for screen readers only; the visible copy is in .mk-detail. */
 .mk[data-live] .mk-body { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -167,21 +167,21 @@
 
 .mk[data-live] .mk-frame {
   position: relative; height: min(calc(100svh - var(--header-h) - 120px), 700px); overflow: hidden;
-  border-radius: 20px; background: #163026; box-shadow: 0 40px 80px -40px rgb(29 60 47 / .5), 0 0 0 1px rgb(29 60 47 / .08);
+  border-radius: 20px; background: var(--p-darkest); box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--p-deep) 50%, transparent), 0 0 0 1px color-mix(in srgb, var(--p-deep) 8%, transparent);
 }
 .mk[data-live] .mk-frame::after {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(180deg, rgb(21 21 23 / .45), transparent 22%, transparent 70%, rgb(21 21 23 / .7));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--p-shade) 45%, transparent), transparent 22%, transparent 70%, color-mix(in srgb, var(--p-shade) 70%, transparent));
 }
 .mk[data-live] .mk-shot { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 500ms var(--ease); }
 .mk[data-live] .mk-shot :is(.m3, .bk-art) { transform: scale(1.08); transition: transform 1400ms var(--ease); will-change: transform; }
 
 /* The counter, top left: "Scene 1 of 3". The numbers stack in one cell and crossfade. */
-.mk-count { position: absolute; z-index: 3; top: 24px; left: 28px; display: flex; align-items: baseline; gap: 0.4em; color: var(--p-white); font-size: 1.125rem; font-weight: 700; letter-spacing: 0.02em; }
-.mk-count-label { color: rgb(255 255 255 / .75); font-weight: 600; }
+.mk-count { position: absolute; z-index: 3; top: 24px; left: 28px; display: flex; align-items: baseline; gap: 0.4em; color: var(--p-white); font-size: 1.125rem; font-weight: 600; letter-spacing: 0.02em; }
+.mk-count-label { color: color-mix(in srgb, var(--p-white) 75%, transparent); font-weight: 600; }
 .mk-count-n { display: grid; font-size: 1.5rem; line-height: 1; }
 .mk-count-n span { grid-area: 1 / 1; opacity: 0; transform: translateY(6px); transition: opacity 400ms var(--ease), transform 500ms var(--ease); }
-.mk-count-of { color: rgb(255 255 255 / .75); font-weight: 600; }
+.mk-count-of { color: color-mix(in srgb, var(--p-white) 75%, transparent); font-weight: 600; }
 
 /* Progress along the foot of the frame, one segment per scene, all the same size and one opaque base colour (so no picture
    behind tints one segment differently). A segment fills gold, left to right, when its scene is reached and stays filled
@@ -189,13 +189,13 @@
 .mk-bar { position: absolute; z-index: 3; left: 28px; right: 28px; bottom: 28px; display: flex; gap: 8px; height: 10px; }
 .mk-bar span { position: relative; flex: 1 1 0; border-radius: 5px; }
 .mk-bar span::before, .mk-bar span::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.mk-bar span::before { background: var(--p-ink-600); }
-.mk-bar span::after { background: var(--p-gold); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease); }
+.mk-bar span::before { background: var(--p-art-green-1); }
+.mk-bar span::after { background: var(--p-gold-line); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease); }
 
 /* The scene on show. Step 0 also covers "no step written yet". */
 .mk[data-live]:is([data-step="0"], :not([data-step])) .mk-step[data-i="0"],
 .mk[data-live][data-step="1"] .mk-step[data-i="1"],
-.mk[data-live][data-step="2"] .mk-step[data-i="2"] { background: linear-gradient(90deg, rgb(195 164 87 / .26), rgb(195 164 87 / 0) 85%); }
+.mk[data-live][data-step="2"] .mk-step[data-i="2"] { background: linear-gradient(90deg, color-mix(in srgb, var(--p-gold) 26%, transparent), transparent 85%); }
 .mk[data-live]:is([data-step="0"], :not([data-step])) .mk-step[data-i="0"] .mk-name,
 .mk[data-live][data-step="1"] .mk-step[data-i="1"] .mk-name,
 .mk[data-live][data-step="2"] .mk-step[data-i="2"] .mk-name { color: var(--foreground); }
@@ -221,7 +221,7 @@
   position: absolute; inset: 0; z-index: 1; display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 14px;
   background: transparent; cursor: pointer;
 }
-.mk[data-live] .mk-jump:hover { background: rgb(29 60 47 / .04); }
+.mk[data-live] .mk-jump:hover { background: color-mix(in srgb, var(--p-deep) 4%, transparent); }
 .mk[data-live] .mk-jump:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
 /* The cue, under the scene's line: it names what comes next and shows a bobbing chevron. Not on the last scene. */
@@ -231,7 +231,7 @@
   opacity: 0; transition: opacity 450ms var(--ease);
 }
 .mk[data-live]:is([data-step="0"], :not([data-step])) .mk-cue-item[data-i="0"], .mk[data-live][data-step="1"] .mk-cue-item[data-i="1"] { opacity: 1; }
-.mk-chev { flex: none; color: var(--p-gold-700); animation: mk-bob 1.6s ease-in-out infinite; }
+.mk-chev { flex: none; color: var(--p-amber); animation: mk-bob 1.6s ease-in-out infinite; }
 @keyframes mk-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .mk-chev { animation: none; } }
 
@@ -239,16 +239,16 @@
 .bk-facts { margin-top: 32px; }
 /* Live, the stage's lower edge already leaves room under the frame: pull the facts up to it. */
 .mk[data-live] .bk-facts { margin-top: calc(40px - var(--pad)); }
-.bk-facts-title { color: var(--foreground); font-size: 1.25rem; line-height: 1.75rem; font-weight: 700; letter-spacing: -0.01em; }
+.bk-facts-title { color: var(--foreground); font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.01em; }
 /* A quiet light-grey box on the white section; grey-300 dividers (grey-200 would vanish on it). */
 .bk-facts-list { display: grid; margin: 12px 0 0; border-radius: 20px; background: var(--background-alt); }
 .bk-fact { min-width: 0; padding: 20px 24px 22px; }
-.bk-fact + .bk-fact { border-top: 1px solid var(--p-grey-300); }
-.bk-fact dt { color: var(--muted-foreground); font-size: 0.9375rem; line-height: 1.375rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.bk-fact + .bk-fact { border-top: 1px solid var(--p-control); }
+.bk-fact dt { color: var(--muted-foreground); font-size: 0.9375rem; line-height: 1.375rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
 .bk-fact dd { margin: 6px 0 0; color: var(--foreground); font-size: 1.0625rem; line-height: 1.625rem; }
 @media (width >= 48rem) {
   .bk-facts-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.9fr); }
-  .bk-fact + .bk-fact { border-top: 0; border-left: 1px solid var(--p-grey-300); }
+  .bk-fact + .bk-fact { border-top: 0; border-left: 1px solid var(--p-control); }
 }
 .bk-note { max-width: 60ch; margin-top: 16px; color: var(--muted-foreground); font-size: 1.0625rem; line-height: 1.625rem; }
 
@@ -260,63 +260,63 @@
 .mk-units { position: relative; isolation: isolate; }
 .mk-units::before {
   content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: min(900px, 90%); height: 480px; pointer-events: none;
-  background: radial-gradient(50% 50% at 30% 50%, rgb(195 164 87 / .09), transparent 70%);
+  background: radial-gradient(50% 50% at 30% 50%, color-mix(in srgb, var(--p-gold) 9%, transparent), transparent 70%);
 }
-.mk-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--p-grey-300); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.mk-eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--p-gold); }
+.mk-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--p-hairline); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.mk-eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--p-gold-line); }
 .mk-units-title {
-  max-width: 12ch; margin-top: 24px; color: var(--foreground); font-weight: 700; letter-spacing: -0.05em; line-height: 0.96;
+  max-width: 12ch; margin-top: 24px; color: var(--foreground); font-weight: 600; letter-spacing: -0.05em; line-height: 0.96;
   font-size: clamp(3rem, 8.4vw, 8rem); text-wrap: balance;
 }
-.mk-units-soft { color: var(--p-ink-5); }
+.mk-units-soft { color: var(--p-text-3); }
 
 .mk-chain { display: grid; gap: 12px; margin-top: 48px; }
 @media (width >= 64rem) { .mk-chain { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 64px; } }
 .mk-link {
   position: relative; display: grid; align-content: start; gap: 10px; padding: 28px;
-  border-radius: 16px; background: linear-gradient(180deg, rgb(255 255 255 / .05), rgb(255 255 255 / .015));
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1);
+  border-radius: 16px; background: linear-gradient(180deg, color-mix(in srgb, var(--p-white) 5%, transparent), color-mix(in srgb, var(--p-white) 1.5%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-white) 10%, transparent);
 }
-.mk-link-own { box-shadow: inset 0 0 0 1px rgb(195 164 87 / .55), 0 0 60px -20px rgb(195 164 87 / .35); }
-.mk-link-not { background: transparent; box-shadow: none; outline: 1px dashed rgb(255 255 255 / .28); outline-offset: -1px; }
-.mk-link-tag { color: var(--p-grey-300); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.mk-link-own { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-gold) 55%, transparent), 0 0 60px -20px color-mix(in srgb, var(--p-gold) 35%, transparent); }
+.mk-link-not { background: transparent; box-shadow: none; outline: 1px dashed color-mix(in srgb, var(--p-white) 28%, transparent); outline-offset: -1px; }
+.mk-link-tag { color: var(--p-hairline); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .mk-link-own .mk-link-tag { color: var(--brand); }
-.mk-link-name { color: var(--foreground); font-size: 1.5rem; line-height: 1.875rem; font-weight: 700; letter-spacing: -0.02em; }
+.mk-link-name { color: var(--foreground); font-size: 1.5rem; line-height: 1.875rem; font-weight: 600; letter-spacing: -0.02em; }
 .mk-link-body { max-width: 30ch; color: var(--copy); font-size: 1.0625rem; line-height: 1.625rem; }
-.mk-link-not :is(.mk-link-name, .mk-link-body) { color: var(--p-ink-6); }
+.mk-link-not :is(.mk-link-name, .mk-link-body) { color: var(--p-hairline); }
 
 /* The joins: a short line with an arrowhead between the cards (down on a phone, across from 1024). */
 .mk-link + .mk-link::before {
-  content: ""; position: absolute; left: 40px; top: -12px; width: 1px; height: 12px; background: rgb(255 255 255 / .3);
+  content: ""; position: absolute; left: 40px; top: -12px; width: 1px; height: 12px; background: color-mix(in srgb, var(--p-white) 30%, transparent);
 }
 @media (width >= 64rem) {
   .mk-link + .mk-link { margin-left: 48px; }
   .mk-link + .mk-link::before { left: -48px; top: 50%; width: 48px; height: 1px; }
   .mk-link + .mk-link::after {
     content: ""; position: absolute; left: -9px; top: calc(50% - 4px); width: 8px; height: 8px;
-    border-top: 1px solid rgb(255 255 255 / .5); border-right: 1px solid rgb(255 255 255 / .5); transform: rotate(45deg);
+    border-top: 1px solid color-mix(in srgb, var(--p-white) 50%, transparent); border-right: 1px solid color-mix(in srgb, var(--p-white) 50%, transparent); transform: rotate(45deg);
   }
 }
 
 /* ── The debt and arbitrage pictures: the same dark card as the market scenes (a soft gold glow, a faint floor grid), the
    graphic large in the middle. Both move both ways; still under reduced motion, where a dashed outline shows the other end. ── */
-.bk-art { position: relative; display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; background: #163026; isolation: isolate; }
+.bk-art { position: relative; display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; background: var(--p-darkest); isolation: isolate; }
 .bk-art-glow {
   position: absolute; inset: 0; z-index: -1;
-  background: radial-gradient(45% 42% at 50% 56%, rgb(195 164 87 / .16), transparent 70%), radial-gradient(90% 70% at 50% 110%, rgb(0 0 0 / .5), transparent 70%);
+  background: radial-gradient(45% 42% at 50% 56%, color-mix(in srgb, var(--p-gold) 16%, transparent), transparent 70%), radial-gradient(90% 70% at 50% 110%, color-mix(in srgb, var(--p-shade) 50%, transparent), transparent 70%);
 }
 .bk-art-glow::after {
   content: ""; position: absolute; inset: 0;
-  background: repeating-linear-gradient(0deg, rgb(255 255 255 / .05) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgb(255 255 255 / .05) 0 1px, transparent 1px 48px);
-  -webkit-mask: radial-gradient(closest-side, #000 35%, transparent); mask: radial-gradient(closest-side, #000 35%, transparent);
+  background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--p-white) 5%, transparent) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--p-white) 5%, transparent) 0 1px, transparent 1px 48px);
+  -webkit-mask: radial-gradient(closest-side, var(--p-text) 35%, transparent); mask: radial-gradient(closest-side, var(--p-text) 35%, transparent);
 }
 .bk-art .mk2-art { width: min(96%, 760px); height: auto; }
-.mk2-line { fill: none; stroke: var(--p-grey-300); stroke-width: 1.4; }
-.mk2-solid { fill: rgb(255 255 255 / .06); stroke: var(--p-white); }
-.mk2-ghost { stroke-dasharray: 4 4; stroke: var(--p-ink-5); fill: none; }
-.mk2-gold { fill: var(--p-gold); }
-.mk2-gap { fill: var(--p-gold); opacity: .85; transform-origin: 0 40px; }
-.mk2-label { fill: var(--p-grey-300); font-size: 12px; font-weight: 600; }
+.mk2-line { fill: none; stroke: var(--p-control); stroke-width: 1.4; }
+.mk2-solid { fill: color-mix(in srgb, var(--p-white) 6%, transparent); stroke: var(--p-white); }
+.mk2-ghost { stroke-dasharray: 4 4; stroke: var(--p-mid-2); fill: none; }
+.mk2-gold { fill: var(--p-gold-line); }
+.mk2-gap { fill: var(--p-gold-line); opacity: .85; transform-origin: 0 40px; }
+.mk2-label { fill: var(--p-control); font-size: 12px; font-weight: 600; }
 .mk2-sway { transform-origin: 160px 108px; transform: rotate(-7deg); animation: mk2-sway 6s ease-in-out infinite alternate; }
 .mk2-board { transform-origin: 0 150px; transform: scaleY(.8); animation: mk2-board 5s ease-in-out infinite alternate; }
 .mk2-gap { transform: scaleY(.7); animation: mk2-gap 5s ease-in-out infinite alternate; }

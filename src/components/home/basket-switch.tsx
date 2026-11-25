@@ -121,7 +121,7 @@ export function BasketSwitch({
         </div>
       ))}
       {note}
-      <div className="theme-ink bk-units">
+      <div className="theme-deep bk-units">
         <div className="container-page mk-units">
           {unitsExtra}
           {unitsHead}

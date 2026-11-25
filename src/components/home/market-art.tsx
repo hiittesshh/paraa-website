@@ -50,10 +50,10 @@ function TickerMark({ ticker }: { ticker: string }) {
   if (ticker === "MSFT")
     return (
       <svg viewBox="0 0 24 24" className="m3-mark" aria-hidden>
-        <rect x="1" y="1" width="10.5" height="10.5" fill="#F25022" />
-        <rect x="12.5" y="1" width="10.5" height="10.5" fill="#7FBA00" />
-        <rect x="1" y="12.5" width="10.5" height="10.5" fill="#00A4EF" />
-        <rect x="12.5" y="12.5" width="10.5" height="10.5" fill="#BB973F" />
+        <rect x="1" y="1" width="10.5" height="10.5" fill="var(--p-mark-ms-red)" />
+        <rect x="12.5" y="1" width="10.5" height="10.5" fill="var(--p-mark-ms-green)" />
+        <rect x="1" y="12.5" width="10.5" height="10.5" fill="var(--p-mark-ms-blue)" />
+        <rect x="12.5" y="12.5" width="10.5" height="10.5" fill="var(--p-mark-ms-yellow)" />
       </svg>
     );
   if (mark?.path)
@@ -65,7 +65,7 @@ function TickerMark({ ticker }: { ticker: string }) {
   // The S&P 500: an index, no product logo; a small rising-and-falling line.
   return (
     <svg viewBox="0 0 24 24" className="m3-mark" aria-hidden>
-      <path d="M2 17L8 11L12 14L18 6L22 9" fill="none" stroke="#C3A457" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M2 17L8 11L12 14L18 6L22 9" fill="none" stroke="var(--p-gold)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

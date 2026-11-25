@@ -1,8 +1,8 @@
 /* Gold and crude oil scenes (market-scenes.tsx). */
-.ms { position: relative; width: 100%; height: 100%; overflow: hidden; background: radial-gradient(70% 60% at 50% 50%, #26272E, #141418); }
+.ms { position: relative; width: 100%; height: 100%; overflow: hidden; background: radial-gradient(70% 60% at 50% 50%, var(--p-glow), var(--p-darkest) 85%); }
 .ms-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ms-svg * { transform-box: fill-box; }
-.ms-pump, .ms-rig { background: #0B0B0D; }
+.ms-pump, .ms-rig { background: var(--p-darkest); }
 .ms-pump .ms-svg, .ms-rig .ms-svg { transform: scale(1.12); }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -93,15 +93,15 @@
 
 /* The review bar. */
 .ms-pick { position: fixed; z-index: 60; left: 50%; bottom: 14px; translate: -50% 0; display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center;
-  max-width: calc(100vw - 24px); padding: 8px 10px; border-radius: 14px; background: rgb(21 21 23 / .94); color: #F2F2F2;
-  box-shadow: 0 20px 40px -10px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(255 255 255 / .1); font-size: 13px; }
+  max-width: calc(100vw - 24px); padding: 8px 10px; border-radius: 14px; background: color-mix(in srgb, var(--p-shade) 94%, transparent); color: var(--p-white);
+  box-shadow: 0 20px 40px -10px color-mix(in srgb, var(--p-shade) 60%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--p-white) 10%, transparent); font-size: 13px; }
 .ms-pick-group { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.ms-pick-label { padding: 0 6px; color: #C3A457; font-weight: 700; }
-.ms-pick-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 10px; border-radius: 9px; cursor: pointer; font-weight: 600; color: #C9CACD; }
-.ms-pick-btn:hover { color: #FFFFFF; background: rgb(255 255 255 / .06); }
-.ms-pick-btn[aria-pressed="true"] { background: #F2F2F2; color: #1D3C2F; }
+.ms-pick-label { padding: 0 6px; color: var(--p-gold); font-weight: 600; }
+.ms-pick-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 10px; border-radius: 9px; cursor: pointer; font-weight: 600; color: var(--p-hairline); }
+.ms-pick-btn:hover { color: var(--p-white); background: color-mix(in srgb, var(--p-white) 6%, transparent); }
+.ms-pick-btn[aria-pressed="true"] { background: var(--p-white); color: var(--p-deep); }
 .ms-pick-n { opacity: .6; font-variant-numeric: tabular-nums; }
-.ms-pick-btn:focus-visible { outline: 2px solid #C3A457; outline-offset: 2px; }
+.ms-pick-btn:focus-visible { outline: 2px solid var(--p-gold); outline-offset: 2px; }
 
 /* The simple gold brick and barrels: a gentle float, a soft shine. */
 @media (prefers-reduced-motion: no-preference) {

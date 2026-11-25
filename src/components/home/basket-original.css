@@ -1,5 +1,5 @@
 /* What you're buying: one basket's markets scrolling through a pinned stage (PinnedScroll, motion/pinned-scroll.tsx) and the
-   liquid statement. Prefixed mk-; colours come from the section's .theme-ink roles and the brand primitives (--p-*).
+   liquid statement. Prefixed mk-; colours come from the section's .theme-deep roles and the theme's primitives (--p-*).
    Owner, 18 Nov 2026: this keeps the original look (ink stage, list left, picture card right) on the tuned scroll: no
    autoplay, native scrolling only; one slice of scroll per market; a "Keep scrolling" cue, a "Market n of 3" counter,
    gold progress segments and clickable rows. */
@@ -10,10 +10,10 @@
 .mk-steps { display: grid; margin-top: 32px; }
 .mk-step { position: relative; display: grid; row-gap: 12px; padding-block: 28px; border-top: 1px solid var(--border); }
 .mk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.mk-name { font-size: 2rem; line-height: 2.375rem; font-weight: 700; letter-spacing: -0.025em; }
-.mk-pct { font-size: 3rem; line-height: 1; font-weight: 700; letter-spacing: -0.045em; font-variant-numeric: tabular-nums lining-nums; }
+.mk-name { font-size: 2rem; line-height: 1.22; font-weight: 600; }
+.mk-pct { font-family: var(--font-heading); font-size: 3rem; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
 .mk-what { max-width: 40ch; font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; color: var(--foreground); }
-.mk-inline { margin: 8px 0 0; overflow: hidden; border-radius: 16px; background: #163026; }
+.mk-inline { margin: 8px 0 0; overflow: hidden; border-radius: 18px; background: var(--p-darkest); }
 .mk-inline .m3, .mk-shot .m3 { display: block; width: 100%; height: 100%; }
 .mk-inline .m3 { aspect-ratio: 16 / 9; height: auto; }
 
@@ -50,7 +50,7 @@
 .mk[data-live] .mk-steps { margin-top: auto; }
 .mk[data-live] .mk-inline { display: none; }
 .mk[data-live] .mk-step { border-top: 0; padding: 20px 0 20px 20px; row-gap: 0; border-radius: 14px; transition: background-color 350ms ease; }
-.mk[data-live] :is(.mk-name, .mk-pct) { color: var(--p-ink-5); transition: color 450ms var(--ease); }
+.mk[data-live] :is(.mk-name, .mk-pct) { color: var(--p-on-deep-soft); transition: color 450ms var(--ease); }
 /* The step's own line stays for screen readers only; the visible copy is in .mk-detail. */
 .mk[data-live] .mk-body { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -59,18 +59,18 @@
 
 .mk[data-live] .mk-frame {
   position: relative; height: var(--fh); overflow: hidden;
-  border-radius: 20px; background: #163026; box-shadow: 0 50px 100px -40px rgb(0 0 0 / .7), 0 0 0 1px rgb(255 255 255 / .06);
+  border-radius: 18px; background: var(--p-darkest); box-shadow: 0 50px 100px -40px color-mix(in srgb, var(--p-shade) 70%, transparent), 0 0 0 1px color-mix(in srgb, var(--p-white) 6%, transparent);
 }
 .mk[data-live] .mk-frame::after {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(180deg, rgb(21 21 23 / .45), transparent 22%, transparent 70%, rgb(21 21 23 / .7));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--p-shade) 45%, transparent), transparent 22%, transparent 70%, color-mix(in srgb, var(--p-shade) 70%, transparent));
 }
 .mk[data-live] .mk-shot { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 500ms var(--ease); }
 .mk[data-live] .mk-shot .m3 { transform: scale(1.08); transition: transform 1400ms var(--ease); will-change: transform; }
 
 /* The counter, top left: "Market 1 of 3". The numbers stack in one cell and crossfade. */
-.mk-count { position: absolute; z-index: 3; top: 24px; left: 28px; display: flex; align-items: baseline; gap: 0.4em; color: var(--p-white); font-size: 1.125rem; font-weight: 700; letter-spacing: 0.02em; }
-.mk-count-label, .mk-count-of { color: rgb(255 255 255 / .75); font-weight: 600; }
+.mk-count { position: absolute; z-index: 3; top: 24px; left: 28px; display: flex; align-items: baseline; gap: 0.4em; color: var(--p-white); font-size: 1.125rem; font-weight: 600; letter-spacing: 0.02em; }
+.mk-count-label, .mk-count-of { color: color-mix(in srgb, var(--p-white) 75%, transparent); font-weight: 600; }
 .mk-count-n { display: grid; font-size: 1.5rem; line-height: 1; }
 .mk-count-n span { grid-area: 1 / 1; opacity: 0; transform: translateY(6px); transition: opacity 400ms var(--ease), transform 500ms var(--ease); }
 
@@ -80,13 +80,13 @@
 .mk-bar { position: absolute; z-index: 3; left: 28px; right: 28px; bottom: 28px; display: flex; gap: 8px; height: 10px; }
 .mk-bar span { position: relative; flex: 1 1 0; border-radius: 5px; }
 .mk-bar span::before, .mk-bar span::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.mk-bar span::before { background: var(--p-ink-600); }
-.mk-bar span::after { background: var(--p-gold); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease); }
+.mk-bar span::before { background: var(--p-art-green-1); }
+.mk-bar span::after { background: var(--p-gold-line); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease); }
 
 /* The market on show (step 0 also covers "no step written yet"): its row washes gold, its name goes white, its share gold. */
 .mk[data-live]:is([data-step="0"], :not([data-step])) .mk-step[data-i="0"],
 .mk[data-live][data-step="1"] .mk-step[data-i="1"],
-.mk[data-live][data-step="2"] .mk-step[data-i="2"] { background: linear-gradient(90deg, rgb(195 164 87 / .14), rgb(195 164 87 / 0) 85%); }
+.mk[data-live][data-step="2"] .mk-step[data-i="2"] { background: linear-gradient(90deg, color-mix(in srgb, var(--p-gold) 14%, transparent), transparent 85%); }
 .mk[data-live]:is([data-step="0"], :not([data-step])) .mk-step[data-i="0"] .mk-name,
 .mk[data-live][data-step="1"] .mk-step[data-i="1"] .mk-name,
 .mk[data-live][data-step="2"] .mk-step[data-i="2"] .mk-name { color: var(--foreground); }
@@ -111,7 +111,7 @@
   position: absolute; inset: 0; z-index: 1; display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 14px;
   background: transparent; cursor: pointer;
 }
-.mk[data-live] .mk-jump:hover { background: rgb(255 255 255 / .04); }
+.mk[data-live] .mk-jump:hover { background: color-mix(in srgb, var(--p-white) 4%, transparent); }
 .mk[data-live] .mk-jump:focus-visible { outline: 2px solid var(--p-gold); outline-offset: 2px; }
 
 /* The cue, under the market's line: it names what comes next and shows a bobbing chevron. Not on the last market. */
@@ -127,47 +127,44 @@
 
 /* What you own (owner, 13 Nov 2026: refined). The statement, its second half softer, then the chain from what you
    own to what you don't: your units (solid, gold edge) → derivative contracts → the shares, gold and oil (dashed,
-   "you don't own"). A gold glow sits under the statement. */
+   "you don't own"). */
 .mk-units { position: relative; isolation: isolate; margin-top: 72px; }
 @media (width >= 64rem) { .mk-units { margin-top: 24px; } }
 /* Live, the stage's lower band (--pad) under the card is pulled into the statement's top margin: about 56px under the card. */
 .mk[data-live] .mk-units { margin-top: max(0px, calc(56px - var(--pad))); }
-.mk-units::before {
-  content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: min(900px, 90%); height: 480px; pointer-events: none;
-  background: radial-gradient(50% 50% at 30% 50%, rgb(195 164 87 / .09), transparent 70%);
-}
-.mk-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--p-grey-300); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.mk-eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--p-gold); }
+.mk-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--muted-foreground); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.mk-eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--p-gold-line); }
 .mk-units-title {
-  max-width: 12ch; margin-top: 24px; color: var(--foreground); font-weight: 700; letter-spacing: -0.05em; line-height: 0.96;
-  font-size: clamp(3rem, 8.4vw, 8rem); text-wrap: balance;
+  max-width: 18ch; margin-top: 24px; color: var(--foreground); font-weight: 600; letter-spacing: 0; line-height: 1.2;
+  font-size: clamp(2.125rem, 6.4vw, 6rem); text-wrap: balance;
 }
-.mk-units-soft { color: var(--p-ink-5); }
+.mk-units-soft { color: var(--p-on-deep-soft); }
+@media (width >= 40rem) { .mk-units-soft { display: block; } } /* Cinzel is wide: the second half keeps its own line */
 
 .mk-chain { display: grid; gap: 12px; margin-top: 72px; }
 @media (width >= 64rem) { .mk-chain { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 96px; } }
 .mk-link {
   position: relative; display: grid; align-content: start; gap: 10px; padding: 28px;
-  border-radius: 16px; background: linear-gradient(180deg, rgb(255 255 255 / .05), rgb(255 255 255 / .015));
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1);
+  border-radius: 18px; background: linear-gradient(180deg, color-mix(in srgb, var(--p-white) 3%, transparent), color-mix(in srgb, var(--p-white) 1.5%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-white) 10%, transparent);
 }
-.mk-link-own { box-shadow: inset 0 0 0 1px rgb(195 164 87 / .55), 0 0 60px -20px rgb(195 164 87 / .35); }
-.mk-link-not { background: transparent; box-shadow: none; outline: 1px dashed rgb(255 255 255 / .28); outline-offset: -1px; }
-.mk-link-tag { color: var(--p-grey-300); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.mk-link-own { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-gold) 55%, transparent), 0 0 60px -20px color-mix(in srgb, var(--p-gold) 35%, transparent); }
+.mk-link-not { background: transparent; box-shadow: none; outline: 1px dashed color-mix(in srgb, var(--p-white) 28%, transparent); outline-offset: -1px; }
+.mk-link-tag { color: var(--muted-foreground); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .mk-link-own .mk-link-tag { color: var(--brand); }
-.mk-link-name { color: var(--foreground); font-size: 1.5rem; line-height: 1.875rem; font-weight: 700; letter-spacing: -0.02em; }
+.mk-link-name { color: var(--foreground); font-size: 1.5rem; line-height: 1.875rem; font-weight: 600; }
 .mk-link-body { max-width: 30ch; color: var(--copy); font-size: 1.0625rem; line-height: 1.625rem; }
-.mk-link-not :is(.mk-link-name, .mk-link-body) { color: var(--p-ink-6); }
+.mk-link-not :is(.mk-link-name, .mk-link-body) { color: var(--copy); }
 
 /* The joins: a short line with an arrowhead between the cards (down on a phone, across from 1024). */
 .mk-link + .mk-link::before {
-  content: ""; position: absolute; left: 40px; top: -12px; width: 1px; height: 12px; background: rgb(255 255 255 / .3);
+  content: ""; position: absolute; left: 40px; top: -12px; width: 1px; height: 12px; background: color-mix(in srgb, var(--p-white) 30%, transparent);
 }
 @media (width >= 64rem) {
   .mk-link + .mk-link { margin-left: 48px; }
   .mk-link + .mk-link::before { left: -48px; top: 50%; width: 48px; height: 1px; }
   .mk-link + .mk-link::after {
     content: ""; position: absolute; left: -9px; top: calc(50% - 4px); width: 8px; height: 8px;
-    border-top: 1px solid rgb(255 255 255 / .5); border-right: 1px solid rgb(255 255 255 / .5); transform: rotate(45deg);
+    border-top: 1px solid color-mix(in srgb, var(--p-white) 50%, transparent); border-right: 1px solid color-mix(in srgb, var(--p-white) 50%, transparent); transform: rotate(45deg);
   }
 }

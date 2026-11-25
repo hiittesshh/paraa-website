@@ -70,29 +70,29 @@ function GoldDefs({ u }: { u: string }) {
   return (
     <defs>
       <linearGradient id={`g-front-${u}`} x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stopColor="#E5D8B7" />
-        <stop offset=".3" stopColor="#C3A457" />
-        <stop offset=".75" stopColor="#AA7D0F" />
-        <stop offset="1" stopColor="#5C4309" />
+        <stop offset="0" stopColor="var(--p-gold-2)" />
+        <stop offset=".3" stopColor="var(--p-gold)" />
+        <stop offset=".75" stopColor="var(--p-gold-line)" />
+        <stop offset="1" stopColor="var(--p-art-gold-5)" />
       </linearGradient>
       <radialGradient id={`g-glow-${u}`}>
-        <stop offset="0" stopColor="#D5BE87" stopOpacity=".55" />
-        <stop offset="1" stopColor="#D5BE87" stopOpacity="0" />
+        <stop offset="0" stopColor="var(--p-gold-2)" stopOpacity=".55" />
+        <stop offset="1" stopColor="var(--p-gold-2)" stopOpacity="0" />
       </radialGradient>
       <linearGradient id={`g-steel-${u}`} x1="0" x2="1" y1="0" y2="1">
-        <stop offset="0" stopColor="#C9CACD" />
-        <stop offset=".45" stopColor="#61766D" />
-        <stop offset="1" stopColor="#2B2D34" />
+        <stop offset="0" stopColor="var(--p-hairline)" />
+        <stop offset=".45" stopColor="var(--p-art-green-3)" />
+        <stop offset="1" stopColor="var(--p-art-green-1)" />
       </linearGradient>
       <radialGradient id={`g-coin-${u}`} cx="38%" cy="32%" r="75%">
-        <stop offset="0" stopColor="#E5D8B7" />
-        <stop offset=".45" stopColor="#C3A457" />
-        <stop offset="1" stopColor="#9A700D" />
+        <stop offset="0" stopColor="var(--p-gold-2)" />
+        <stop offset=".45" stopColor="var(--p-gold)" />
+        <stop offset="1" stopColor="var(--p-art-gold-4)" />
       </radialGradient>
       <linearGradient id={`g-molten-${u}`} x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stopColor="#E5D8B7" />
-        <stop offset=".4" stopColor="#CCB16F" />
-        <stop offset="1" stopColor="#FF8A1F" />
+        <stop offset="0" stopColor="var(--p-gold-2)" />
+        <stop offset=".4" stopColor="var(--p-gold)" />
+        <stop offset="1" stopColor="var(--p-gold-line)" />
       </linearGradient>
     </defs>
   );
@@ -118,14 +118,14 @@ function SimpleGold({ u }: { u: string }) {
     <Frame className="ms-simple">
       <defs>
         <linearGradient id={`sg-front-${u}`} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#E5D8B7" />
-          <stop offset=".25" stopColor="#C3A457" />
-          <stop offset=".7" stopColor="#B38A27" />
-          <stop offset="1" stopColor="#8A6409" />
+          <stop offset="0" stopColor="var(--p-gold-2)" />
+          <stop offset=".25" stopColor="var(--p-gold)" />
+          <stop offset=".7" stopColor="var(--p-gold-line)" />
+          <stop offset="1" stopColor="var(--p-art-gold-4)" />
         </linearGradient>
         <radialGradient id={`sg-glow-${u}`}>
-          <stop offset="0" stopColor="#C3A457" stopOpacity=".34" />
-          <stop offset="1" stopColor="#C3A457" stopOpacity="0" />
+          <stop offset="0" stopColor="var(--p-gold)" stopOpacity=".34" />
+          <stop offset="1" stopColor="var(--p-gold)" stopOpacity="0" />
         </radialGradient>
         <clipPath id={`sg-clip-${u}`}>
           {INGOTS.map((g, i) => (
@@ -134,23 +134,23 @@ function SimpleGold({ u }: { u: string }) {
         </clipPath>
       </defs>
       <circle cx="300" cy="400" r="240" fill={`url(#sg-glow-${u})`} />
-      <rect className="ms-s-shadow" x="50" y="506" width="500" height="12" rx="6" fill="#000000" opacity=".5" />
+      <rect className="ms-s-shadow" x="50" y="506" width="500" height="12" rx="6" fill="var(--p-shade)" opacity=".5" />
       <g className="ms-s-ride">
         {INGOTS.map((g, i) => (
           <g key={i} transform={`translate(${g.x} ${g.y})`}>
             <path d={INGOT_BODY} fill={`url(#sg-front-${u})`} />
             {/* the bright bevel along the top edge and the dark line at the foot */}
-            <path d={`M14 0H${INGOT_W - 14}L${INGOT_W - 11} 9H11Z`} fill="#E5D8B7" opacity=".8" />
-            <path d={`M1 ${INGOT_H - 1}H${INGOT_W - 1}`} stroke="#5C4309" strokeWidth="2" opacity=".6" />
-            <text x={INGOT_W / 2} y="38" textAnchor="middle" fontSize="13" fontWeight="800" letterSpacing="3" fill="#8A6409" fillOpacity=".7">
+            <path d={`M14 0H${INGOT_W - 14}L${INGOT_W - 11} 9H11Z`} fill="var(--p-gold-2)" opacity=".8" />
+            <path d={`M1 ${INGOT_H - 1}H${INGOT_W - 1}`} stroke="var(--p-art-gold-5)" strokeWidth="2" opacity=".6" />
+            <text x={INGOT_W / 2} y="38" textAnchor="middle" fontSize="13" fontWeight="600" letterSpacing="3" fill="var(--p-art-gold-4)" fillOpacity=".7">
               999.9
             </text>
           </g>
         ))}
         <g clipPath={`url(#sg-clip-${u})`}>
-          <rect className="ms-sweep" x="20" y="290" width="70" height="230" fill="#FFFFFF" opacity=".4" transform="skewX(-20)" />
+          <rect className="ms-sweep" x="20" y="290" width="70" height="230" fill="var(--p-white)" opacity=".4" transform="skewX(-20)" />
         </g>
-        <path className="ms-spark" d={sparkle(500, 400, 15)} fill="#FFFFFF" />
+        <path className="ms-spark" d={sparkle(500, 400, 15)} fill="var(--p-white)" />
       </g>
     </Frame>
   );
@@ -177,7 +177,7 @@ function SimpleBarrel({
     return (
       <g key={t}>
         <rect x="0" y={yy} width={W} height="9" fill={`url(#sb-hoop-${u})`} />
-        <rect x="0" y={yy} width={W} height="1.5" fill="#E5D8B7" opacity=".8" />
+        <rect x="0" y={yy} width={W} height="1.5" fill="var(--p-gold-2)" opacity=".8" />
       </g>
     );
   };
@@ -189,10 +189,10 @@ function SimpleBarrel({
         {hoop(0.68)}
         {/* the lid cap and the bung */}
         <rect x="0" y="0" width={W} height="16" rx="8" fill={`url(#sb-rim-${u})`} />
-        <rect x="12" y="5" width={W - 24} height="4" rx="2" fill="#163026" opacity=".7" />
-        <rect x={W * 0.64} y="4" width="16" height="7" rx="3.5" fill="#0B0B0D" stroke="#C3A457" strokeOpacity=".7" />
+        <rect x="12" y="5" width={W - 24} height="4" rx="2" fill="var(--p-darkest)" opacity=".7" />
+        <rect x={W * 0.64} y="4" width="16" height="7" rx="3.5" fill="var(--p-darkest)" stroke="var(--p-gold)" strokeOpacity=".7" />
         {/* the foot */}
-        <rect x="0" y={H - 8} width={W} height="8" rx="4" fill="#000000" opacity=".5" />
+        <rect x="0" y={H - 8} width={W} height="8" rx="4" fill="var(--p-shade)" opacity=".5" />
         {k === 2 && (
           <>
             {/* a thin line of oil running down from the lid */}
@@ -200,7 +200,7 @@ function SimpleBarrel({
               className="ms-s-drip"
               d={`M${W * 0.78} 18C${W * 0.79} ${H * 0.35} ${W * 0.76} ${H * 0.6} ${W * 0.78} ${H - 8}`}
               fill="none"
-              stroke="#050505"
+              stroke="var(--p-shade)"
               strokeWidth="5"
               strokeLinecap="round"
             />
@@ -208,7 +208,7 @@ function SimpleBarrel({
               className="ms-s-drip"
               d={`M${W * 0.78 + 1} 20C${W * 0.79 + 1} ${H * 0.35} ${W * 0.76 + 1} ${H * 0.6} ${W * 0.78 + 1} ${H - 8}`}
               fill="none"
-              stroke="#C3A457"
+              stroke="var(--p-gold)"
               strokeOpacity=".5"
               strokeWidth="1.2"
               strokeLinecap="round"
@@ -225,33 +225,33 @@ function SimpleOil({ u }: { u: string }) {
     <Frame className="ms-simple">
       <defs>
         <linearGradient id={`sb-body-${u}`} x1="0" x2="1">
-          <stop offset="0" stopColor="#0B0B0D" />
-          <stop offset=".18" stopColor="#345044" />
-          <stop offset=".3" stopColor="#8A8C93" />
-          <stop offset=".42" stopColor="#345044" />
-          <stop offset=".75" stopColor="#163026" />
-          <stop offset=".9" stopColor="#345044" />
-          <stop offset="1" stopColor="#0B0B0D" />
+          <stop offset="0" stopColor="var(--p-darkest)" />
+          <stop offset=".18" stopColor="var(--p-art-green-1)" />
+          <stop offset=".3" stopColor="var(--p-mid-2)" />
+          <stop offset=".42" stopColor="var(--p-art-green-1)" />
+          <stop offset=".75" stopColor="var(--p-darkest)" />
+          <stop offset=".9" stopColor="var(--p-art-green-1)" />
+          <stop offset="1" stopColor="var(--p-darkest)" />
         </linearGradient>
         <linearGradient id={`sb-hoop-${u}`} x1="0" x2="1">
-          <stop offset="0" stopColor="#8A6409" />
-          <stop offset=".3" stopColor="#E5D8B7" />
-          <stop offset=".5" stopColor="#C3A457" />
-          <stop offset="1" stopColor="#5C4309" />
+          <stop offset="0" stopColor="var(--p-art-gold-4)" />
+          <stop offset=".3" stopColor="var(--p-gold-2)" />
+          <stop offset=".5" stopColor="var(--p-gold)" />
+          <stop offset="1" stopColor="var(--p-art-gold-5)" />
         </linearGradient>
         <linearGradient id={`sb-rim-${u}`} x1="0" x2="1">
-          <stop offset="0" stopColor="#4A6359" />
-          <stop offset=".35" stopColor="#C9CACD" />
-          <stop offset="1" stopColor="#345044" />
+          <stop offset="0" stopColor="var(--p-art-green-2)" />
+          <stop offset=".35" stopColor="var(--p-hairline)" />
+          <stop offset="1" stopColor="var(--p-art-green-1)" />
         </linearGradient>
         <radialGradient id={`sb-glow-${u}`}>
-          <stop offset="0" stopColor="#C3A457" stopOpacity=".24" />
-          <stop offset="1" stopColor="#C3A457" stopOpacity="0" />
+          <stop offset="0" stopColor="var(--p-gold)" stopOpacity=".24" />
+          <stop offset="1" stopColor="var(--p-gold)" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={`sb-pool-${u}`} cx="45%" cy="40%" r="70%">
-          <stop offset="0" stopColor="#345044" />
-          <stop offset=".6" stopColor="#0B0B0D" />
-          <stop offset="1" stopColor="#020203" />
+          <stop offset="0" stopColor="var(--p-art-green-1)" />
+          <stop offset=".6" stopColor="var(--p-darkest)" />
+          <stop offset="1" stopColor="var(--p-shade)" />
         </radialGradient>
       </defs>
       <circle cx="300" cy="400" r="240" fill={`url(#sb-glow-${u})`} />
@@ -260,7 +260,7 @@ function SimpleOil({ u }: { u: string }) {
         cy="540"
         rx="250"
         ry="16"
-        fill="#000000"
+        fill="var(--p-shade)"
         opacity=".55"
       />
       <g className="ms-s-ride">
@@ -285,7 +285,7 @@ function SimpleOil({ u }: { u: string }) {
         rx="38"
         ry="5"
         fill="none"
-        stroke="#C3A457"
+        stroke="var(--p-gold)"
         strokeOpacity=".35"
       />
     </Frame>
@@ -297,7 +297,7 @@ function Pour({ u }: { u: string }) {
   return (
     <Frame className="ms-pour">
       <GoldDefs u={u} />
-      <ellipse cx="300" cy="470" rx="220" ry="26" fill="#000000" opacity=".5" />
+      <ellipse cx="300" cy="470" rx="220" ry="26" fill="var(--p-shade)" opacity=".5" />
       <circle
         className="ms-pour-glow"
         cx="300"
@@ -310,13 +310,13 @@ function Pour({ u }: { u: string }) {
         <path
           d="M210 70H330L318 170H222Z"
           fill={`url(#g-steel-${u})`}
-          stroke="#0F2219"
+          stroke="var(--p-shade)"
           strokeWidth="3"
         />
-        <path d="M216 80H324" stroke="#CCB16F" strokeWidth="6" opacity=".9" />
+        <path d="M216 80H324" stroke="var(--p-gold)" strokeWidth="6" opacity=".9" />
         <path
           d="M330 72L352 90"
-          stroke="#C9CACD"
+          stroke="var(--p-hairline)"
           strokeWidth="8"
           strokeLinecap="round"
         />
@@ -334,8 +334,8 @@ function Pour({ u }: { u: string }) {
       {/* the mould and the bar filling it */}
       <path
         d="M180 470H420L400 400H200Z"
-        fill="#163026"
-        stroke="#4A6359"
+        fill="var(--p-darkest)"
+        stroke="var(--p-art-green-2)"
         strokeWidth="3"
       />
       <g className="ms-pour-fill">
@@ -343,9 +343,9 @@ function Pour({ u }: { u: string }) {
       </g>
       <g className="ms-pour-cool">
         <path d="M196 466H404L388 412H212Z" fill={`url(#g-front-${u})`} />
-        <path d="M214 414H386" stroke="#E5D8B7" strokeWidth="2" />
+        <path d="M214 414H386" stroke="var(--p-gold-2)" strokeWidth="2" />
       </g>
-      <path className="ms-spark" d={sparkle(372, 420, 16)} fill="#FFFFFF" />
+      <path className="ms-spark" d={sparkle(372, 420, 16)} fill="var(--p-white)" />
     </Frame>
   );
 }
@@ -371,13 +371,13 @@ function Coins({ u }: { u: string }) {
               <circle
                 r="60"
                 fill={`url(#g-coin-${u})`}
-                stroke="#9A700D"
+                stroke="var(--p-art-gold-4)"
                 strokeWidth="4"
               />
               <circle
                 r="46"
                 fill="none"
-                stroke="#E5D8B7"
+                stroke="var(--p-gold-2)"
                 strokeOpacity=".6"
                 strokeWidth="3"
               />
@@ -388,17 +388,17 @@ function Coins({ u }: { u: string }) {
       {/* the big coin, spinning */}
       <g transform="translate(300 300)">
         <g className="ms-spin">
-          <circle r="130" fill="#9A700D" transform="translate(6 6)" />
+          <circle r="130" fill="var(--p-art-gold-4)" transform="translate(6 6)" />
           <circle
             r="130"
             fill={`url(#g-coin-${u})`}
-            stroke="#AA7D0F"
+            stroke="var(--p-gold-line)"
             strokeWidth="6"
           />
           <circle
             r="104"
             fill="none"
-            stroke="#E5D8B7"
+            stroke="var(--p-gold-2)"
             strokeOpacity=".7"
             strokeWidth="4"
           />
@@ -409,7 +409,7 @@ function Coins({ u }: { u: string }) {
               y="-128"
               width="4"
               height="10"
-              fill="#9A700D"
+              fill="var(--p-art-gold-4)"
               transform={`rotate(${i * 10})`}
             />
           ))}
@@ -417,8 +417,8 @@ function Coins({ u }: { u: string }) {
             y="34"
             textAnchor="middle"
             fontSize="96"
-            fontWeight="800"
-            fill="#9A700D"
+            fontWeight="600"
+            fill="var(--p-art-gold-4)"
             fillOpacity=".85"
           >
             Au
@@ -436,7 +436,7 @@ function Coins({ u }: { u: string }) {
           className="ms-spark"
           style={{ animationDelay: `${i * 0.7}s` }}
           d={sparkle(x, y, 14)}
-          fill="#FFFFFF"
+          fill="var(--p-white)"
         />
       ))}
     </Frame>
@@ -455,21 +455,21 @@ function Ingot({ u }: { u: string }) {
         cy="470"
         rx="150"
         ry="16"
-        fill="#000000"
+        fill="var(--p-shade)"
         opacity=".55"
       />
       <g className="ms-ingot-float">
         <g transform="translate(150 250)">
           <path d="M0 110H300L260 0H40Z" fill={`url(#g-front-${u})`} />
-          <path d="M40 0H260L254 12H46Z" fill="#E5D8B7" opacity=".8" />
+          <path d="M40 0H260L254 12H46Z" fill="var(--p-gold-2)" opacity=".8" />
           <text
             x="150"
             y="70"
             textAnchor="middle"
             fontSize="30"
-            fontWeight="800"
+            fontWeight="600"
             letterSpacing="4"
-            fill="#8A6409"
+            fill="var(--p-art-gold-4)"
             fillOpacity=".7"
           >
             FINE GOLD
@@ -479,9 +479,9 @@ function Ingot({ u }: { u: string }) {
             y="98"
             textAnchor="middle"
             fontSize="20"
-            fontWeight="800"
+            fontWeight="600"
             letterSpacing="5"
-            fill="#8A6409"
+            fill="var(--p-art-gold-4)"
             fillOpacity=".6"
           >
             999.9
@@ -496,14 +496,14 @@ function Ingot({ u }: { u: string }) {
               y="-60"
               width="70"
               height="200"
-              fill="#FFFFFF"
+              fill="var(--p-white)"
               opacity=".45"
               transform="skewX(-20)"
             />
           </g>
         </g>
       </g>
-      <path className="ms-spark" d={sparkle(430, 214, 16)} fill="#FFFFFF" />
+      <path className="ms-spark" d={sparkle(430, 214, 16)} fill="var(--p-white)" />
     </Frame>
   );
 }
@@ -515,14 +515,14 @@ function Splash({ u }: { u: string }) {
     <Frame className="ms-splash">
       <defs>
         <radialGradient id={`o-drop-${u}`} cx="35%" cy="35%" r="75%">
-          <stop offset="0" stopColor="#6E7079" />
-          <stop offset=".45" stopColor="#0F2219" />
-          <stop offset="1" stopColor="#020203" />
+          <stop offset="0" stopColor="var(--p-art-green-3)" />
+          <stop offset=".45" stopColor="var(--p-shade)" />
+          <stop offset="1" stopColor="var(--p-shade)" />
         </radialGradient>
         <radialGradient id={`o-pool-${u}`} cx="50%" cy="35%" r="65%">
-          <stop offset="0" stopColor="#345044" />
-          <stop offset=".6" stopColor="#0B0B0D" />
-          <stop offset="1" stopColor="#020203" />
+          <stop offset="0" stopColor="var(--p-art-green-1)" />
+          <stop offset=".6" stopColor="var(--p-darkest)" />
+          <stop offset="1" stopColor="var(--p-shade)" />
         </radialGradient>
       </defs>
       <ellipse cx="300" cy="430" rx="250" ry="60" fill={`url(#o-pool-${u})`} />
@@ -532,7 +532,7 @@ function Splash({ u }: { u: string }) {
         rx="230"
         ry="44"
         fill="none"
-        stroke="#C3A457"
+        stroke="var(--p-gold)"
         strokeOpacity=".35"
         strokeWidth="2"
       />
@@ -546,7 +546,7 @@ function Splash({ u }: { u: string }) {
           rx="70"
           ry="14"
           fill="none"
-          stroke="#C3A457"
+          stroke="var(--p-gold)"
           strokeWidth="2.5"
         />
       ))}
@@ -556,8 +556,8 @@ function Splash({ u }: { u: string }) {
           <g key={i} transform={`translate(${300 + k * 70} 420)`}>
             <path
               d={`M-8 0Q${k * 14} -70 ${k * 26} -110L${k * 26 + 8} -106Q${k * 14 + 12} -66 8 0Z`}
-              fill="#0B0B0D"
-              stroke="#C3A457"
+              fill="var(--p-darkest)"
+              stroke="var(--p-gold)"
               strokeOpacity=".55"
               strokeWidth="1.5"
             />
@@ -566,7 +566,7 @@ function Splash({ u }: { u: string }) {
               cy="-122"
               r="9"
               fill={`url(#o-drop-${u})`}
-              stroke="#C3A457"
+              stroke="var(--p-gold)"
               strokeOpacity=".5"
             />
           </g>
@@ -577,13 +577,13 @@ function Splash({ u }: { u: string }) {
         <path
           d="M300 60C300 60 262 118 262 146C262 168 279 184 300 184C321 184 338 168 338 146C338 118 300 60 300 60Z"
           fill={`url(#o-drop-${u})`}
-          stroke="#C3A457"
+          stroke="var(--p-gold)"
           strokeOpacity=".6"
           strokeWidth="2"
         />
         <path
           d="M282 140C284 124 290 110 297 100"
-          stroke="#FFFFFF"
+          stroke="var(--p-white)"
           strokeOpacity=".6"
           strokeWidth="5"
           strokeLinecap="round"
@@ -603,9 +603,9 @@ function Pipeline({ u }: { u: string }) {
     <Frame className="ms-pipe">
       <defs>
         <linearGradient id={`o-pipe-${u}`} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#778A82" />
-          <stop offset=".5" stopColor="#2B2D34" />
-          <stop offset="1" stopColor="#0B0B0D" />
+          <stop offset="0" stopColor="var(--p-mid-2)" />
+          <stop offset=".5" stopColor="var(--p-art-green-1)" />
+          <stop offset="1" stopColor="var(--p-darkest)" />
         </linearGradient>
       </defs>
       {[route, route2].map((d, i) => (
@@ -613,21 +613,21 @@ function Pipeline({ u }: { u: string }) {
           <path
             d={d}
             fill="none"
-            stroke="#050505"
+            stroke="var(--p-shade)"
             strokeWidth="46"
             strokeLinecap="round"
           />
           <path
             d={d}
             fill="none"
-            stroke="#345044"
+            stroke="var(--p-art-green-1)"
             strokeWidth="38"
             strokeLinecap="round"
           />
           <path
             d={d}
             fill="none"
-            stroke="#778A82"
+            stroke="var(--p-mid-2)"
             strokeOpacity=".5"
             strokeWidth="4"
             strokeLinecap="round"
@@ -639,7 +639,7 @@ function Pipeline({ u }: { u: string }) {
             style={{ animationDelay: `${i * 0.7}s` }}
             d={d}
             fill="none"
-            stroke="#C3A457"
+            stroke="var(--p-gold)"
             strokeWidth="10"
             strokeLinecap="round"
             strokeDasharray="40 220"
@@ -661,7 +661,7 @@ function Pipeline({ u }: { u: string }) {
           width="12"
           height="60"
           rx="3"
-          fill="#61766D"
+          fill="var(--p-art-green-3)"
           transform={i === 1 || i === 4 ? `rotate(90 ${x} ${y})` : undefined}
         />
       ))}
@@ -677,11 +677,11 @@ function Pipeline({ u }: { u: string }) {
             width="44"
             height="68"
             rx="8"
-            fill="#1D3C2F"
-            stroke="#C3A457"
+            fill="var(--p-deep)"
+            stroke="var(--p-gold)"
             strokeWidth="2"
           />
-          <rect x={x - 4} y={y - 70} width="8" height="40" fill="#4A6359" />
+          <rect x={x - 4} y={y - 70} width="8" height="40" fill="var(--p-art-green-2)" />
           <g
             className="ms-valve"
             style={{ transformOrigin: `${x}px ${y - 74}px` }}
@@ -692,12 +692,12 @@ function Pipeline({ u }: { u: string }) {
               rx="30"
               ry="10"
               fill="none"
-              stroke="#C3A457"
+              stroke="var(--p-gold)"
               strokeWidth="5"
             />
             <path
               d={`M${x - 30} ${y - 74}H${x + 30}`}
-              stroke="#C3A457"
+              stroke="var(--p-gold)"
               strokeWidth="3"
             />
           </g>
@@ -718,8 +718,8 @@ function Pipeline({ u }: { u: string }) {
           width="152"
           height="14"
           rx="7"
-          fill="#4A6359"
-          stroke="#C3A457"
+          fill="var(--p-art-green-2)"
+          stroke="var(--p-gold)"
           strokeOpacity=".7"
           strokeWidth="2"
         />
@@ -728,9 +728,9 @@ function Pipeline({ u }: { u: string }) {
           y="300"
           textAnchor="middle"
           fontSize="16"
-          fontWeight="800"
+          fontWeight="600"
           letterSpacing="3"
-          fill="#C3A457"
+          fill="var(--p-gold)"
           fillOpacity=".85"
         >
           CRUDE
@@ -746,26 +746,26 @@ function Rig({ u }: { u: string }) {
     <Frame className="ms-rig">
       <defs>
         <linearGradient id={`o-night-${u}`} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#0B0B0D" />
-          <stop offset=".7" stopColor="#2A1D0B" />
-          <stop offset="1" stopColor="#5C4309" />
+          <stop offset="0" stopColor="var(--p-darkest)" />
+          <stop offset=".7" stopColor="var(--p-art-gold-5)" />
+          <stop offset="1" stopColor="var(--p-art-gold-5)" />
         </linearGradient>
         <radialGradient id={`o-flare-${u}`}>
-          <stop offset="0" stopColor="#E5D8B7" />
-          <stop offset=".4" stopColor="#C3A457" />
-          <stop offset="1" stopColor="#FF8A1F" stopOpacity="0" />
+          <stop offset="0" stopColor="var(--p-gold-2)" />
+          <stop offset=".4" stopColor="var(--p-gold)" />
+          <stop offset="1" stopColor="var(--p-gold-line)" stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect x="0" y="0" width="600" height="400" fill={`url(#o-night-${u})`} />
-      <circle cx="470" cy="120" r="34" fill="#F2F2F2" opacity=".14" />
+      <circle cx="470" cy="120" r="34" fill="var(--p-white)" opacity=".14" />
       {/* the platform */}
-      <g fill="#050505">
+      <g fill="var(--p-shade)">
         {[190, 250, 350, 410].map((x) => (
           <rect key={x} x={x} y="300" width="12" height="160" />
         ))}
         <path
           d="M190 330L262 380M262 330L190 380M350 330L422 380M422 330L350 380"
-          stroke="#050505"
+          stroke="var(--p-shade)"
           strokeWidth="5"
         />
         <rect x="160" y="270" width="290" height="34" />
@@ -775,18 +775,18 @@ function Rig({ u }: { u: string }) {
         <path
           d="M232 226L262 90L292 226Z"
           fill="none"
-          stroke="#050505"
+          stroke="var(--p-shade)"
           strokeWidth="6"
         />
         <path
           d="M240 190H284M246 160H278M252 130H272"
-          stroke="#050505"
+          stroke="var(--p-shade)"
           strokeWidth="4"
         />
         {/* the crane */}
-        <path d="M400 240L470 170" stroke="#050505" strokeWidth="6" />
+        <path d="M400 240L470 170" stroke="var(--p-shade)" strokeWidth="6" />
         {/* the flare boom */}
-        <path d="M450 280L530 210" stroke="#050505" strokeWidth="6" />
+        <path d="M450 280L530 210" stroke="var(--p-shade)" strokeWidth="6" />
       </g>
       <g className="ms-flare" style={{ transformOrigin: "532px 206px" }}>
         <ellipse
@@ -810,11 +810,11 @@ function Rig({ u }: { u: string }) {
           cx={x}
           cy={y}
           r="4"
-          fill="#C3A457"
+          fill="var(--p-gold)"
         />
       ))}
       {/* the sea, waves sliding */}
-      <rect x="0" y="400" width="600" height="200" fill="#050505" />
+      <rect x="0" y="400" width="600" height="200" fill="var(--p-shade)" />
       {[0, 1, 2].map((i) => (
         <path
           key={i}
@@ -822,7 +822,7 @@ function Rig({ u }: { u: string }) {
           style={{ animationDuration: `${7 + i * 3}s` }}
           d={`M-600 ${420 + i * 40}Q-525 ${410 + i * 40} -450 ${420 + i * 40}T-300 ${420 + i * 40}T-150 ${420 + i * 40}T0 ${420 + i * 40}T150 ${420 + i * 40}T300 ${420 + i * 40}T450 ${420 + i * 40}T600 ${420 + i * 40}`}
           fill="none"
-          stroke="#C3A457"
+          stroke="var(--p-gold)"
           strokeOpacity={0.35 - i * 0.08}
           strokeWidth="2"
         />

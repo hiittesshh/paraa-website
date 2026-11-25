@@ -2,27 +2,27 @@
 
 /* ── Vault ── */
 .vx { position: relative; width: 100%; height: 100%; overflow: hidden; container-type: size;
-  background: radial-gradient(70% 60% at 50% 50%, #26272E, #111114); }
+  background: radial-gradient(70% 60% at 50% 50%, var(--p-glow), var(--p-darkest)); }
 .vx > * { position: absolute; left: 50%; top: 50%; width: min(78cqw, 70cqh); aspect-ratio: 1; translate: -50% -50%; }
 .vx-floorglow { width: 120cqw !important; height: 50cqh; aspect-ratio: auto !important; top: 82% !important;
-  background: radial-gradient(50% 50% at 50% 50%, rgb(195 164 87 / .22), transparent 70%); opacity: .4; }
+  background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--p-gold) 22%, transparent), transparent 70%); opacity: .4; }
 .vx-room { border-radius: 50%; overflow: hidden; }
 .vx-room-svg { width: 100%; height: 100%; display: block; }
 .vx-rays { inset: -40% !important; left: auto !important; top: auto !important; translate: none !important; width: auto !important;
-  background: repeating-conic-gradient(from 0deg, rgb(221 203 159 / .35) 0deg 6deg, transparent 6deg 22deg);
-  -webkit-mask: radial-gradient(closest-side, #000 20%, transparent 75%); mask: radial-gradient(closest-side, #000 20%, transparent 75%);
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--p-gold-2) 35%, transparent) 0deg 6deg, transparent 6deg 22deg);
+  -webkit-mask: radial-gradient(closest-side, var(--p-text) 20%, transparent 75%); mask: radial-gradient(closest-side, var(--p-text) 20%, transparent 75%);
   opacity: 0; mix-blend-mode: screen; }
 .vx-burst { inset: 0 !important; left: 0 !important; top: 0 !important; translate: none !important; width: auto !important;
-  background: radial-gradient(closest-side, rgb(229 216 183 / .95), rgb(195 164 87 / .35) 45%, transparent 75%); opacity: 0; mix-blend-mode: screen; }
-.vx-frame { border-radius: 50%; box-shadow: 0 0 0 1.4cqw #345044, 0 0 0 1.8cqw #778A82, 0 0 0 2.4cqw #163026, 0 30px 60px -10px rgb(0 0 0 / .7); }
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--p-gold-2) 95%, transparent), color-mix(in srgb, var(--p-gold) 35%, transparent) 45%, transparent 75%); opacity: 0; mix-blend-mode: screen; }
+.vx-frame { border-radius: 50%; box-shadow: 0 0 0 1.4cqw var(--p-art-green-1), 0 0 0 1.8cqw var(--p-mid-2), 0 0 0 2.4cqw var(--p-darkest), 0 30px 60px -10px color-mix(in srgb, var(--p-shade) 70%, transparent); }
 .vx-face { width: 100%; height: 100%; display: block; border-radius: 50%; position: relative; z-index: 1;
-  filter: drop-shadow(0 18px 30px rgb(0 0 0 / .55)); }
+  filter: drop-shadow(0 18px 30px color-mix(in srgb, var(--p-shade) 55%, transparent)); }
 .vx-sheen { position: absolute; inset: 0; z-index: 2; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
-  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .28) 45%, transparent 60%); background-size: 260% 100%; background-position: 120% 0; }
+  background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--p-white) 28%, transparent) 45%, transparent 60%); background-size: 260% 100%; background-position: 120% 0; }
 .vx-dust { inset: 0 !important; left: 0 !important; top: 0 !important; translate: none !important; width: auto !important; pointer-events: none;
-  background-image: radial-gradient(1.5px 1.5px at 20% 70%, #D5BE87, transparent), radial-gradient(2px 2px at 70% 30%, #D5BE87, transparent),
-    radial-gradient(1.5px 1.5px at 80% 75%, #D5BE87, transparent), radial-gradient(2px 2px at 35% 25%, #D5BE87, transparent),
-    radial-gradient(1.5px 1.5px at 55% 85%, #D5BE87, transparent); opacity: 0; }
+  background-image: radial-gradient(1.5px 1.5px at 20% 70%, var(--p-gold-2), transparent), radial-gradient(2px 2px at 70% 30%, var(--p-gold-2), transparent),
+    radial-gradient(1.5px 1.5px at 80% 75%, var(--p-gold-2), transparent), radial-gradient(2px 2px at 35% 25%, var(--p-gold-2), transparent),
+    radial-gradient(1.5px 1.5px at 55% 85%, var(--p-gold-2), transparent); opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .vx-bolt { animation: vx-bolt 10s ease-in-out infinite; }
@@ -45,7 +45,7 @@
 @keyframes vx-dust { 0%, 38% { opacity: 0; transform: translateY(10px); } 55%, 78% { opacity: 1; transform: translateY(-14px); } 92%, 100% { opacity: 0; transform: translateY(-24px); } }
 
 /* ── Pumpjack ── */
-.px { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0B0B0D; }
+.px { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--p-darkest); }
 .px-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .px-svg .px-sun, .px-svg .px-mote { transform-box: fill-box; }
 @media (prefers-reduced-motion: no-preference) {
