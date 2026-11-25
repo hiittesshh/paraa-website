@@ -10,6 +10,7 @@ import { Disclosure } from "@/components/ui/disclosure";
 import { Panel } from "@/components/ui/panel";
 import { Slider } from "@/components/ui/slider";
 import { ExampleTag } from "@/components/ui/tag";
+import { Money } from "@/components/ui/money";
 import { ResultReadout, useLiveRegion } from "@/components/ui/tool-result";
 import { QUESTIONS, type CompareCell, type CompareOption } from "@/lib/compare";
 import { feeReceipt, feeSplit, type FeeSchedule } from "@/lib/fees";
@@ -44,7 +45,7 @@ function Answer({
   if (cell.text === null && figure === null) return <span className="text-muted-foreground">Not shown</span>;
   return (
     <>
-      {figure && <span className="num block font-semibold text-foreground">{figure}</span>}
+      {figure && <span className="num block font-medium text-foreground">{figure}</span>}
       {cell.text && <span className="block">{cell.text}</span>}
       {(cell.asOf || cell.source) && (
         <span className="mt-1 block text-muted-foreground">
@@ -135,7 +136,7 @@ export function FeesCalc({
           </div>
 
           {/* The receipt: ink card, sticky beside the inputs on desktop. */}
-          <div className="theme-ink flex flex-col gap-5 rounded-2xl p-5 sm:p-6 lg:sticky lg:top-[calc(var(--header-h)+1rem)] lg:self-start">
+          <div className="theme-deep flex flex-col gap-5 rounded-2xl p-5 sm:p-6 lg:sticky lg:top-[calc(var(--header-h)+1rem)] lg:self-start">
             <div className="flex items-center justify-between gap-4">
               <h3 className="type-heading">Your receipt</h3>
               {example && <ExampleTag />}
@@ -149,11 +150,15 @@ export function FeesCalc({
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl border p-4">
                   <p className="text-body-md text-muted-foreground">If the basket ends flat, you’d have</p>
-                  <p className="num type-figure mt-1">{formatINR(flat.finalValue)}</p>
+                  <p className="num type-figure mt-1">
+                    <Money>{formatINR(flat.finalValue)}</Money>
+                  </p>
                 </div>
                 <div className="rounded-xl border p-4">
                   <p className="text-body-md text-muted-foreground">If it falls 10%, you’d have</p>
-                  <p className="num type-figure mt-1">{formatINR(fall.finalValue)}</p>
+                  <p className="num type-figure mt-1">
+                    <Money>{formatINR(fall.finalValue)}</Money>
+                  </p>
                 </div>
               </div>
               <Disclosure id="rupee-both-v1" as="p" className="mt-3 text-body-md text-muted-foreground" />
@@ -177,7 +182,7 @@ export function FeesCalc({
         </div>
 
         <fieldset className="mt-6 min-w-0">
-          <legend className="mb-3 text-body-md font-semibold text-foreground">Show these options</legend>
+          <legend className="mb-3 text-body-md font-medium text-foreground">Show these options</legend>
           <div className="flex flex-wrap gap-2">
             {options.map((o) => {
               const id = `${chipsId}-${o.id}`;
@@ -192,7 +197,7 @@ export function FeesCalc({
                   />
                   <label
                     htmlFor={id}
-                    className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-transparent bg-background-alt px-4 py-2 text-body-md font-semibold text-foreground transition-colors duration-150 ease-out hover:border-input peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring forced-colors:border-[CanvasText] forced-colors:peer-checked:outline-2"
+                    className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-transparent bg-background-alt px-4 py-2 text-body-md font-medium text-foreground transition-colors duration-150 ease-out hover:border-input peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring forced-colors:border-[CanvasText] forced-colors:peer-checked:outline-2"
                   >
                     {o.label}
                   </label>
@@ -216,11 +221,11 @@ export function FeesCalc({
                 </caption>
                 <thead>
                   <tr className="border-b">
-                    <th scope="col" className="w-[17%] py-3 pr-4 align-bottom font-semibold">
+                    <th scope="col" className="w-[17%] py-3 pr-4 align-bottom font-medium">
                       Question
                     </th>
                     {visible.map((o) => (
-                      <th key={o.id} scope="col" className="px-3 py-3 align-bottom font-semibold">
+                      <th key={o.id} scope="col" className="px-3 py-3 align-bottom font-medium">
                         {o.label}
                       </th>
                     ))}
@@ -229,7 +234,7 @@ export function FeesCalc({
                 <tbody>
                   {QUESTIONS.map((q) => (
                     <tr key={q.id} className="border-b align-top">
-                      <th scope="row" className="py-4 pr-4 font-semibold">
+                      <th scope="row" className="py-4 pr-4 font-medium">
                         {q.label}
                       </th>
                       {visible.map((o) => (

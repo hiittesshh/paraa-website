@@ -1,14 +1,11 @@
 /* The basket (basket3d.tsx): a flat, front-on bar chart (owner, 23 Nov 2026: no 3D in the calculator). */
-.b3 { position: relative; overflow: hidden; container-type: size; background: #163026; isolation: isolate; }
-.b3-glow { position: absolute; inset: 0; background:
-  radial-gradient(50% 45% at 50% 60%, rgb(195 164 87 / .2), transparent 70%),
-  radial-gradient(90% 70% at 50% 115%, rgb(0 0 0 / .55), transparent 70%); }
+.b3 { position: relative; overflow: hidden; container-type: size; background: var(--p-darkest); isolation: isolate; }
 
 /* One shared baseline. The chart's content box is the bar area: every bar starts at half of it (what you put in) and is
    that height x --s now. The padding above is the room the tags need over a tall bar (a gain of up to ~80%). */
 .b3-chart { position: absolute; left: 0; right: 0; top: 0; bottom: 3.25rem; box-sizing: border-box; padding-top: 5.5rem;
   display: flex; align-items: flex-end; justify-content: center; gap: 7cqw; }
-.b3-base { position: absolute; left: 6cqw; right: 6cqw; bottom: 3.25rem; height: 1px; background: rgb(255 255 255 / .2); }
+.b3-base { position: absolute; left: 6cqw; right: 6cqw; bottom: 3.25rem; height: 1px; background: color-mix(in srgb, var(--p-white) 20%, transparent); }
 
 /* A column: the tag, then the bar, stacked at the baseline. Width follows the example weight (--w is 50, 30, 20). */
 .b3-col { position: relative; flex: none; width: max(2.5rem, calc(var(--w) * .7cqw)); height: 100%;
@@ -20,16 +17,16 @@
 
 /* What you put in: a dashed outline at the starting height. */
 .b3-ghost { position: absolute; left: 0; bottom: 0; width: 100%; height: 50%; box-sizing: border-box;
-  border: 1px dashed rgb(242 242 242 / .5); }
+  border: 1px dashed color-mix(in srgb, var(--p-white) 50%, transparent); }
 /* On a gain the bar rises past its outline, so a dashed line across it keeps the start visible. */
-.b3-start { position: absolute; left: 0; bottom: 50%; width: 100%; border-top: 2px dashed var(--line, #163026); }
+.b3-start { position: absolute; left: 0; bottom: 50%; width: 100%; border-top: 2px dashed var(--line, var(--p-darkest)); }
 
-.is-us { --line: #163026; }
-.is-gold { --line: #163026; }
-.is-oil { --line: #F2F2F2; }
-.is-us .b3-bar { background: linear-gradient(to bottom, #FFFFFF, #C9CFCB); }
-.is-gold .b3-bar { background: linear-gradient(to bottom, #E5D8B7, #BB973F 55%, #9A700D); }
-.is-oil .b3-bar { background: #0F2219; box-shadow: inset 0 0 0 1px rgb(195 164 87 / .6); }
+.is-us { --line: var(--p-darkest); }
+.is-gold { --line: var(--p-darkest); }
+.is-oil { --line: var(--p-darkest); }
+.is-us .b3-bar { background: var(--p-mid-1); }
+.is-gold .b3-bar { background: var(--p-gold); }
+.is-oil .b3-bar { background: var(--p-mid-2); }
 
 /* The rupee needle. */
 .b3-needle { transform-origin: 100px 100px; transition: transform 900ms cubic-bezier(.22, .9, .26, 1); }
@@ -37,23 +34,29 @@
 
 /* The tag sits directly above its bar, centred, and moves with it. */
 .b3-tag { position: relative; z-index: 2; flex: none; margin-bottom: 8px; display: grid; justify-items: center; gap: 1px; padding: 6px 10px; border-radius: 10px;
-  background: rgb(21 21 23 / .82); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); color: #FFFFFF;
-  font-size: 0.9375rem; font-weight: 700; line-height: 1.2; white-space: nowrap; pointer-events: none; }
-.b3-tag-name { font-size: 0.6875rem; font-weight: 600; letter-spacing: .02em; color: #A5B1AC; }
-.b3-tag.is-up { box-shadow: inset 0 0 0 1px rgb(195 164 87 / .6); color: #C3A457; }
-.b3-tag-move { font-size: 0.75rem; font-weight: 700; color: #C3A457; }
-.b3-tag-move.is-down { color: #A5B1AC; }
-.b3-tag-from { font-size: 0.6875rem; font-weight: 600; color: #A5B1AC; }
+  background: var(--p-darkest); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-white) 20%, transparent); color: var(--p-white);
+  font-size: 0.9375rem; font-weight: 600; line-height: 1.2; white-space: nowrap; pointer-events: none; }
+.b3-tag-name { font-size: 0.6875rem; font-weight: 600; letter-spacing: .02em; color: var(--p-hairline); }
+.b3-tag.is-up { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-gold) 60%, transparent); color: var(--p-gold); }
+.b3-tag-move { font-size: 0.75rem; font-weight: 600; color: var(--p-gold); }
+/* A market fall is amber. Amber fails as text on deep green (1.8), so it is a chip on its tint (5.6). */
+.b3-tag-move.is-down { margin-top: 3px; padding: 1px 8px; border-radius: 999px; background: var(--warning-tint); color: var(--warning); }
+/* A loss in rupees is the red chip on its tint (6.0); a gain is gold text. */
+.b3-loss { display: inline-block; padding: 2px 12px; border-radius: 999px; background: var(--error-tint); color: var(--error); }
+.b3-gain { color: var(--figure); }
+.b3-value { color: var(--figure); font-family: var(--font-heading); font-size: 3rem; line-height: 1.1; font-weight: 600; }
+.b3-tag-from { font-size: 0.6875rem; font-weight: 600; color: var(--p-hairline); }
 
-.b3-key { position: absolute; left: 16px; bottom: 12px; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8125rem; color: #A5B1AC; }
+.b3-key { position: absolute; left: 16px; bottom: 12px; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8125rem; color: var(--p-hairline); }
 .b3-key > span { display: inline-flex; align-items: center; gap: 6px; }
 .b3-key i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
-.b3-key-solid { background: linear-gradient(135deg, #F2F2F2, #C3A457); }
-.b3-key-ghost { border: 1px dashed #FFFFFF; }
+.b3-key-solid { background: var(--p-mid-1); }
+.b3-key-ghost { border: 1px dashed var(--p-white); }
 
 @media (width < 40rem) {
   .b3-chart { padding-top: 4rem; }
-  .b3-tag { padding: 4px 7px; font-size: 0.75rem; }
+  .b3-tag { padding: 4px 5px; font-size: 0.75rem; }
+  .b3-tag-from { font-weight: 500; letter-spacing: -0.01em; }
   .b3-tag-name, .b3-tag-move { display: none; }
   .b3-key { flex-direction: row; font-size: 0.75rem; }
 }

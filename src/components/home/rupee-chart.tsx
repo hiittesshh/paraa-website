@@ -288,9 +288,9 @@ export function RupeeChart({ source, example }: { source: RupeeSource; example: 
                 <caption className="sr-only">One US dollar in rupees, annual average, {FIRST_YEAR} to {LAST_YEAR}</caption>
                 <thead className="sticky top-0 bg-background">
                   <tr className="border-b">
-                    <th scope="col" className="px-3 py-2 font-semibold">Year</th>
-                    <th scope="col" className="px-3 py-2 font-semibold">₹ per US$</th>
-                    <th scope="col" className="px-3 py-2 font-semibold">On the year before</th>
+                    <th scope="col" className="px-3 py-2 font-medium">Year</th>
+                    <th scope="col" className="px-3 py-2 font-medium">₹ per US$</th>
+                    <th scope="col" className="px-3 py-2 font-medium">On the year before</th>
                   </tr>
                 </thead>
                 <tbody className="num">
@@ -342,7 +342,7 @@ function Stat({
             <button
               type="button"
               onClick={() => onShow(year)}
-              className="num inline-flex min-h-6 cursor-pointer items-center text-body-md font-semibold text-foreground underline decoration-muted-foreground underline-offset-[3px] hover:decoration-foreground"
+              className="num inline-flex min-h-6 cursor-pointer items-center text-body-md font-medium text-foreground underline decoration-muted-foreground underline-offset-[3px] hover:decoration-foreground"
               aria-label={`Show ${year} on the chart`}
             >
               in {year}

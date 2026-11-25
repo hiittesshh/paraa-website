@@ -26,7 +26,7 @@ export function HowItWorks() {
       />
 
       {/* Owner, 13 Nov 2026: on ink, so the gold pulses can glow along the path. */}
-      <Reveal className="theme-ink rounded-2xl p-6 sm:p-8 lg:p-12">
+      <Reveal className="theme-deep rounded-2xl p-6 sm:p-8 lg:p-12">
         <h3 className="type-heading">Five steps, one after another</h3>
         <Journey
           steps={journeySteps({ maturity: FACTS.maturity, earlyExit: FACTS.earlyExit })}

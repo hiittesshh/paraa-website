@@ -92,7 +92,7 @@ export function FeeWaterfall({ split, className }: { split: FeeSplit; className?
               <span aria-hidden className={cn("size-2.5 shrink-0 translate-y-px rounded-xs", SHADES[i % SHADES.length])} />
               {p.label}
             </span>
-            <span className="num font-semibold">{formatINR(p.amount)}</span>
+            <span className="num font-medium">{formatINR(p.amount)}</span>
           </li>
         ))}
         {zero.map((p) => (

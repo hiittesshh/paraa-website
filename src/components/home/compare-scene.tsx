@@ -117,7 +117,7 @@ export function CompareScene({
 
   return (
     <>
-      <div className="cmp-board theme-ink bg-background text-foreground">
+      <div className="cmp-board theme-deep bg-background text-foreground">
         <div className="cmp-stage" data-sel={sel ?? undefined}>
           <span aria-hidden className="cmp-hint">
             <svg viewBox="0 0 24 24">

@@ -2,6 +2,7 @@
 // prototype-mode example (compare-example.tsx). It has no server-only code, so a client file can import it.
 import { Alert } from "@/components/ui/alert";
 import { Section } from "@/components/ui/section";
+import { Money } from "@/components/ui/money";
 import { SectionHeader } from "@/components/ui/section-header";
 import type { FeeSchedule } from "@/lib/fees";
 import type { CompareSceneOption } from "@/lib/compare-scene";
@@ -21,7 +22,11 @@ export function CompareSection({
       <SectionHeader
         id="compare-title"
         layout="split"
-        title="Where would your ₹1,00,000 sit?"
+        title={
+          <>
+            Where would your <Money>₹1,00,000</Money> sit?
+          </>
+        }
         lede="Three places it could go. Tap one and watch what it charges, what can shake it, and when it opens."
       />
       <noscript>

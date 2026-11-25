@@ -38,8 +38,8 @@ export function Security() {
       />
 
       <Reveal as="ul" stagger={0.1} className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-12">
-        {/* Withdrawals: ink, with an example of the withdraw screen floating in it. */}
-        <li className={cn(TILE, "theme-ink lg:col-span-7")}>
+        {/* Withdrawals: deep green, with an example of the withdraw screen floating in it. */}
+        <li className={cn(TILE, "theme-deep lg:col-span-7")}>
           <TileHeading id="security-withdrawals">Withdrawals go only to you</TileHeading>
           <p className="mt-3 max-w-[46ch] text-body-lg text-copy">
             The app pays out only in rupees, to a bank account you’ve verified in your own name, after your investment
@@ -75,8 +75,8 @@ export function Security() {
           </figure>
         </li>
 
-        {/* OTP and PIN: Primary green (rebrand), with six masked code boxes. */}
-        <li className={cn(TILE, "theme-green lg:col-span-5")}>
+        {/* OTP and PIN: darkest green, with six masked code boxes. */}
+        <li className={cn(TILE, "theme-deep theme-deep-2 lg:col-span-5")}>
           <TileHeading id="security-otp">We never ask for your OTP or PIN</TileHeading>
           <p className="mt-3 text-body-lg text-copy">
             Not by call, not by message. We also never ask you to pay into a personal account. Anyone who does isn’t us.
@@ -96,7 +96,7 @@ export function Security() {
 
         {/* Payment checks: Light, with a verified chip. */}
         {/* When the wide #check-us block is on the next row, this tile spans the row too, so no gap is left beside it. */}
-        <li className={cn(TILE, "theme-alt lg:col-span-5 lg:[ul:has(#check-us)_&]:col-span-12")}>
+        <li className={cn(TILE, "bg-card shadow-panel forced-colors:border lg:col-span-5 lg:[ul:has(#check-us)_&]:col-span-12")}>
           <TileHeading id="security-checks">We check every payment you add</TileHeading>
           <p className="mt-3 text-body-lg text-copy">
             You add money by UPI or bank transfer, and we verify it before you can invest.
@@ -117,7 +117,7 @@ export function Security() {
           {hasCheckUsData(CHECK_US_VALUES) ? (
             <CheckUsBlock values={CHECK_US_VALUES} />
           ) : (
-            <li className={cn(TILE, "border-2 border-foreground lg:col-span-7")}>
+            <li className={cn(TILE, "bg-card shadow-panel lg:col-span-7 forced-colors:border")}>
               <TileHeading id="security-registration">Registered with FIU-IND</TileHeading>
               <Disclosure id="fiu-band-v1" as="p" className="mt-3 max-w-[60ch] text-body-lg text-copy" />
               {FIU_REG_NO && <p className="mt-3 text-body-md text-muted-foreground num">Registration no. {FIU_REG_NO}</p>}

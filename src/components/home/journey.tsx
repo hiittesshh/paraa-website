@@ -17,6 +17,7 @@ import { ExampleTag } from "@/components/ui/tag";
 import { ledgerHops, type CustodyHop } from "@/lib/custody";
 import { EXAMPLE_CUSTODY_HOPS } from "@/lib/custody-examples";
 import { EXAMPLE_FEES, type FeeReceipt, type FeeSchedule } from "@/lib/fees";
+import { Money } from "@/components/ui/money";
 import { formatINR } from "@/lib/format";
 import {
   NOT_PUBLISHED,
@@ -102,7 +103,9 @@ function Meter({ step, balance }: { step: JourneyStep; balance: number }) {
       <span className="jm-label">
         Your <span className="num">{formatINR(WORKED_AMOUNT)}</span>, {step.id === "matures" ? "at maturity" : `after ${step.title.toLowerCase()}`}
       </span>
-      <span className="jm-figure num">{formatINR(balance)}</span>
+      <span className="jm-figure num">
+        <Money>{formatINR(balance)}</Money>
+      </span>
     </div>
   );
 }
@@ -181,7 +184,7 @@ function StepPanel({
           <Cost step={step} receipt={receipt} />
           {balance !== null && (
             <span className={cn("mt-1 block text-body-md text-muted-foreground", !inline && "hidden")}>
-              Leaves <span className="num font-semibold text-foreground">{formatINR(balance)}</span>
+              Leaves <span className="num font-medium text-foreground">{formatINR(balance)}</span>
             </span>
           )}
           {step.id === "matures" && (

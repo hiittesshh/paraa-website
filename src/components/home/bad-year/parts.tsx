@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Minus, Plus, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { Disclosure } from "@/components/ui/disclosure";
 import { CONTROL_SCROLL_MARGIN } from "@/components/ui/tool-result";
+import { Money } from "@/components/ui/money";
 import { formatINR } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { OWN, type BadYear } from "./model";
@@ -85,14 +86,16 @@ function SummaryBar({ m, className }: { m: BadYear; className?: string }) {
 /** The answer: the value after a year, the change, and the scenario in one sentence. An ink panel. */
 export function Answer({ m, className }: { m: BadYear; className?: string }) {
   return (
-    <div className={cn("theme-ink flex flex-col justify-between gap-6 rounded-2xl p-5 sm:p-6", className)}>
+    <div className={cn("theme-deep flex flex-col justify-between gap-6 rounded-2xl p-5 sm:p-6", className)}>
       <div>
         <p className="inline-flex rounded-xs bg-background-alt px-2.5 py-1 text-body-md font-semibold">{m.scenarioLine}</p>
         <p className="mt-5 text-body-md text-muted-foreground">Your {formatINR(m.amount)} after one year</p>
-        <p className="mt-1 type-result text-brand">
-          <span className="num">{m.value}</span>
+        <p className="mt-1 type-result">
+          <span className="num">
+            <Money>{m.value}</Money>
+          </span>
         </p>
-        <p className="num mt-1 text-body-lg font-semibold">
+        <p className="num mt-1 text-body-lg font-medium">
           {formatINR(m.r.inrValue - m.amount, { signed: true })} ({m.change})
         </p>
         <SummaryBar m={m} className="mt-6" />
@@ -115,7 +118,7 @@ export function MoveControl({ m, part, className }: { m: BadYear; part: Part; cl
   const editing = m.selected === OWN;
   const rupee = part.key === "rupee";
   const value = (
-    <span className="num w-[6.5rem] text-center text-body-md font-semibold whitespace-nowrap text-foreground">{part.move}</span>
+    <span className="num w-[6.5rem] text-center text-body-md font-medium whitespace-nowrap text-foreground">{part.move}</span>
   );
   if (!editing) {
     return (
@@ -252,6 +255,6 @@ export function StepByStep({ m, className }: { m: BadYear; className?: string })
   );
 }
 
-/** The tile/pill look shared by the prototypes: Light, ink when checked. */
+/** The tile/pill look shared by the prototypes: pale, deep green when checked. */
 export const PICK =
   "border border-transparent bg-background-alt hover:border-input motion-safe:active:scale-97 peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground forced-colors:border-[CanvasText]";

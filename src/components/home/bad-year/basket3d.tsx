@@ -7,6 +7,7 @@
 // The chart is decorative: the tags above each bar and the result carry every figure.
 import { formatINR } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { Money } from "@/components/ui/money";
 import { Choices } from "./choices";
 import { RUPEE_RANGE, type BadYear } from "./model";
 import { SLEEVES } from "@/lib/basket";
@@ -34,9 +35,8 @@ export function Basket3DPrototype({ m }: { m: BadYear }) {
   return (
     // Owner, 23 Nov 2026: no 3D in the calculator. A flat, front-on bar chart on the left, each bar carrying its own tag;
     // the choices and the result on the right.
-    <div className="theme-ink mt-6 grid overflow-hidden rounded-2xl lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+    <div className="theme-deep mt-6 grid overflow-hidden rounded-2xl lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
       <div aria-hidden className="b3 h-[320px] sm:h-[380px] lg:h-auto lg:min-h-[520px]">
-        <span className="b3-glow" />
         <span className="b3-base" />
         <div className="b3-chart">
           {markets.map((p) => {
@@ -69,19 +69,23 @@ export function Basket3DPrototype({ m }: { m: BadYear }) {
         </span>
       </div>
 
-      <div className="flex flex-col gap-6 border-t p-6 sm:p-7 lg:border-t-0 lg:border-l" style={{ borderColor: "rgb(255 255 255 / .1)" }}>
+      <div className="flex flex-col gap-6 border-t p-6 sm:p-7 lg:border-t-0 lg:border-l">
         <Choices m={m} stacked />
 
-        <div className="mt-auto border-t pt-5" style={{ borderColor: "rgb(255 255 255 / .1)" }}>
+        <div className="mt-auto border-t pt-5">
           <p className="text-body-md text-muted-foreground">After one year</p>
           <p className="num mt-1 flex flex-wrap items-baseline gap-x-3 leading-none">
             <span className="sr-only">After one year: </span>
-            <span className="text-[3rem] font-bold tracking-[-0.04em] text-brand">{m.value}</span>
+            <span className="b3-value">
+              <Money>{m.value}</Money>
+            </span>
             <span className="sr-only">. You put in: </span>
             <span className="text-body-lg font-semibold text-muted-foreground line-through decoration-1">{formatINR(m.amount)}</span>
           </p>
-          <p className="num mt-2 text-body-md font-semibold">
-            {diff === 0 ? "No change" : formatINR(diff, { signed: true })} <span className="text-muted-foreground">({m.change})</span>
+          <p className="num mt-2 text-body-md font-medium">
+            <span className={cn(diff < 0 && "b3-loss", diff > 0 && "b3-gain")}>
+              {diff === 0 ? "No change" : formatINR(diff, { signed: true })} <span className={cn(diff === 0 && "text-muted-foreground")}>({m.change})</span>
+            </span>
           </p>
         </div>
 
@@ -89,15 +93,15 @@ export function Basket3DPrototype({ m }: { m: BadYear }) {
           <svg viewBox="0 0 200 112" className="w-24 shrink-0" aria-hidden>
             <defs>
               <linearGradient id="b3-dial" x1="0" x2="1">
-                <stop offset="0" stopColor="#778A82" />
-                <stop offset="1" stopColor="#C3A457" />
+                <stop offset="0" stopColor="var(--p-mid-2)" />
+                <stop offset="1" stopColor="var(--p-gold)" />
               </linearGradient>
             </defs>
             <path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="url(#b3-dial)" strokeWidth="14" strokeLinecap="round" />
             <g className="b3-needle" style={{ transform: `rotate(${angle}deg)` }}>
-              <line x1="100" y1="100" x2="100" y2="34" stroke="#F2F2F2" strokeWidth="6" strokeLinecap="round" />
+              <line x1="100" y1="100" x2="100" y2="34" stroke="var(--p-white)" strokeWidth="6" strokeLinecap="round" />
             </g>
-            <circle cx="100" cy="100" r="11" fill="#F2F2F2" />
+            <circle cx="100" cy="100" r="11" fill="var(--p-white)" />
           </svg>
           <p className="min-w-0 text-body-md">
             <span className="block font-semibold">Rupee: {plain("rupee", m.rupee).toLowerCase()}</span>

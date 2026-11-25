@@ -20,7 +20,7 @@ export function Choices({ m, allowOwn = true, stacked = false, className }: { m:
           onValueChange={(v) => m.setAmount(Number(v))}
         />
         <fieldset className="min-w-0">
-          <legend className="mb-3 text-body-md font-semibold text-foreground">And this happens over a year</legend>
+          <legend className="mb-3 text-body-md font-medium text-foreground">And this happens over a year</legend>
           <div className="flex flex-wrap gap-2">
             {options.map((p) => (
               <ScenarioRadio
@@ -29,7 +29,7 @@ export function Choices({ m, allowOwn = true, stacked = false, className }: { m:
                 value={p.id}
                 checked={m.selected === p.id}
                 onSelect={() => m.choose(p.id)}
-                className="inline-flex min-h-10 items-center rounded-full border border-border-strong bg-card px-4 text-body-md font-semibold hover:border-input peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground"
+                className="inline-flex min-h-10 items-center rounded-full border border-border-strong px-4 text-body-md font-medium hover:border-input peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground"
               >
                 {p.label}
               </ScenarioRadio>

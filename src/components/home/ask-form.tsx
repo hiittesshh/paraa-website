@@ -342,7 +342,7 @@ export function AskForm() {
           {/* Progress: two short bars, the step in hand lit. Not shown without JS (one form then). */}
           {hydrated && (
             <div className="flex items-center gap-3">
-              <span className="num text-body-md font-semibold text-muted-foreground">Step {shown === 2 ? 2 : 1} of 2</span>
+              <span className="num text-body-md font-medium text-muted-foreground">Step {shown === 2 ? 2 : 1} of 2</span>
               <span aria-hidden className="flex flex-1 gap-1.5">
                 <span className="h-1 flex-1 rounded-full bg-brand" />
                 <span className={cn("h-1 flex-1 rounded-full transition-colors", shown === 2 ? "bg-brand" : "bg-border-strong")} />
@@ -559,7 +559,7 @@ function Sent({
       </h3>
       <p className="mt-2 text-body-md text-copy">
         Your reference:{" "}
-        <strong id={REFERENCE_ID} translate="no" className="num font-semibold text-foreground [overflow-wrap:anywhere]">
+        <strong id={REFERENCE_ID} translate="no" className="num font-medium text-foreground [overflow-wrap:anywhere]">
           {reference}
         </strong>
       </p>

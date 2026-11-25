@@ -86,7 +86,7 @@ export function CheckUsBlock({ values: v, example = false }: { values: CheckUsVa
     <li
       id="check-us"
       aria-labelledby="check-us-title"
-      className="flex flex-col rounded-2xl border-2 border-foreground p-6 sm:p-8 lg:col-span-12 lg:p-10"
+      className="flex flex-col rounded-2xl bg-card p-6 shadow-panel forced-colors:border sm:p-8 lg:col-span-12 lg:p-10"
     >
       <div className="flex flex-wrap items-center gap-3">
         <h3 id="check-us-title" tabIndex={-1} className="type-heading">
