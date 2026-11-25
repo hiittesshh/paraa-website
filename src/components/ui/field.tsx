@@ -2,7 +2,7 @@
 // helper *before* the control so the reason is read before typing, and the error after it. Optional
 // fields say "(optional)" in the label; required fields have no mark.
 //
-// States: hover → ink border; focus-visible → ring + ink border; error → red border + 1px inset red ring
+// States: hover → dark border; focus-visible → ring + dark border; error → red border + 1px inset red ring
 // (the text doesn't shift), message, aria-invalid; read-only (while sending) → the alternate fill, still
 // selectable. `disabled` is not used.
 //
@@ -57,7 +57,7 @@ export function Field({
   };
   return (
     <div className={cn("min-w-0", className)}>
-      <label htmlFor={id} className="mb-2 block text-body-md font-semibold text-foreground">
+      <label htmlFor={id} className="mb-2 block text-body-md font-medium text-foreground">
         {label}
       </label>
       {helper && (
@@ -72,18 +72,18 @@ export function Field({
   );
 }
 
-/** A field's error line: a red icon, then the message in ink (red is never text). */
+/** A field's error line: a red icon and message on the red tint, so it reads on white and on deep green alike (6.0). */
 export function FieldError({ id, className, children }: { id: string; className?: string; children: ReactNode }) {
   return (
-    <p id={id} className={cn("mt-2 flex items-start gap-2 text-body-md font-semibold text-foreground", className)}>
-      <CircleAlert aria-hidden className="mt-[3px] size-4 shrink-0 text-error" />
+    <p id={id} className={cn("mt-2 flex items-start gap-2 rounded-sm bg-error-tint px-3 py-2 text-body-md font-medium text-error", className)}>
+      <CircleAlert aria-hidden className="mt-[3px] size-4 shrink-0" />
       <span>{children}</span>
     </p>
   );
 }
 
 const CONTROL =
-  "w-full rounded-lg border border-input bg-card px-4 text-body-lg text-foreground transition-colors duration-150 hover:border-foreground focus-visible:border-foreground read-only:bg-background-alt aria-invalid:border-error aria-invalid:ring-1 aria-invalid:ring-error aria-invalid:ring-inset";
+  "theme-field w-full rounded-lg border border-input bg-card px-4 text-body-lg text-foreground transition-colors duration-150 hover:border-foreground focus-visible:border-foreground read-only:bg-background-alt aria-invalid:border-error aria-invalid:ring-1 aria-invalid:ring-error aria-invalid:ring-inset";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn("h-12", CONTROL, className)} {...props} />;

@@ -2,8 +2,8 @@
 // a plain <a> for navigation (v1.5, decision 68: HashHandler owns the in-page jumps). Never a div. One label
 // per action across the page ("Ask a CA").
 //
-// primary: one action per screen (hero "Ask a CA", form submit). secondary: outline (header "Ask a CA",
-// "Ask another question", "Try again", "Copy my question"). quiet: no border (reset, prompts, Copy). gold: the header CTA.
+// Two styles, both pills. primary: the main button, at least 48px tall, button green on light and gold on deep green (the
+// roles switch it). secondary: an outline (question prompts, "Ask another question", "Try again", "Copy my question").
 //
 // No client directive here on purpose, so server components can import ButtonLink. <Button> attaches event
 // handlers and a measuring ref, so render it from a client component (every Button on the page lives in
@@ -14,21 +14,18 @@ import { LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm border font-semibold whitespace-nowrap transition-colors duration-150 ease-out motion-safe:active:scale-97 aria-disabled:cursor-not-allowed aria-disabled:not-aria-busy:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border font-medium whitespace-nowrap transition-colors duration-150 ease-out motion-safe:active:scale-97 aria-disabled:cursor-not-allowed aria-disabled:not-aria-busy:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary:
-          "border-primary bg-primary text-primary-foreground hover:border-primary-hover hover:bg-primary-hover active:bg-primary-active",
+          "btn-fill border-transparent bg-origin-border text-primary-foreground",
         secondary: "border-input bg-transparent text-foreground hover:border-foreground hover:bg-accent",
-        quiet: "border-transparent bg-transparent text-foreground hover:bg-accent",
-        // gold: a gold-3 fill, ink text (5.98). The header's "Ask a CA" restyles it green in .nav-cta (globals.css).
-        gold: "border-transparent bg-brand text-brand-foreground",
       },
       // min-h, not h: a quiet prompt button wraps to two lines at 320 (spec §8, 1.4.12). A one-line
       // button still renders exactly 44 / 48px tall.
       size: {
-        md: "min-h-11 px-4 text-body-md",
+        md: "min-h-11 px-5 text-body-md",
         lg: "min-h-12 px-6 text-body-lg",
         icon: "size-11",
       },
@@ -37,11 +34,13 @@ const buttonVariants = cva(
         false: "",
       },
     },
+    // The main button is never under 48px tall, whatever its text size.
+    compoundVariants: [{ variant: "primary", size: "md", class: "min-h-12" }],
   },
 );
 
 // The content-are
-type Variant = "primary" | "secondary" | "quiet" | "gold";
+type Variant = "primary" | "secondary";
 type Size = "md" | "lg" | "icon";
 
 type ButtonProps = Omit<ComponentProps<"button">, "className" | "ref"> & {

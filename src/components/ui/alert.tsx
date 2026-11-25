@@ -35,7 +35,7 @@ export function Alert({
       {...(isError ? { role: "alert", tabIndex: -1, ref: focusOnMount } : {})}
       className={cn(
         "flex gap-3 rounded-sm border p-4",
-        isError ? "border-error bg-card" : "border-border bg-muted text-body-md text-foreground",
+        isError ? "theme-light border-error bg-error-tint" : "border-border bg-muted text-body-md text-foreground",
         className,
       )}
     >

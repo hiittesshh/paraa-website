@@ -30,7 +30,7 @@ import { MobileMenu } from "./mobile-menu";
 export function SiteHeader() {
   return (
     // `relative` + the band's height keep the layout footprint; the bar hangs off it (absolute, or fixed when tall).
-    <header data-header="" className="theme-beige relative top-0 z-40 h-header">
+    <header data-header="" className="theme-stone relative top-0 z-40 h-header">
       <div className="pointer-events-none absolute inset-x-0 top-3 z-40 tall:fixed">
         <div className="container-page">
           {/* Owner, 23 Nov 2026: 3px taller (59px) and more side padding, so the logo and "Ask a CA" sit well inside. */}
@@ -60,10 +60,10 @@ export function SiteHeader() {
               <LookToggle className="hidden lg:inline-grid" />
               {/* Hidden below 360px so the menu button stays on screen at 320px (WCAG 1.4.10); the hero repeats it. */}
               <ButtonLink
-                variant="gold"
+                variant="primary"
                 size="md"
                 href={CTA.href}
-                className="nav-cta ml-1 rounded-full px-5 max-[359px]:hidden"
+                className="nav-cta ml-1 max-[359px]:hidden"
               >
                 {CTA.label}
               </ButtonLink>

@@ -99,8 +99,8 @@ export function TabsList({ className, onKeyDown, ...props }: ComponentProps<"div
       role="tablist"
       data-tools-tablist=""
       onKeyDown={moveFocus}
-      // Round 18b: a segmented control (a white track, the selected tab an ink pill), like the brand tiles.
-      className={cn("flex w-full gap-1 rounded-xl bg-card p-1 sm:inline-flex sm:w-auto", className)}
+      // Round 18b: a segmented control (a white track, the selected tab a deep green pill).
+      className={cn("flex w-full gap-1 rounded-full bg-card p-1 sm:inline-flex sm:w-auto", className)}
       {...props}
     />
   );
@@ -129,7 +129,7 @@ export function Tab({
         if (!event.defaultPrevented) tabs.select(value);
       }}
       className={cn(
-        "inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-lg border-2 border-transparent px-3 py-2 text-center text-body-md font-semibold text-balance text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-offset-2 data-active:bg-primary data-active:text-primary-foreground data-active:hover:text-primary-foreground sm:flex-none sm:px-5 forced-colors:data-active:border-[CanvasText]",
+        "inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-full border-2 border-transparent px-3 py-2 text-center text-body-md font-medium text-balance text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-offset-2 data-active:bg-primary data-active:text-primary-foreground data-active:hover:text-primary-foreground sm:flex-none sm:px-5 forced-colors:data-active:border-[CanvasText]",
         className,
       )}
       {...props}

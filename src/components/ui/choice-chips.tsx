@@ -1,5 +1,5 @@
 // Single-choice chips (spec §4.13): a native radio group, so one Tab stop per group and arrows move and
-// select. No check icon (an icon would reflow the chip on every tap). Checked = ink fill + white text,
+// select. No check icon (an icon would reflow the chip on every tap). Checked = deep green fill (gold on deep green),
 // plus an outline in forced colours. "None checked" is valid (the scenarios, once a slider moves).
 //
 // Works without JS (radios check natively). Controlled when you pass `value` (use null for none checked)
@@ -16,9 +16,8 @@ export type ChipOption = {
 const CONTROL_SCROLL_MARGIN = "scroll-mt-[calc(var(--header-h)+var(--readout-h)+1rem)]";
 
 const LABEL =
-  // Round 18b: filled Light chips (no outline boxes), ink when checked. The Light fill is 1.12:1 on the white
-  // card, so the chip's boundary is carried by its text and fill; the 1px border appears on hover.
-  "inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-transparent bg-background-alt px-4 py-2 text-left text-body-md font-semibold text-foreground num transition-colors duration-150 ease-out hover:border-input motion-safe:active:scale-97 peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring forced-colors:border-[CanvasText] forced-colors:peer-checked:outline-2";
+  // Outline pills (decorative outline; the text carries the boundary), filled when checked.
+  "inline-flex min-h-11 cursor-pointer items-center rounded-full border border-border-strong bg-transparent px-4 py-2 text-left text-body-md font-medium text-foreground num transition-colors duration-150 ease-out hover:border-input motion-safe:active:scale-97 peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring forced-colors:border-[CanvasText] forced-colors:peer-checked:outline-2";
 
 const CONTAINER = {
   // Wraps to as many rows as it needs (the tax slabs).
@@ -76,7 +75,7 @@ export function ChoiceChips({
       className={cn("min-w-0", className)}
       aria-describedby={helperId}
     >
-      <legend className={cn("text-body-md font-semibold text-foreground", helper ? "mb-0" : "mb-3")}>{legend}</legend>
+      <legend className={cn("text-body-md font-medium text-foreground", helper ? "mb-0" : "mb-3")}>{legend}</legend>
       {helper && (
         <p id={helperId} className="mb-3 text-body-md text-muted-foreground">
           {helper}

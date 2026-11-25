@@ -11,33 +11,33 @@
 .ml { position: relative; }
 .ml-stage { --ml-wide: 0; --dot: 3rem; position: relative; }
 .ml-route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
-.ml-track { fill: none; stroke: rgb(255 255 255 / .16); stroke-width: 1.5; stroke-dasharray: 2 7; stroke-linecap: round; }
-.ml-trail { fill: none; stroke: var(--p-gold); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0 99999; }
-.ml-trail-glow { fill: none; stroke: var(--p-gold); stroke-width: 7; stroke-linecap: round; opacity: .55; stroke-dasharray: 0 99999; }
+.ml-track { fill: none; stroke: color-mix(in srgb, var(--p-white) 16%, transparent); stroke-width: 1.5; stroke-dasharray: 2 7; stroke-linecap: round; }
+.ml-trail { fill: none; stroke: var(--p-gold-line); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0 99999; }
+.ml-trail-glow { fill: none; stroke: var(--p-gold-line); stroke-width: 7; stroke-linecap: round; opacity: .55; stroke-dasharray: 0 99999; }
 .ml-coin { opacity: 0; transition: opacity 250ms ease; }
-.ml-coin-face { fill: var(--p-gold); stroke: rgb(255 255 255 / .75); stroke-width: 1.5; }
-.ml-coin-mark { fill: var(--p-ink); font-size: 13px; font-weight: 800; font-family: inherit; }
-.ml-halo-stop { stop-color: var(--p-gold); }
+.ml-coin-face { fill: var(--p-gold-line); stroke: color-mix(in srgb, var(--p-white) 75%, transparent); stroke-width: 1.5; }
+.ml-coin-mark { fill: var(--p-deep); font-size: 13px; font-weight: 600; font-family: inherit; }
+.ml-halo-stop { stop-color: var(--p-gold-line); }
 
 .ml-list { position: relative; z-index: 1; display: grid; gap: 1.25rem; }
 .ml-step { display: grid; grid-template-columns: var(--dot) minmax(0, 1fr); column-gap: 1.25rem; align-items: center; }
 .ml-dot {
   position: relative; display: grid; place-items: center; width: var(--dot); height: var(--dot); border-radius: 999px;
-  border: 1px solid var(--p-ink-600); background: var(--p-ink-800); color: var(--p-grey-300);
+  border: 1px solid var(--p-art-green-1); background: var(--p-darkest); color: var(--p-hairline);
   transition: border-color 450ms ease, color 450ms ease, box-shadow 600ms ease, transform 600ms cubic-bezier(.22, .8, .24, 1);
 }
 .ml-dot svg { width: 1.375rem; height: 1.375rem; }
 /* The ring that opens out once as the coin arrives. */
-.ml-dot::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid var(--p-gold); opacity: 0; }
+.ml-dot::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid var(--p-gold-line); opacity: 0; }
 .ml-text { display: grid; gap: 0.25rem; }
-.ml-name { color: var(--foreground); font-size: 1.0625rem; line-height: 1.5rem; font-weight: 700; text-wrap: balance; transition: color 450ms ease; }
-.ml-num { color: var(--brand); font-size: 0.75rem; line-height: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.ml-name { color: var(--foreground); font-size: 1.0625rem; line-height: 1.5rem; font-weight: 600; text-wrap: balance; transition: color 450ms ease; }
+.ml-num { color: var(--brand); font-size: 0.75rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .ml-how { color: var(--copy); font-size: 0.9375rem; line-height: 1.375rem; text-wrap: pretty; }
 
-.ml-step[data-reached] .ml-dot { border-color: rgb(195 164 87 / .7); color: var(--brand); box-shadow: 0 0 0 4px rgb(195 164 87 / .08); }
+.ml-step[data-reached] .ml-dot { border-color: color-mix(in srgb, var(--p-gold) 70%, transparent); color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--p-gold) 8%, transparent); }
 .ml-step[data-current] .ml-dot {
-  border-color: var(--p-gold); transform: scale(1.06); /* scale only: it grows about its centre, so the route stays through it */
-  box-shadow: 0 0 0 6px rgb(195 164 87 / .12), 0 0 40px 4px rgb(195 164 87 / .35), 0 12px 24px -8px rgb(0 0 0 / .6);
+  border-color: var(--p-gold-line); transform: scale(1.06); /* scale only: it grows about its centre, so the route stays through it */
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--p-gold) 12%, transparent), 0 0 40px 4px color-mix(in srgb, var(--p-gold) 35%, transparent), 0 12px 24px -8px color-mix(in srgb, var(--p-shade) 60%, transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
   .ml-step[data-current] .ml-dot::after { animation: ml-ring 1100ms cubic-bezier(.22, .8, .24, 1) both; }
@@ -62,23 +62,23 @@
 
   .ml-turn {
     position: absolute; z-index: 1; right: 0; top: 50%; translate: 0 -50%; padding: 0.25rem 0.625rem; border-radius: 999px;
-    background: var(--p-ink); box-shadow: inset 0 0 0 1px rgb(195 164 87 / .45); color: var(--brand);
-    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--p-deep); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-gold) 45%, transparent); color: var(--brand);
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
   }
 }
 
 /* ── One journey: picking a step (plan §2) ── */
 button.ml-dot { padding: 0; font: inherit; cursor: pointer; }
-button.ml-dot:focus-visible { outline: 2px solid var(--p-white); outline-offset: 4px; }
+button.ml-dot:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
 [data-selectable] .ml-text { cursor: pointer; }
 @media (hover: hover) {
-  [data-selectable] .ml-step:hover .ml-dot { border-color: rgb(195 164 87 / .7); color: var(--brand); }
+  [data-selectable] .ml-step:hover .ml-dot { border-color: color-mix(in srgb, var(--p-gold) 70%, transparent); color: var(--brand); }
   [data-selectable] .ml-step:hover .ml-name { color: var(--brand); }
 }
 /* The step whose details are open: a gold-filled node and a gold name, whatever the coin is doing. */
 .ml-step[data-selected] .ml-dot {
-  border-color: var(--p-gold); color: var(--p-ink); background: var(--p-gold);
-  box-shadow: 0 0 0 6px rgb(195 164 87 / .14), 0 0 36px 2px rgb(195 164 87 / .35);
+  border-color: var(--p-gold-line); color: var(--p-deep); background: var(--p-gold-line);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--p-gold) 14%, transparent), 0 0 36px 2px color-mix(in srgb, var(--p-gold) 35%, transparent);
 }
 .ml-step[data-selected] .ml-name { color: var(--brand); }
 
@@ -89,19 +89,19 @@ button.ml-dot:focus-visible { outline: 2px solid var(--p-white); outline-offset:
 .ml-mature { display: grid; grid-template-columns: var(--dot) minmax(0, 1fr); column-gap: 1.25rem; align-items: center; }
 .ml-mature-mark {
   position: relative; z-index: 1; justify-self: center; width: 0.75rem; height: 0.75rem; rotate: 45deg;
-  background: var(--p-ink); border: 1.5px solid var(--p-gold);
+  background: var(--p-deep); border: 1.5px solid var(--p-gold-line);
 }
-.ml-mature[data-reached] .ml-mature-mark, .ml-mature[data-selected] .ml-mature-mark { background: var(--p-gold); }
+.ml-mature[data-reached] .ml-mature-mark, .ml-mature[data-selected] .ml-mature-mark { background: var(--p-gold-line); }
 .ml-mature-btn, button.ml-turn {
   display: inline-flex; align-items: center; min-height: 2rem; padding: 0.25rem 0.75rem; border-radius: 999px; cursor: pointer;
-  background: var(--p-ink); box-shadow: inset 0 0 0 1px rgb(195 164 87 / .45); color: var(--brand);
-  font: inherit; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--p-deep); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-gold) 45%, transparent); color: var(--brand);
+  font: inherit; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
   transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
 }
 .ml-mature-btn { justify-self: start; }
-@media (hover: hover) { .ml-mature-btn:hover, button.ml-turn:hover { box-shadow: inset 0 0 0 1px var(--p-gold); } }
-.ml-mature-btn[aria-pressed="true"], button.ml-turn[aria-pressed="true"] { background: var(--p-gold); color: var(--p-ink); }
-.ml-mature-btn:focus-visible, button.ml-turn:focus-visible { outline: 2px solid var(--p-white); outline-offset: 3px; }
+@media (hover: hover) { .ml-mature-btn:hover, button.ml-turn:hover { box-shadow: inset 0 0 0 1px var(--p-gold-line); } }
+.ml-mature-btn[aria-pressed="true"], button.ml-turn[aria-pressed="true"] { background: var(--p-gold-line); color: var(--p-deep); }
+.ml-mature-btn:focus-visible, button.ml-turn:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 /* Each layout shows one of the two "Matures" controls (they come after the base rules, so they're re-stated here). */
 @media (width < 64rem) { button.ml-turn { display: none; } }
 @media (width >= 64rem) { .ml-mature { display: none; } }
@@ -116,8 +116,8 @@ button.ml-dot:focus-visible { outline: 2px solid var(--p-white); outline-offset:
 
 /* The control: top right of the block from 1024, under it below. */
 .ml-pause { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin-top: 1.5rem; padding-inline: 0.25rem;
-  color: var(--p-grey-300); font-size: 0.9375rem; font-weight: 600; }
+  color: var(--p-hairline); font-size: 0.9375rem; font-weight: 600; }
 .ml-pause svg { width: 1rem; height: 1rem; }
 @media (hover: hover) { .ml-pause:hover { color: var(--p-white); } }
-.ml-pause:focus-visible { outline: 2px solid var(--p-white); outline-offset: 2px; border-radius: 4px; }
+.ml-pause:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
 @media (width >= 64rem) { .ml-pause { position: absolute; right: 0; top: -4.75rem; margin-top: 0; } }

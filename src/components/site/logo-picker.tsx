@@ -42,7 +42,7 @@ export function LogoPicker() {
     <div
       role="group"
       aria-label="Logo"
-      className="theme-ink fixed bottom-4 left-1/2 z-50 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-wrap items-center gap-1.5 rounded-xl p-1.5 shadow-float"
+      className="theme-deep fixed bottom-4 left-1/2 z-50 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-wrap items-center gap-1.5 rounded-xl p-1.5 shadow-float"
     >
       <span className="px-2 text-body-md text-muted-foreground">Logo</span>
       {LOGOS.map((l, i) => (
@@ -56,7 +56,7 @@ export function LogoPicker() {
             current === l.id ? "bg-primary text-primary-foreground" : "bg-background-alt hover:bg-accent",
           )}
         >
-          <span className="num opacity-70">{i + 1}</span>
+          <span className="num">{i + 1}</span>
           {l.label}
         </button>
       ))}

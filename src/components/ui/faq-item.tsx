@@ -1,13 +1,13 @@
 // One FAQ question (spec §4.18): a native <details>, so it works with JS off, announces its own
 // expanded/collapsed state, and Chrome's find-in-page opens a matching closed item. Several may be open
-// at once (no `name`). Questions are not headings: they use type-question (18/26 at 600, decision 61), not the
-// Bold 700 type-subhead. Wrap the items in <FaqList> for the closing hairline.
+// at once (no `name`). Questions are not headings: they use type-question (18/26 at 500), not the
+// 600 type-subhead. Wrap the items in <FaqList> for the closing hairline.
 // It expands over 200ms where browsers can animate ::details-content, instantly elsewhere and under RM.
 import type { ReactNode } from "react";
 import { Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// Round 18b: each question is its own rounded Light card, like the brand tiles, instead of a hairline list.
+// Each question is its own white card on stone.
 export function FaqList({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cn("space-y-3", className)}>{children}</div>;
 }
@@ -32,7 +32,7 @@ export function FaqItem({
       id={`faq-${slug}`}
       open={open}
       className={cn(
-        "group rounded-xl bg-background-alt px-5 transition-colors duration-150 open:bg-card open:shadow-float sm:px-6 forced-colors:border [interpolate-size:allow-keywords] [&::details-content]:h-0 [&::details-content]:overflow-hidden [&::details-content]:transition-[height,content-visibility] [&::details-content]:duration-200 [&::details-content]:[transition-behavior:allow-discrete] open:[&::details-content]:h-auto",
+        "group rounded-xl bg-card px-5 shadow-panel transition-colors duration-150 sm:px-6 forced-colors:border [interpolate-size:allow-keywords] [&::details-content]:h-0 [&::details-content]:overflow-hidden [&::details-content]:transition-[height,content-visibility] [&::details-content]:duration-200 [&::details-content]:[transition-behavior:allow-discrete] open:[&::details-content]:h-auto",
         className,
       )}
     >

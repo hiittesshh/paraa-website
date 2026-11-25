@@ -5,7 +5,7 @@ import { Check, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const BOX =
-  "inline-flex h-6 items-center gap-1 rounded-xs border border-foreground bg-card px-2 text-body-md font-semibold text-foreground whitespace-nowrap";
+  "inline-flex h-6 items-center gap-1 rounded-xs border border-input bg-card px-2 text-body-md font-medium text-foreground whitespace-nowrap";
 
 const ICONS = { check: Check, x: X } as const;
 

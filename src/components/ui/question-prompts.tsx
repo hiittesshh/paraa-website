@@ -1,4 +1,4 @@
-// The question prompts (spec §4.16, §7.2): four quiet buttons that add a ready-made question to the question
+// The question prompts (spec §4.16, §7.2): four outline buttons that add a ready-made question to the question
 // field. Questions the page can't answer itself (fees, maturity, custody, tax) become an action without looking
 // like selection chips. Rendered by AskForm only after hydration (they need JS) and never in the 503 state.
 // AskForm owns the behaviour: append on a new line, move focus to the end of the field, clear its error, and
@@ -33,11 +33,11 @@ export function QuestionPrompts({
           <li key={prompt} className="max-w-full">
             <Button
               type="button"
-              variant="quiet"
+              variant="secondary"
               size="md"
               aria-disabled={unavailable || undefined}
               onClick={() => onPick(prompt)}
-              className="min-h-10 justify-start rounded-full border-input/40 bg-background px-3.5 text-left text-body-md font-medium whitespace-normal hover:border-foreground hover:bg-background"
+              className="min-h-10 justify-start border-border-strong px-3.5 text-left whitespace-normal"
             >
               <Plus aria-hidden />
               {prompt}

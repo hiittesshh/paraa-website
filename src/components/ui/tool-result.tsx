@@ -19,7 +19,7 @@ export function ResultReadout({ children, className }: { children: ReactNode; cl
     <p
       aria-hidden
       className={cn(
-        "num top-header z-10 -mx-5 -mt-5 mb-5 flex h-readout items-center gap-2 rounded-t-2xl border-b bg-card px-5 text-body-md tall:sticky sm:-mx-8 sm:-mt-8 sm:mb-8 sm:px-8 lg:hidden",
+        "num top-header z-10 -mx-5 -mt-5 mb-5 flex h-readout items-center gap-2 rounded-t-2xl border-b bg-card px-5 text-body-md tall:sticky lg:hidden",
         className,
       )}
     >

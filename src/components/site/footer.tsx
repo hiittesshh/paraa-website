@@ -32,8 +32,8 @@ async function CurrentYear() {
 
 export function SiteFooter() {
   return (
-    // Owner, 23 Nov 2026: the same cream as the nav bar (theme-beige, #F7F0E9), with the logo lock-up in deep green.
-    <footer className="theme-beige">
+    // Stone, like the page, with the logo lock-up in deep green.
+    <footer className="theme-stone">
       <div className="container-page pt-16 pb-10 lg:pt-20">
         <h2 className="sr-only">Site information</h2>
 

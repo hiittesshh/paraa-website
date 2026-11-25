@@ -24,7 +24,7 @@ const MARKS: Record<Exclude<LogoId, "none">, { viewBox: string; body: ReactNode 
           <rect x="176" y="546" width="207" height="12" />
           <rect x="160" y="565" width="238" height="11" />
         </g>
-        <g fill="#BD9C53">
+        <g fill="var(--p-gold-line)">
           <rect x="320" y="396" width="63" height="9" />
           <circle cx="351.5" cy="369.5" r="13.5" />
         </g>
@@ -42,7 +42,7 @@ const MARKS: Record<Exclude<LogoId, "none">, { viewBox: string; body: ReactNode 
           <rect x="163.289" y="64.2527" width="38.0187" height="105.004" />
           <rect x="27" y="175.392" width="183" height="13" />
         </g>
-        <rect x="157.857" y="48" width="48.8812" height="9.05208" fill="#C29527" />
+        <rect x="157.857" y="48" width="48.8812" height="9.05208" fill="var(--p-gold-line)" />
       </>
     ),
   },
@@ -59,7 +59,7 @@ const MARKS: Record<Exclude<LogoId, "none">, { viewBox: string; body: ReactNode 
           <rect x="38" y="166.196" width="180" height="13" />
           <rect x="18" y="186.196" width="200" height="13" />
         </g>
-        <rect x="168.857" y="38" width="48.8812" height="9.05208" fill="#C29527" />
+        <rect x="168.857" y="38" width="48.8812" height="9.05208" fill="var(--p-gold-line)" />
       </>
     ),
   },
@@ -69,7 +69,7 @@ const MARKS: Record<Exclude<LogoId, "none">, { viewBox: string; body: ReactNode 
     viewBox: "109 190 106 53",
     body: (
       <>
-        <rect x="114" y="219" width="14.5" height="14.5" fill="#C49A45" />
+        <rect x="114" y="219" width="14.5" height="14.5" fill="var(--p-gold-line)" />
         <g fill="currentColor">
           <rect x="135" y="207.5" width="26" height="26" />
           <rect x="168" y="191.5" width="42" height="42" />
@@ -90,7 +90,7 @@ const MARKS: Record<Exclude<LogoId, "none">, { viewBox: string; body: ReactNode 
           <path d="M478.177 412.113H87.5234V437.806H478.177V412.113Z" />
           <path d="M511.447 447.323H53.3086V473.016H511.447V447.323Z" />
         </g>
-        <g fill="#C79644">
+        <g fill="var(--p-gold-line)">
           <circle cx="404.989" cy="71.7743" r="26.645" />
           <path d="M346.059 119.016H389.781L404.989 141.855L420.197 119.016H462.969L447.762 143.758L419.247 157.081L404.989 177.064L390.732 157.081L360.316 143.758L346.059 119.016Z" />
         </g>

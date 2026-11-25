@@ -41,7 +41,7 @@ export function TextLink({
         {...props}
         {...(external ? NEW_TAB : {})}
         className={cn(
-          "group inline-flex min-h-11 items-center gap-1.5 text-body-lg font-semibold text-foreground underline-offset-[3px] transition-colors duration-150 ease-out hover:underline",
+          "group inline-flex min-h-11 items-center gap-1.5 text-body-lg font-medium text-link underline-offset-[3px] transition-colors duration-150 ease-out hover:underline",
           className,
         )}
       >
@@ -63,7 +63,7 @@ export function TextLink({
       {...props}
       {...(external ? NEW_TAB : {})}
       className={cn(
-        "font-semibold text-foreground underline decoration-muted-foreground decoration-1 underline-offset-[3px] transition-colors duration-150 ease-out hover:decoration-foreground hover:decoration-2",
+        "font-medium text-link underline decoration-1 underline-offset-[3px] transition-colors duration-150 ease-out hover:decoration-2",
         className,
       )}
     >
@@ -79,8 +79,8 @@ export function TextLink({
 }
 
 /**
- * A header nav link on the glass bar. Medium-weight ink text; the current section (set by ScrollState through
- * aria-current="location") turns it fully ink and draws a 2px gold underline that grows from the centre, and hover
+ * A header nav link on the glass bar. Medium-weight text; the current section (set by ScrollState through
+ * aria-current="location") turns it fully dark and draws a 2px gold underline that grows from the centre, and hover
  * previews that underline (rules: .nav-link in globals.css). `navId` is the section id the scrollspy matches.
  */
 export function NavLink({
@@ -111,7 +111,7 @@ export function NavLink({
   );
 }
 
-/** A footer link: at least 44 × 44 (the short "FAQ" too, QA C4), grey, ink and underlined on hover. */
+/** A footer link: at least 44 × 44 (the short "FAQ" too, QA C4), grey, dark and underlined on hover. */
 export function FooterLink({ external = false, className, children, ...props }: LinkProps & { children: ReactNode }) {
   return (
     <a

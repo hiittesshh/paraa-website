@@ -93,13 +93,13 @@ export function Slider({
     <div className={cn("w-full", className)}>
       {/* Round 18d: the label at reading size and the value in a soft gold box, the familiar calculator pattern. */}
       <div className="flex items-center justify-between gap-4">
-        <label htmlFor={id} className="text-body-lg font-semibold text-foreground">
+        <label htmlFor={id} className="text-body-lg font-medium text-foreground">
           {label}
         </label>
         {/* Never split a figure: "+₹1,00,000" may otherwise break after "+" beside a two-line label (Dev 3). */}
         <span
           aria-hidden
-          className="num shrink-0 rounded-lg bg-brand-soft px-3 py-1.5 text-body-lg font-semibold whitespace-nowrap text-brand-foreground"
+          className="num shrink-0 rounded-lg bg-brand-soft px-3 py-1.5 text-body-lg font-medium whitespace-nowrap text-brand-foreground"
         >
           {shown}
         </span>

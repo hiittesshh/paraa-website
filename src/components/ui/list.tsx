@@ -86,7 +86,7 @@ export function DefinitionRow({ term, children, className }: { term: ReactNode; 
       <dt className="text-body-md text-muted-foreground sm:group-data-[size=mock]/dl:text-body-lg">{term}</dt>
       <dd
         className={cn(
-          "num text-right text-body-md font-semibold text-foreground sm:group-data-[size=mock]/dl:text-body-lg",
+          "num text-right text-body-md font-medium text-foreground sm:group-data-[size=mock]/dl:text-body-lg",
           "max-[22.5rem]:text-left group-data-stacked/dl:text-left",
         )}
       >
@@ -106,7 +106,7 @@ export function StepList({ steps, className }: { steps: readonly ReactNode[]; cl
           {/* The ol already numbers the items for assistive tech; the visible number is decoration. */}
           <span
             aria-hidden
-            className="num grid size-8 shrink-0 place-items-center rounded-full bg-primary text-body-md font-semibold text-primary-foreground"
+            className="num grid size-8 shrink-0 place-items-center rounded-full bg-primary text-body-md font-medium text-primary-foreground"
           >
             {i + 1}
           </span>
