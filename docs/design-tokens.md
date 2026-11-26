@@ -81,3 +81,10 @@ green (2.1, 1.8, 1.8). `#5FAA86` and `#A9CBB6` are under 3 on light, so a bar in
 - Focus: 2px green on light, 2px gold on deep green.
 - Rows are divided by hairlines. Bars in charts are flat.
 - Spacing: 4px base, scale 4/8/12/16/24/32/48/64/96/128.
+
+## 4. Logo
+- Header and footer: the Paraa Capital wordmark alone, from the owner's artwork
+  ([`src/assets/paraa-wordmark.png`](../src/assets/paraa-wordmark.png), 840px wide, its alpha only). It is a CSS mask over
+  `currentColor`: deep green on light, `#FBF3DF` on deep green and in the dark look. Never retype it in a font.
+- The bars marks stay for the favicon, app icons and share images, where a wordmark is too small to read. With
+  `?prototypes` a switcher can still put one beside the wordmark ([`src/lib/brand-logos.ts`](../src/lib/brand-logos.ts)).

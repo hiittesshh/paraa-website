@@ -8,14 +8,14 @@ export const LOGOS = [
   { id: "bars-bar", label: "Bars, gold bar" },
   { id: "pillars", label: "Pillars" },
   { id: "bars-steps", label: "Bars, two steps" },
-  { id: "none", label: "Text only" }, // no mark: just PARAA / CAPITAL
+  { id: "none", label: "Wordmark only" }, // no mark: just the Paraa Capital wordmark
   { id: "squares", label: "Compounding squares" },
 ] as const;
 
 export type LogoId = (typeof LOGOS)[number]["id"];
 
-/** What every visitor sees unless they've picked another in the switcher. */
-export const DEFAULT_LOGO: LogoId = "bars-head";
+/** What every visitor sees unless they've picked another in the switcher. Owner, 26 Nov 2026: the wordmark alone. */
+export const DEFAULT_LOGO: LogoId = "none";
 
 export const LOGO_STORAGE_KEY = "paraa-logo";
 

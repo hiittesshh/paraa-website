@@ -1,13 +1,18 @@
-// The brand lock-up, used by the header and the footer: a logo mark, then "PARAA" in the heading serif and "CAPITAL"
-// small and spaced beneath it, in the logo's deep green. The owner can switch between several marks (lib/brand-logos.ts):
-// all of them render here and CSS shows only the one named on <html data-logo>, so a switch is instant and there's no
-// flash on load (layout.tsx sets the attribute before first paint). Marks are inline SVG: green follows `currentColor`,
-// so the dark look turns it cream (globals.css .brand); gold stays gold.
+// The brand lock-up, used by the header and the footer: the owner's Paraa Capital wordmark (src/assets/paraa-wordmark.png,
+// from the app's logo artwork, 26 Nov 2026). It is drawn as a CSS mask filled with `currentColor`, so the letterforms are
+// the artwork's own and the dark look turns them cream (globals.css .brand). By default no mark stands beside it; with
+// ?prototypes the owner can still try one (lib/brand-logos.ts). Every mark renders here and CSS shows only the one named
+// on <html data-logo>, so a switch is instant and there's no flash on load (layout.tsx sets the attribute before first
+// paint). Marks are inline SVG: green follows `currentColor`; gold stays gold.
 //
 // A plain <a> to /#top (decision 68): HashHandler scrolls to the top and focuses the h1.
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
+import wordmark from "@/assets/paraa-wordmark.png";
 import type { LogoId } from "@/lib/brand-logos";
 import { cn } from "@/lib/utils";
+
+const WORDMARK_MASK = `url("${wordmark.src}")`;
 
 /** Each mark, traced from the owner's artwork and cropped to its own bounds. */
 // "none" has no mark: with it picked, every mark below stays hidden and only the words show.
@@ -101,6 +106,8 @@ const MARKS: Record<Exclude<LogoId, "none">, { viewBox: string; body: ReactNode 
 };
 
 export function Brand({ className }: { loading?: "eager" | "lazy"; className?: string }) {
+  // A mask paints nothing until its image arrives, so fetch it with the page rather than when the CSS is applied.
+  preload(wordmark.src, { as: "image", fetchPriority: "high" });
   return (
     // eslint-disable-next-line @next/next/no-html-link-for-pages -- decision 68: an in-page anchor HashHandler owns
     <a
@@ -123,10 +130,7 @@ export function Brand({ className }: { loading?: "eager" | "lazy"; className?: s
           {MARKS[id].body}
         </svg>
       ))}
-      <span aria-hidden className="brand-word">
-        <b>PARAA</b>
-        <small>CAPITAL</small>
-      </span>
+      <span aria-hidden className="brand-wordmark" style={{ maskImage: WORDMARK_MASK, WebkitMaskImage: WORDMARK_MASK }} />
     </a>
   );
 }

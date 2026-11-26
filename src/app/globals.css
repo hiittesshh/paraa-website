@@ -260,7 +260,6 @@
    for "Trajan Pro" at weight 600 here (none now: a rule for a missing file is a 404 on every page). Until then Cinzel shows. */
 :root {
   --font-heading: "Trajan Pro", "Trajan Pro 3", var(--font-cinzel), serif;
-  --font-logo: var(--font-heading);
 }
 
 @layer base {
@@ -453,10 +452,18 @@ html[data-look="dark"] {
 .nav-row::before { content: ""; position: absolute; left: 0.5rem; top: 50%; width: 3px; height: 1.25rem; margin-top: -0.625rem; border-radius: 2px; background-color: var(--p-gold-line); transform: scaleY(0); transition: transform 240ms var(--ease-out); }
 .nav-row[aria-current="location"]::before { transform: scaleY(1); }
 html[data-look="dark"] [data-top-sentinel] { background: var(--p-deep); }
-/* The brand lock-up (brand.tsx, rebrand): the logo tile, then the name stacked beside it in the colours of wherever it sits. */
-/* Owner's reference (23 Nov 2026): mark, then PARAA large in the heading serif, CAPITAL small and spaced beneath. */
+/* The brand lock-up (brand.tsx): the owner's Paraa Capital wordmark, in the colour of wherever it sits. */
+/* The artwork's alpha is a mask over `currentColor`. Forced colours would drop the background, and print skips
+   backgrounds, so both keep it. */
 .brand { color: var(--p-deep); }
-.brand-word { display: grid; line-height: 1; }
+.brand-wordmark {
+  display: block; height: 2.375rem; aspect-ratio: 840 / 270; /* 38px tall: the artwork's own proportions */
+  background-color: currentColor;
+  -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: left center; /* Safari before 15.4 */
+  mask-size: contain; mask-repeat: no-repeat; mask-position: left center;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+@media (forced-colors: active) { .brand-wordmark { forced-color-adjust: none; background-color: CanvasText; } }
 /* The owner's logo choice (lib/brand-logos.ts): every mark is in the page; only the one on <html data-logo> shows. */
 [data-logo-variant] { display: none; }
 html[data-logo="bars-head"] [data-logo-variant="bars-head"],
@@ -464,10 +471,9 @@ html[data-logo="bars-bar"] [data-logo-variant="bars-bar"],
 html[data-logo="pillars"] [data-logo-variant="pillars"],
 html[data-logo="bars-steps"] [data-logo-variant="bars-steps"],
 html[data-logo="squares"] [data-logo-variant="squares"] { display: block; }
-/* Text only (owner, 23 Nov 2026): with no mark, the words move in from the nav's edge. */
-html[data-logo="none"] .brand-word { margin-left: 1rem; }
-.brand-word b { font-family: var(--font-logo); font-size: 1.3125rem; font-weight: 600; letter-spacing: .045em; } /* 21px */
-.brand-word small { font-family: var(--font-sans); margin-top: .3rem; padding-left: .2rem; font-size: .5625rem; font-weight: 500; letter-spacing: .5em; }
+/* Wordmark only (the default): with no mark, the wordmark moves in from the nav pill's rounded edge. The footer has no
+   pill, so there it lines up with the text below. */
+html[data-logo="none"] [data-header] .brand-wordmark { margin-left: 1rem; }
 /* On deep green (the dark look's header, any dark block) the logo is off-white; its gold stays gold. */
 :is(.theme-deep, html[data-look="dark"] [data-header]) .brand { color: var(--p-btn-text); }
 
